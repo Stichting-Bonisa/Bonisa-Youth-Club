@@ -7,7 +7,7 @@ media:
     label: Foto's
     input: site/assets/img
     output: /assets/img
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, JPG, JPEG, PNG, WEBP]
   - name: documenten
     label: Documenten (pdf)
     input: site/assets/docs
@@ -145,7 +145,7 @@ content:
         label: Foto's
         type: object
         list: true
-        description: 'Tip: zorg dat de vakjes optellen tot een veelvoud van 4 (normaal = 1, breed en hoog = 2, groot = 4; het citaat telt als 4). Dan blijven er geen gaten.'
+        description: 'Foto als JPG of PNG, het liefst kleiner dan 3 MB (iPhone: kies bij delen "Meest compatibel" of verstuur de foto eerst naar jezelf). Tip: zorg dat de vakjes optellen tot een veelvoud van 4 (normaal = 1, breed en hoog = 2, groot = 4; het citaat telt als 4). Dan blijven er geen gaten.'
         fields:
           - { name: foto, label: Foto, component: foto }
           - { name: alt, component: alt }
