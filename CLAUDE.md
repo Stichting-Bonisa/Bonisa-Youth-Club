@@ -19,6 +19,7 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 5. `docs/open-vragen.md`: wat nog openstaat
 6. `docs/onderhoud.md`: wie wat bijwerkt, meldingen, controlelijst
 7. `docs/ontmoetingsreis.md`: de sponsorpagina's van de jongerenreis en wat daar nooit op mag
+8. `docs/controles.md`: de automatische controles bij elke wijziging en de GitHub-instellingen
 
 ## Techniek
 
@@ -41,6 +42,7 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 - `npm run start:giften`: testversie mét de geefpagina's (`/geven/`, voor bonisa.nl)
 - `npm run test:giften`: alle tests van de giften (niet tegelijk met `test:tickets`)
 - `npm run test:formulieren`: alle tests van de formulieren van bonisa.nl (ook los draaien)
+- `npm run controle`: bouwt de site en controleert de harde regels en sleutels, zoals GitHub bij elke wijziging doet (`docs/controles.md`)
 
 ## Harde regels
 
@@ -56,6 +58,7 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 
 - Wijzigingen via een branch en pull request; Cloudflare maakt per pull request een testversie. Nooit direct op `main`.
 - Documentatie bijwerken in dezelfde pull request als de code.
+- De controles in GitHub Actions (`.github/workflows/controles.yml`) moeten groen zijn. Nooit een check uitzetten of een test weghalen om groen te krijgen; nieuwe pagina's en functies krijgen er een controle of test bij (`docs/controles.md`).
 - Commitberichten volgens [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): omschrijving`, bijvoorbeeld `feat(tickets): bestelformulier`, `fix(css): menu op telefoon`, `docs: uitleg back-up`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
 - Schrijf documentatie voor kantoor in eenvoudig Nederlands; code-commentaar mag Engels.
 - Taal van de site: Nederlands. "D.V." voor toekomstige datums.

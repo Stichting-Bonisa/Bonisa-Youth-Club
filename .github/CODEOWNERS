@@ -1,0 +1,14 @@
+# Wie moet akkoord geven op een pull request die deze bestanden wijzigt.
+# Werkt pas als in GitHub de regel "Require review from Code Owners" aanstaat
+# (docs/controles.md). Tekstwijzigingen van kantoor (site/_data/) vallen hier niet onder.
+
+# Achterkant: database, functies, betalingen
+/supabase/                @Hugoreijersen
+# Controles en automatisering
+/.github/                 @Hugoreijersen
+/scripts/                 @Hugoreijersen
+# Beveiliging en hosting
+/site/_headers.njk        @Hugoreijersen
+/wrangler.jsonc           @Hugoreijersen
+/package.json             @Hugoreijersen
+/package-lock.json        @Hugoreijersen
