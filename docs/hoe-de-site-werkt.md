@@ -159,6 +159,12 @@ In `.pages.yml`:
 - `components`: velden die vaker voorkomen (een foto, een fotobeschrijving, een persoon).
 - `content`: per datafile de velden, met een Nederlands label en waar nodig een uitleg.
 
+**Foto uploaden lukt niet?** Meestal ligt het aan het bestand, niet aan de site:
+
+- **Te groot.** Foto's van een camera of nieuwe telefoon zijn vaak 5 tot 15 MB. Het bewerkscherm kan dat niet aan. Maak de foto eerst kleiner, tot onder de 3 MB (ongeveer 2000 pixels breed is ruim genoeg; de site verkleint daarna zelf verder). Op een Mac: open de foto in Voorvertoning → Extra → Pas grootte aan. Op Windows: Foto's → … → Formaat wijzigen.
+- **Verkeerd soort bestand.** iPhones bewaren foto's als HEIC. Dat kan de site niet lezen. Zet de foto om naar JPG (op de Mac: Voorvertoning → Archief → Exporteer → JPEG), of zet op de iPhone onder Instellingen → Camera → Formaten "Meest compatibel" aan.
+- Bestandsnamen met hoofdletters (`IMG_1234.JPG`) mogen.
+
 Een fotobeschrijving (`alt`) is verplicht: zonder kan kantoor niet opslaan. Tijden worden gecontroleerd op de vorm `19:45`.
 
 **Regel:** voeg je een veld toe aan een datafile, voeg het dan ook toe aan `.pages.yml`. Anders ziet kantoor het niet. Andersom: een veld in `.pages.yml` dat niet in het sjabloon gebruikt wordt, doet niets.

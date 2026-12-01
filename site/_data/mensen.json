@@ -18,23 +18,6 @@
   ],
   "musici": [
     {
-      "naam": "Arjan Wouters",
-      "rol": "Dirigent",
-      "geheim": false
-    },
-    {
-      "naam": "Noortje Colijn",
-      "rol": "Zang",
-      "geheim": false
-    },
-    {
-      "naam": "Auke Kieviet",
-      "rol": "Piano",
-      "foto": "/assets/img/musicus-auke-kieviet.jpg",
-      "alt": "Portret van Auke Kieviet",
-      "geheim": false
-    },
-    {
       "naam": "Jan Peter Teeuw",
       "rol": "Orgel",
       "foto": "/assets/img/musicus-jan-peter-teeuw.jpg",
@@ -42,20 +25,25 @@
       "geheim": false
     },
     {
-      "naam": "Cloe Elsme",
+      "naam": "Arjan Wouters",
+      "rol": "Piano",
+      "geheim": false
+    },
+    {
+      "naam": "Chloë Elsenaar",
       "rol": "Viool",
       "geheim": false
     },
     {
-      "naam": "Mirthe van Hulst",
-      "rol": "Cello",
+      "naam": "Daniëlle van Laar",
+      "rol": "Fluit",
       "geheim": false
     },
     {
-      "naam": "Lise den Munck",
-      "rol": "Dwarsfluit",
+      "naam": "Martin Klop",
+      "rol": "Cello",
       "geheim": false
     }
   ],
-  "meerMusiciVolgen": true
+  "meerMusiciVolgen": false
 }
