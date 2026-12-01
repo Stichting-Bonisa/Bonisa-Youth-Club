@@ -31,6 +31,7 @@ Elk jaar in het voorjaar: kijk op [nodejs.org/en/about/previous-releases](https:
 | --- | --- | --- |
 | GitHub → repository → Settings → Code security | **Dependabot alerts** en **Dependabot security updates** aan. Ook **Secret scanning / Push protection** als het er staat | Mail bij een lek in een npm-pakket, en een kant-en-klare pull request. `.github/dependabot.yml` stelt daarnaast maandelijks gewone updates voor |
 | GitHub → je profiel → Settings → Notifications | Dependabot alerts per mail | Anders zie je ze alleen op de site van GitHub |
+| GitHub → Stichting-Bonisa → Settings, en Rules op de repository | Tweestapsverificatie verplicht, regels voor `main` en verplichte controles: zie [controles.md](controles.md) | Niemand kan `main` per ongeluk breken; elke wijziging wordt automatisch getest |
 | Cloudflare → Notifications | Melding bij een mislukte bouw (Workers Builds) | Een update van kantoor in Pages CMS komt anders stil niet online |
 | Supabase → Organization → Team | Minstens twee mensen met een eigen account | Supabase mailt over onderhoud, Postgres-upgrades en beveiligingsadvies alleen naar leden |
 | Supabase → Advisors → Security Advisor | Eens per maand kijken (of na elke wijziging aan de database) | Waarschuwt bijvoorbeeld voor een tabel zonder toegangsregels |
