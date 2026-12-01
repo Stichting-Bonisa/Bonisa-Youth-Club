@@ -1,4 +1,4 @@
-{#- 10b. Notitieboekjes van Bonisa, in een rij die opzij scrolt. Inhoud: _data/notitieboekjes.json -#}
+{#- 10b. Notitieboekjes van Bonisa, in hetzelfde raster als de shirts. Inhoud: _data/notitieboekjes.json -#}
 <section id="notitieboekjes" class="notitieboekjes" aria-labelledby="notitieboekjes-titel">
   <div class="container sectie-inhoud">
     <div class="notitieboekjes__kop">
@@ -13,11 +13,10 @@
         {%- endif %}
       </div>
     </div>
-    {#- tabindex: the row can be scrolled with the keyboard -#}
-    <ul class="boekjes" tabindex="0" aria-label="Notitieboekjes, scrol opzij voor meer">
+    <ul class="boekjes">
       {%- for b in notitieboekjes.boekjes %}
       <li class="boekje">
-        <img src="{{ b.foto }}" alt="{{ b.alt }}" sizes="260px">
+        <img src="{{ b.foto }}" alt="{{ b.alt }}" sizes="(min-width: 1080px) 300px, 50vw">
         <div class="boekje__tekst">
           <h3>{{ b.naam }}</h3>
           <strong>{{ b.prijs | euro }}</strong>

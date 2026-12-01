@@ -267,9 +267,9 @@ content:
         label: Boekjes
         type: object
         list: true
-        description: De rij scrolt opzij, dus meer boekjes maken het blok niet hoger.
+        description: Vier boekjes vullen precies een rij, net als de shirts. Meer boekjes komen op een nieuwe rij.
         fields:
-          - { name: foto, label: Foto, component: foto, description: Liggende foto (3 bij 2) werkt het best. }
+          - { name: foto, label: Foto, component: foto, description: "Liggende foto (4 bij 3), het boekje groot in beeld, minstens 1000 pixels breed voor een scherp beeld." }
           - { name: alt, component: alt }
           - { name: naam, label: Naam, type: string }
           - { name: prijs, label: Prijs (in euro), type: number, options: { min: 0, step: 0.01 } }
