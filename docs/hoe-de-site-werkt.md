@@ -205,3 +205,13 @@ Bewust zo weinig mogelijk (besluit 24):
 | `@11ty/eleventy-img` | Verkleint foto's en haalt EXIF/GPS eruit |
 
 Er draait geen JavaScript-framework in de browser. Scripts: `menu.js` (ruim 20 regels) en op de ticketpagina's `bestellen.js`, `bedankt.js`, `mijn-tickets.js`, `inloggen.js`, `scan.js` en `beheer.js`. Eén bibliotheek in eigen beheer: `vendor/jsQR.js` (besluit 40). Het ticketsysteem zelf gebruikt geen npm-pakketten (besluit 31); de Supabase CLI start je met `npx` (besluit 36).
+
+## Alleen een aankondiging tonen
+
+Vóór de echte livegang kan de homepage tijdelijk alleen een aankondiging tonen (besluit 78): titel, thema, datum, plaats, een korte tekst en een knop naar Instagram, zonder menu en zonder ticketknop.
+
+1. Pages CMS → **Instellingen van de site** → zet **Alleen een aankondiging tonen** aan en pas eventueel de tekst aan. Opslaan.
+2. Zet de ticketverkoop dicht op `/beheer/` (en in Pages CMS de schakelaar "Ticketverkoop is open" uit). De aankondiging verbergt de knoppen, maar de bestelpagina blijft bereikbaar voor wie het adres kent.
+3. Na een paar minuten staat de aankondiging online. Uitzetten gaat op dezelfde manier.
+
+Het sjabloon staat in `site/_includes/blokken/aankondiging.njk`.

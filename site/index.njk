@@ -4,6 +4,9 @@ permalink: /
 scripts: ["/assets/js/naar-welkom.js"]
 ---
 {#- De homepage. Elk blok staat in een eigen bestand in _includes/blokken/. -#}
+{%- if site.alleenAankondiging %}
+{% include "blokken/aankondiging.njk" %}
+{%- else %}
 {% include "blokken/hero.njk" %}
 {% include "blokken/thema.njk" %}
 {% include "blokken/terugblik.njk" %}
@@ -18,3 +21,4 @@ scripts: ["/assets/js/naar-welkom.js"]
 {%- endif %}
 {% include "blokken/byc.njk" %}
 {% include "blokken/slotbalk.njk" %}
+{%- endif %}

@@ -1,0 +1,36 @@
+{#- Tijdelijke aankondiging: staat op de homepage in plaats van alle blokken
+    zolang "Alleen een aankondiging tonen" aanstaat (Pages CMS → Instellingen
+    van de site, besluit 78). Inhoud: _data/evenement.json en _data/site.json -#}
+<section id="top" class="hero" aria-labelledby="hero-titel">
+  <div class="container hero__inhoud">
+    <div class="hero__tekst">
+      <span class="pil">{{ evenement.label }}</span>
+      <h1 id="hero-titel" class="hero__titel">{{ evenement.titel }}</h1>
+      <p class="hero__ondertitel">{{ evenement.ondertitelBegin }}
+        {%- for kaart in thema.kaarten %}
+        {%- if loop.last and not loop.first %} en{% elif not loop.first %},{% endif %} <span class="markeer markeer--{{ loop.index }}">{{ kaart.titel | klein }}</span>
+        {%- endfor %}</p>
+      <p class="hero__feiten">
+        <strong>D.V. {{ evenement.datum | datumLang }}</strong>
+        <span>{{ evenement.begintijd }} – {{ evenement.eindtijd }}</span>
+        <span>{{ evenement.locatie.naam }}</span>
+      </p>
+      <p class="hero__organisatie">{{ site.aankondigingTekst }}</p>
+      <div class="knoppen">
+        <a class="knop knop--oranje knop--groot" href="{{ stichting.instagram }}">Volg ons op Instagram</a>
+      </div>
+    </div>
+    <div class="hero__foto">
+      <div class="hero__beeld">
+        <img src="{{ evenement.hero.foto }}" alt="{{ evenement.hero.alt }}" loading="eager" fetchpriority="high" sizes="(min-width: 1080px) 580px, 100vw">
+        {%- if evenement.hero.label %}
+        <span class="pil pil--oranje">{{ evenement.hero.label }}</span>
+        {%- endif %}
+      </div>
+      <div class="hero__logos">
+        <img class="logo-byc" src="/assets/img/byc-logo.svg" alt="Bonisa Youth Club" width="144" height="86">
+        <a href="{{ stichting.website }}"><img class="logo-bonisa50" src="/assets/img/bonisa-50-logo.png" alt="Stichting Bonisa, 50 jaar" width="300" height="136" sizes="150px" eleventy:widths="150,300"></a>
+      </div>
+    </div>
+  </div>
+</section>

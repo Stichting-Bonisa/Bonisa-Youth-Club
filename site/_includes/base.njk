@@ -25,7 +25,8 @@
   {%- endfor %}
 </head>
 {#- The round ticket button is always shown, except on the order/work pages. -#}
-{%- set zwevendeKnop = not eenvoudigeKop %}
+{#- With "Alleen een aankondiging tonen" on there is no menu and no ticket button (besluit 78). -#}
+{%- set zwevendeKnop = not eenvoudigeKop and not site.alleenAankondiging %}
 <body{% if zwevendeKnop %} class="met-zwevende-knop"{% endif %}>
 <a class="overslaan" href="#inhoud">Naar de inhoud</a>
 
@@ -43,6 +44,8 @@
       {%- endif %}
       {%- if eenvoudigeKop %}
       <a class="terug" href="{{ terug.link if terug else '/' }}">{{ terug.tekst if terug else "← Terug naar de site" }}</a>
+      {%- elif site.alleenAankondiging %}
+      {#- Announcement only: no menu. #}
       {%- else %}
       <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

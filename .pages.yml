@@ -324,6 +324,14 @@ content:
         label: Zichtbaar in Google
         type: boolean
         description: Pas aanzetten bij livegang. Uit = zoekmachines slaan de site over.
+      - name: alleenAankondiging
+        label: Alleen een aankondiging tonen
+        type: boolean
+        description: Aan = de homepage toont alleen titel, datum, plaats, de tekst hieronder en een knop naar Instagram, zonder menu. Voor de periode vóór de echte livegang. Zet de ticketverkoop dan ook dicht op /beheer/.
+      - name: aankondigingTekst
+        label: Tekst van de aankondiging
+        type: text
+        description: Staat onder de datum zolang "Alleen een aankondiging tonen" aanstaat.
 
   # Giften voor bonisa.nl (docs/giften.md). De vaste naam van een project
   # staat in elke gift; verander hem niet meer zodra er giften binnenkomen.
