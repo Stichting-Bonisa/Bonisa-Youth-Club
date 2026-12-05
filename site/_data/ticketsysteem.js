@@ -21,7 +21,9 @@ function verplicht(naam) {
 export default function () {
   verplicht("FUNCTIES_URL");
   verplicht("SUPABASE_PUBLIEKE_SLEUTEL");
-  const functiesUrl = (process.env.FUNCTIES_URL || "http://127.0.0.1:54321/functions/v1").trim().replace(/[\/.\s]+$/, "");
+  let functiesUrl = (process.env.FUNCTIES_URL || "http://127.0.0.1:54321/functions/v1").trim().replace(/[\/.\s]+$/, "");
+  // Accept the address without "https://" (easy to forget when pasting).
+  if (!/^https?:\/\//i.test(functiesUrl)) functiesUrl = `https://${functiesUrl}`;
   const herkomst = new URL(functiesUrl).origin;
   return {
     functiesUrl,
