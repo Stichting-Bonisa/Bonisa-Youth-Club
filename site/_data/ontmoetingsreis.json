@@ -3,8 +3,8 @@
   "titel": "Ontmoetingsreis",
   "motto": "Hart voor Azië, meer dan een reis.",
   "intro": "D.V. in de zomer van 2027 gaat een groep jongeren van Bonisa naar Azië. Zij ontmoeten daar christenen en lokale werkers, om hen te bemoedigen en van hen te leren. Elke deelnemer haalt daarvoor sponsorgeld op. Helpt u mee?",
-  "heroFoto": "/assets/img/reis-onderweg.jpg",
-  "heroAlt": "Een lachende vrouw stopt een Bijbel in haar tas, met bergen op de achtergrond.",
+  "heroFoto": "/assets/img/reis-uitdelen.jpg",
+  "heroAlt": "Een volle zaal; een oudere vrouw krijgt een Bijbel uitgereikt.",
   "doelPerDeelnemer": 5000,
   "bedragen": [
     25,
@@ -42,8 +42,8 @@
     "tekst": "Bijbels voor wie er nog geen heeft, samenkomsten in afgelegen dorpen en voorgangers die het Evangelie doorgeven. Dit werk gaan de deelnemers met eigen ogen zien, en hieraan draagt uw gift bij.",
     "lijst": [
       {
-        "foto": "/assets/img/reis-uitdelen.jpg",
-        "alt": "Een volle zaal; een oudere vrouw krijgt een Bijbel uitgereikt."
+        "foto": "/assets/img/reis-onderweg.jpg",
+        "alt": "Een lachende vrouw stopt een Bijbel in haar tas, met bergen op de achtergrond."
       },
       {
         "foto": "/assets/img/reis-tas-met-bijbels.jpg",
@@ -99,8 +99,8 @@
     {
       "slug": "hugo",
       "voornaam": "Hugo",
-      "foto": "",
-      "alt": "",
+      "foto": "/assets/img/deelnemer-hugo.jpg",
+      "alt": "Portret van Hugo",
       "kort": "",
       "tekst": "[Plaatshouder] Hier vertelt Hugo in een paar zinnen waarom hij meegaat en welke acties er gepland zijn.",
       "bank": 0,
