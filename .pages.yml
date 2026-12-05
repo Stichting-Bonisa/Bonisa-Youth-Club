@@ -419,18 +419,17 @@ content:
       - name: fotos
         label: Foto's van het werk van Bonisa
         type: object
-        description: "Komt onder 'Waarom deze reis'. Zonder foto's staan er drie lege vakken 'Foto volgt'."
+        description: "Groen blok met tekst links en een collage van vier foto's rechts. Zonder foto's staan er vier lege vakken 'Foto volgt'."
         fields:
           - { name: titel, label: Titel, type: string }
           - { name: tekst, label: Tekst, type: text }
           - name: lijst
-            label: Foto's
+            label: "Foto's (vier: 1 breed boven, 2 naast elkaar, 1 breed onder)"
             type: object
-            list: { max: 6 }
+            list: { max: 4 }
             fields:
-              - { name: foto, label: Foto, component: foto, description: "Liggend. Geen herkenbare partners of werkers, geen plaatsnamen, borden of iets waaraan je het land herkent. De naam van het bestand ook niet." }
+              - { name: foto, label: Foto, component: foto, description: "Liggend. Geen herkenbare partners of werkers, geen plaatsnamen, borden of iets waaraan je het land herkent, tenzij Bonisa de foto heeft goedgekeurd. De naam van het bestand ook niet." }
               - { name: alt, component: alt }
-              - { name: onderschrift, label: Onderschrift, type: string, description: Optioneel. Alleen "Azië", geen land of plaats. }
       - name: gift
         label: Waar is de gift voor
         type: object

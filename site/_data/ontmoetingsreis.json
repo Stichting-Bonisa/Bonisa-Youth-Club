@@ -39,37 +39,23 @@
   },
   "fotos": {
     "titel": "Het werk van Bonisa",
-    "tekst": "Een indruk van het werk dat Bonisa in Azië steunt.",
+    "tekst": "Bijbels voor wie er nog geen heeft, samenkomsten in afgelegen dorpen en voorgangers die het Evangelie doorgeven. Dit werk gaan de deelnemers met eigen ogen zien, en hieraan draagt uw gift bij.",
     "lijst": [
       {
-        "foto": "/assets/img/reis-kerkdienst.jpg",
-        "alt": "Mannen met een Bijbel op schoot tijdens een samenkomst.",
-        "onderschrift": "Samen het Woord lezen."
-      },
-      {
         "foto": "/assets/img/reis-uitdelen.jpg",
-        "alt": "Een volle zaal; een oudere vrouw krijgt een Bijbel uitgereikt.",
-        "onderschrift": "Bijbels uitdelen."
-      },
-      {
-        "foto": "/assets/img/reis-accordeon.jpg",
-        "alt": "Een jongeman speelt accordeon voor een koor.",
-        "onderschrift": "Zingen tot eer van God."
+        "alt": "Een volle zaal; een oudere vrouw krijgt een Bijbel uitgereikt."
       },
       {
         "foto": "/assets/img/reis-tas-met-bijbels.jpg",
-        "alt": "Een gehaakte tas in felle kleuren met Bijbels erin, op een rode houten bank.",
-        "onderschrift": "Altijd een Bijbel bij de hand."
-      },
-      {
-        "foto": "/assets/img/reis-dozen-bijbels.jpg",
-        "alt": "Een open kartonnen doos vol nieuwe Bijbels.",
-        "onderschrift": "Bijbels voor christenen in Azië."
+        "alt": "Een gehaakte tas in felle kleuren met Bijbels erin, op een rode houten bank."
       },
       {
         "foto": "/assets/img/reis-oude-bijbel.jpg",
-        "alt": "Een hand op een oude, versleten Bijbel.",
-        "onderschrift": "Een Bijbel die veel gelezen is."
+        "alt": "Een hand op een oude, versleten Bijbel."
+      },
+      {
+        "foto": "/assets/img/reis-kerkdienst.jpg",
+        "alt": "Mannen met een Bijbel op schoot tijdens een samenkomst."
       }
     ]
   },

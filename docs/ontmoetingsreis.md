@@ -37,7 +37,7 @@ Alles staat in Pages CMS onder **Ontmoetingsreis (sponsorpagina)**.
 - **Overzicht en export**: `/beheer/` → **Giften**. Elke deelnemer staat daar als project "Ontmoetingsreis: <voornaam>".
 - Er staan nu drie deelnemers: Adrienne, Annemarie en Hugo. Hun persoonlijke tekst is nog een plaatshouder. Nieuwe deelnemers voeg je toe zoals hierboven; ze komen vanzelf in het zoekvak.
 - **Grote foto bovenaan**: "Grote foto bovenaan", een liggende foto van minstens 1600 pixels breed. Leeg = groen vlak. Over de foto komt een donker verloop, zodat de witte tekst altijd leesbaar blijft.
-- **Foto's van het werk van Bonisa**: maximaal zes, onder "Waarom deze reis". Zolang er geen foto's zijn, staan er drie lege vakken "Foto volgt". Ook voor deze foto's gelden de regels hierboven: geen herkenbare partners, geen plaatsnamen of borden, niets in de bestandsnaam.
+- **Foto's van het werk van Bonisa**: een groen blok onder "Waarom deze reis", met tekst links en een collage van vier foto's rechts (één breed boven, twee naast elkaar, één breed onder), zonder onderschriften. Liggende foto's werken het best. Zolang er geen foto's zijn, staan er vier lege vakken "Foto volgt". Voor deze foto's gelden de regels hierboven: geen herkenbare partners, geen plaatsnamen of borden, niets in de bestandsnaam, tenzij Bonisa een foto bewust heeft goedgekeurd. In de map met foto's staan er meer (zoals `reis-accordeon.jpg` en `reis-dozen-bijbels.jpg`) om mee te wisselen.
 
 ## Hoe het werkt (techniek)
 
