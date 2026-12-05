@@ -23,6 +23,10 @@ Log in met je eigen account. Bovenaan staat een groen blok met het evenement waa
 
 Terugbetalen gaat in het dashboard van **Mollie** (Betalingen → de betaling → Terugbetalen). De bestelling staat daarna vanzelf op "Terugbetaald" en de tickets werken niet meer bij de deur.
 
+## Evenementen van bonisa.nl
+
+Ook evenementen die op bonisa.nl verkocht worden (zoals de Sterrenavond) beheer je hier. Kies het evenement in de lijst bovenaan. Bij **Gegevens van dit evenement** staat **Verkocht op**: bonisa.nl, met het adres van de bestelpagina (bijvoorbeeld `/sterrenavond/`). De ticketmail komt dan van Stichting Bonisa en de links gaan naar bonisa.nl. Uitleg voor het technisch aanspreekpunt: [ticketsysteem.md](ticketsysteem.md) §7.
+
 ## Iemand uitnodigen
 
 Nieuwe mensen nodig je uit per mail. Diegene kiest zelf een wachtwoord; jij hoeft geen wachtwoord te bedenken of door te geven.
@@ -50,6 +54,8 @@ Voor elke vrijwilliger een eigen account (rol **Scanner**), aan te maken op de b
 4. Werkt de camera niet? Typ de code onder de QR-code over in het veld **Code met de hand invoeren**.
 
 Bovenaan zie je hoeveel mensen al binnen zijn.
+
+**Ander evenement scannen**, bijvoorbeeld de Sterrenavond van bonisa.nl: open `jongerenzang.nl/scan/?evenement=sterrenavond-2027` (de vaste naam van het evenement). Zonder dat stukje scant de pagina de Jongerenzang.
 
 **Tips voor de avond**
 - Test de dag ervoor met een eigen ticket of een testbestelling.

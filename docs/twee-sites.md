@@ -7,7 +7,7 @@ Stichting Bonisa heeft twee websites, elk in een eigen repository in de GitHub-o
 | | jongerenzang.nl | bonisa.nl |
 | --- | --- | --- |
 | Repository | `Stichting-Bonisa/Bonisa-Youth-Club` (deze) | `Stichting-Bonisa/Bonisa` |
-| Voorkant | Homepage, tickets, scanpagina, **beheerpagina** | Homepage, projecten en giften, Ontmoetingsreis, nieuws, activiteiten, magazine, formulieren, ANBI, contact |
+| Voorkant | Homepage, tickets, scanpagina, **beheerpagina** | Homepage, projecten en giften, Ontmoetingsreis, nieuws, activiteiten, magazine, formulieren, ANBI, contact, Sterrenavond met tickets (besluit 78) |
 | Achterkant (`supabase/`) | **Hier**: alle migraties, functies en tests | Geen eigen achterkant; roept de functies hiernaast aan |
 | Bewerkscherm | Pages CMS op deze repository | Pages CMS op die repository |
 | Cloudflare | Eigen Worker (statische bestanden) | Eigen Worker (statische bestanden) |

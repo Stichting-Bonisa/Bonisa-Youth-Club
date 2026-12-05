@@ -7,6 +7,7 @@
 import {
   corsHeaders, DatabaseFout, doorsturen, env, json, log, maakBetaling, rpc,
 } from "../_shared/algemeen.ts";
+import { evenementSite, siteGegevens } from "../_shared/sites.ts";
 
 const MELDINGEN: Record<string, string> = {
   onbekend_evenement: "Dit evenement bestaat niet.",
@@ -53,18 +54,25 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) });
   if (req.method !== "POST") return json(req, { fout: "methode" }, 405);
 
-  const siteUrl = env("SITE_URL");
+  // The site that sells the event (jongerenzang.nl or bonisa.nl) and its
+  // order page; known once the form is read (docs/ticketsysteem.md).
+  let siteUrl = env("SITE_URL").replace(/\/$/, "");
+  let pagina = "/tickets/";
   let wilJson = false;
 
   const fout = (code: string, status = 400) =>
     wilJson
       ? json(req, { fout: code, melding: MELDINGEN[code] ?? MELDINGEN.fout }, status)
-      : doorsturen(`${siteUrl}/tickets/?fout=${code}`);
+      : doorsturen(`${siteUrl}${pagina}?fout=${code}`);
 
   try {
     const gelezen = await leesFormulier(req);
     const v = gelezen.velden;
     wilJson = gelezen.wilJson;
+
+    const verkoper = await evenementSite(v.evenement ?? "");
+    siteUrl = siteGegevens(verkoper.site).url;
+    pagina = verkoper.pagina;
 
     // Hidden field that people don't see but spam bots fill in.
     if ((v.website ?? "").trim() !== "") {

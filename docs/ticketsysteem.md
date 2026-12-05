@@ -1,6 +1,6 @@
 # Ticketsysteem
 
-Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 4 november 2026.
+Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 5 december 2026.
 
 Fase 2 (bestellen en betalen) en fase 3 (ticketmail, ticketpagina, scannen, beheer, nieuwsbrief) zijn gebouwd en lokaal getest. Handleiding voor kantoor: [beheer-tickets.md](beheer-tickets.md).
 
@@ -178,3 +178,34 @@ Live gaan met echte betalingen: alleen de `MOLLIE_API_KEY` vervangen door de `li
 1. Op `/beheer/`: **+ Nieuw evenement**, bijvoorbeeld vaste naam `jongerenzang-2028`.
 2. In Cloudflare (Settings → Build → Build variables and secrets) de variabele `EVENEMENT` op die vaste naam zetten en opnieuw bouwen. De bestel- en scanpagina gebruiken dan het nieuwe evenement.
 3. Tickets van vorig jaar worden bij het scannen herkend als "ander evenement".
+
+## 7. Evenementen op bonisa.nl
+
+Sinds 5 december 2026 (besluit 78) kan een evenement ook op bonisa.nl verkocht worden, bijvoorbeeld de Sterrenavond. Alles werkt hetzelfde (database, Mollie, ticketmail, scannen, beheer); alleen de site verschilt.
+
+Per evenement staan in de tabel `events` twee extra velden, in te stellen op `/beheer/`:
+
+| Veld | Betekenis |
+| --- | --- |
+| **Verkocht op** (`site`) | `jongerenzang` of `bonisa` |
+| **Adres van de bestelpagina** (`pagina`) | Waar het bestelformulier staat, bijvoorbeeld `/tickets/` of `/sterrenavond/`. Een formulier zonder JavaScript met een fout komt hier terug |
+
+Wat daaruit volgt (`supabase/functions/_shared/sites.ts`):
+
+| | jongerenzang.nl | bonisa.nl |
+| --- | --- | --- |
+| Site (terug na Mollie, links in de mail) | `SITE_URL` | `BONISA_SITE_URL`, leeg = `GIFTEN_SITE_URL` |
+| Afzender ticketmail | `MAIL_FROM`, `MAIL_FROM_NAAM` | `BONISA_MAIL_FROM` (leeg = `GIFTEN_MAIL_FROM`), `BONISA_MAIL_FROM_NAAM` (leeg = "Stichting Bonisa"), `BONISA_MAIL_REPLY_TO` |
+| Toon van de mail | "je" | "u" |
+| Bedank- en ticketpagina | `/tickets/bedankt/`, `/tickets/mijn/` | dezelfde adressen op bonisa.nl (repository Bonisa) |
+
+**Online zetten voor bonisa.nl** (eenmalig):
+
+1. `npx supabase@3.0.0 db push --remote` en `npx supabase@3.0.0 functions deploy` (nieuwe migratie en functies).
+2. Secrets: `npx supabase@3.0.0 secrets set BONISA_MAIL_FROM=tickets@bonisa.nl` (het domein bonisa.nl moet in MailerSend geverifieerd zijn, net als voor de giften). `SITE_ORIGINS` moet het adres van bonisa.nl al bevatten (zie [twee-sites.md](twee-sites.md)).
+3. Op `/beheer/`: **+ Nieuw evenement**, vaste naam bijvoorbeeld `sterrenavond-2027`, **Verkocht op** bonisa.nl, adres `/sterrenavond/`. Daarna de verkoop openen.
+4. De vaste naam staat ook in `site/_data/sterrenavond.json` van bonisa.nl (veld `evenement`); die moeten gelijk zijn.
+
+**Scannen** van een ander evenement dan dat van dit jaar: open `/scan/?evenement=sterrenavond-2027` op jongerenzang.nl. Tickets van een ander evenement geven "Ander evenement".
+
+**Mollie:** de tickets op bonisa.nl lopen via hetzelfde websiteprofiel als de tickets van jongerenzang.nl (`MOLLIE_API_KEY`). Op het afschrift staat dan de naam van dat profiel. Een eigen profiel per site kan later, maar dan moet de webhook per evenement de juiste sleutel kiezen.

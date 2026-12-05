@@ -4,7 +4,10 @@
   const root = document.querySelector("[data-inloggen]");
   if (!root || !window.jsQR) return;
 
-  const evenement = root.dataset.evenement;
+  // Another event than the one of this year (e.g. the Sterrenavond of bonisa.nl):
+  // /scan/?evenement=<vaste naam>. docs/ticketsysteem.md
+  const gekozen = new URLSearchParams(location.search).get("evenement") ?? "";
+  const evenement = /^[a-z0-9-]{1,60}$/.test(gekozen) ? gekozen : root.dataset.evenement;
   const video = root.querySelector("[data-video]");
   const cameraKnop = root.querySelector('[data-actie="camera"]');
   const uitslag = root.querySelector("[data-uitslag]");
