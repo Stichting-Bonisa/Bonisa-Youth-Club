@@ -5,15 +5,27 @@
 //   SUPABASE_PUBLIEKE_SLEUTEL    the "publishable" key (sb_publishable_...);
 //                                public by design: it only allows logging in
 // Without them, the local test environment is used (npm run db:start).
+// On Cloudflare (Workers Builds sets WORKERS_CI) the build stops with a clear
+// message when FUNCTIES_URL or SUPABASE_PUBLIEKE_SLEUTEL is missing, instead of
+// quietly building a site that tries to log in on 127.0.0.1 (the local test
+// Supabase) and fails with "Controleer je internetverbinding".
+function verplicht(naam) {
+  if (process.env.WORKERS_CI && !(process.env[naam] || "").trim()) {
+    throw new Error(`${naam} ontbreekt in de bouwvariabelen van Cloudflare (Settings → Build → Build variables and secrets, docs/ticketsysteem.md §5).`);
+  }
+}
+
 export default function () {
-  const functiesUrl = (process.env.FUNCTIES_URL || "http://127.0.0.1:54321/functions/v1").replace(/\/$/, "");
+  verplicht("FUNCTIES_URL");
+  verplicht("SUPABASE_PUBLIEKE_SLEUTEL");
+  const functiesUrl = (process.env.FUNCTIES_URL || "http://127.0.0.1:54321/functions/v1").trim().replace(/[\/.\s]+$/, "");
   const herkomst = new URL(functiesUrl).origin;
   return {
     functiesUrl,
     herkomst,
     authUrl: `${herkomst}/auth/v1`,
     // Local default key of every Supabase CLI install (not a secret).
-    publiekeSleutel: process.env.SUPABASE_PUBLIEKE_SLEUTEL || "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+    publiekeSleutel: (process.env.SUPABASE_PUBLIEKE_SLEUTEL || "").trim() || "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
     evenement: process.env.EVENEMENT || "jongerenzang-2027",
   };
 }

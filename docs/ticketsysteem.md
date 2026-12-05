@@ -211,6 +211,7 @@ De site van bonisa.nl heeft daarvoor dan een bestelpagina, `<pagina>bedankt/` en
 | "E-mailadres of wachtwoord klopt niet." | Verkeerd wachtwoord of e-mailadres |
 | "Je wachtwoord klopt, maar de functies zijn vanaf dit adres niet bereikbaar…" | Het adres van de site staat niet in de secret `SITE_ORIGINS` (komma's ertussen, geen `/` aan het eind). Testversies per pull request (`<code>-bonisa-youth-club…workers.dev`) staan er nooit in: gebruik het vaste adres. Of een functie start niet: kijk in Supabase bij Edge Functions → beheer → Logs |
 | "Inloggen lukt nu niet. Controleer je internetverbinding." | Supabase is helemaal niet bereikbaar: geen internet, of `FUNCTIES_URL` in Cloudflare klopt niet |
+| Idem, en in de console staat `127.0.0.1:54321` | De site is gebouwd zonder `FUNCTIES_URL` (of je bent op `localhost`). Zet de bouwvariabelen in Cloudflare (stap 8 hierboven) en bouw opnieuw. Sinds 5 december stopt een bouw op Cloudflare zonder deze variabelen met een duidelijke melding |
 
 ### Scannen
 
