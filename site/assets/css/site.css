@@ -1361,3 +1361,174 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
 .reis-geef .formulier .knop:disabled { opacity: 0.6; cursor: not-allowed; }
 .reis-over { flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .reis-over h2 { font-size: 32px; }
+
+/* ---------- Sterrenavond (/sterrenavond/, docs/sterrenavond.md) ----------
+  Een eigen, heel donkere sfeer: nachtelijk bos met sterren. Geldt voor elke
+  pagina met paginaKlasse "nacht" (ook de bedankpagina).
+  Kleuren alleen hier aanpassen. Contrast: --nacht-tekst 15:1, --nacht-gedempt 10:1
+  op --nacht; oranje knoppen met donkere tekst (4,8:1).
+*/
+.nacht {
+  --nacht: #0a120d;        /* bijna zwart, met een zweem bosgroen */
+  --nacht-bos: #0f1d15;    /* donkere bosgrond, voor blokken */
+  --nacht-mos: #17301f;    /* donkergroen, voor kaarten en het formulier */
+  --nacht-lijn: #2a4a33;
+  --nacht-tekst: #e8eee2;
+  --nacht-gedempt: #b8c6ae;
+  --nacht-ster: #f3e3a6;   /* warm sterrenlicht, voor accenten */
+  background: var(--nacht);
+  color: var(--nacht-tekst);
+}
+.nacht a { color: var(--nacht-ster); }
+.nacht a:hover { color: var(--nacht-tekst); }
+.nacht a.knop--oranje, .nacht a.knop--oranje:hover { color: var(--tekst); }
+.nacht :focus-visible { outline-color: var(--nacht-ster); }
+.nacht .menubalk { background: var(--nacht); border-bottom: 1px solid var(--nacht-lijn); }
+.nacht .footer { background: var(--nacht-bos); border-top: 1px solid var(--nacht-lijn); }
+.nacht .footer a { color: var(--nacht-tekst); }
+
+.knop--nacht {
+  background: transparent;
+  color: var(--nacht-tekst, var(--wit));
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.nacht a.knop--nacht, .nacht a.knop--nacht:hover, .knop--nacht:hover { color: var(--nacht-ster); filter: none; }
+
+.nacht-label {
+  font-family: var(--font-streamer);
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: var(--nacht-ster);
+  line-height: 1.2;
+}
+.nacht-kop { font-size: clamp(34px, 5vw, 56px); margin-bottom: 32px; }
+.nacht-tekst { display: flex; flex-direction: column; gap: 16px; }
+.nacht .klein { color: var(--nacht-gedempt); }
+
+/* Hero: sterrenhemel van CSS-stipjes boven een silhouet van dennen. */
+.nacht-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 12vw, 140px) 0 clamp(120px, 16vw, 200px);
+  /* Lichter aan de horizon, zodat de dennen afsteken tegen de lucht. */
+  background:
+    radial-gradient(ellipse at 70% 0%, #173022 0%, transparent 60%),
+    linear-gradient(to bottom, var(--nacht) 0%, #10241a 70%, #1d3a28 100%);
+}
+.nacht-hero__sterren, .nacht-hero__sterren::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 160px 60px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1px 1px at 230px 170px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 50px 200px, #dfe8ff 50%, transparent 51%),
+    radial-gradient(2px 2px at 260px 20px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 130px 230px, #fff 50%, transparent 51%);
+  background-size: 290px 250px;
+  opacity: 0.85;
+}
+.nacht-hero__sterren::after {
+  content: "";
+  background-image:
+    radial-gradient(1px 1px at 70px 80px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 190px 140px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1px 1px at 330px 40px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 280px 260px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 10px 300px, #fff 50%, transparent 51%);
+  background-size: 370px 330px;
+  animation: twinkel 5s ease-in-out infinite alternate;
+}
+@keyframes twinkel { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nacht-hero__sterren::after { animation: none; } }
+
+.nacht-hero__inhoud { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.nacht-hero h1 { font-size: clamp(48px, 9vw, 112px); line-height: 0.92; max-width: 11ch; }
+.nacht-hero__onder { font-family: var(--font-inleiding); font-size: clamp(20px, 2.4vw, 26px); color: var(--nacht-gedempt); max-width: 34ch; line-height: 1.4; }
+.nacht-hero__bos {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  width: 100%;
+  height: clamp(70px, 11vw, 160px);
+  fill: var(--nacht);
+}
+
+.nacht-feiten {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px 32px;
+  width: 100%;
+  max-width: 900px;
+}
+.nacht-feiten li { display: flex; flex-direction: column; font-weight: 700; font-size: 19px; line-height: 1.3; }
+.nacht-feiten__wat { font-weight: 400; font-size: 15px; color: var(--nacht-gedempt); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.nacht-blok { padding: var(--sectie) 0; }
+.nacht-blok + .nacht-blok { border-top: 1px solid var(--nacht-lijn); }
+
+.nacht-intro__raster { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.nacht-inleiding { font-family: var(--font-inleiding); font-size: clamp(19px, 2vw, 22px); line-height: 1.6; }
+.nacht-citaat { border-left: 3px solid var(--nacht-ster); padding-left: 24px; }
+.nacht-citaat blockquote { margin: 0; font-family: var(--font-inleiding); font-style: italic; font-size: 20px; line-height: 1.5; }
+.nacht-citaat figcaption { margin-top: 12px; color: var(--nacht-gedempt); font-size: 16px; }
+@media (max-width: 800px) { .nacht-intro__raster { grid-template-columns: 1fr; } }
+
+.nacht-programma { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 860px; }
+.nacht-programma__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 32px;
+  padding: 0 0 36px 32px;
+  border-left: 2px solid var(--nacht-lijn);
+}
+.nacht-programma__item:last-child { padding-bottom: 0; }
+/* Een ster op de tijdlijn. */
+.nacht-programma__item::before {
+  content: "";
+  position: absolute;
+  left: -9px; top: 4px;
+  width: 16px; height: 16px;
+  background: var(--nacht-ster);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.nacht-programma__tijd { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; font-size: 26px; color: var(--nacht-ster); line-height: 1.1; }
+.nacht-programma h3 { font-size: 26px; margin-bottom: 8px; }
+.nacht-programma p { color: var(--nacht-gedempt); }
+@media (max-width: 640px) { .nacht-programma__item { grid-template-columns: 1fr; } }
+
+.nacht-project { background: var(--nacht-bos); }
+.nacht-project__raster { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.nacht-project__foto { width: 100%; border-radius: var(--rond); clip-path: var(--rafel-rondom); filter: brightness(0.9); }
+.nacht-project__tekst { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.nacht-project__tekst .nacht-kop { margin-bottom: 0; }
+@media (max-width: 800px) { .nacht-project__raster { grid-template-columns: 1fr; } }
+
+.nacht-praktisch { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
+.nacht-praktisch li { background: var(--nacht-mos); border-radius: var(--rond); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.nacht-praktisch h3 { font-size: 24px; color: var(--nacht-ster); }
+.nacht-praktisch p { color: var(--nacht-tekst); font-size: 17px; }
+
+.nacht-tickets__raster { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+.nacht-tickets__uitleg { display: flex; flex-direction: column; gap: 20px; }
+.nacht-tickets__uitleg .nacht-kop { margin-bottom: 0; }
+.nacht-samenvatting { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; }
+.nacht-samenvatting dt { color: var(--nacht-gedempt); }
+.nacht-samenvatting dd { margin: 0; font-weight: 700; }
+@media (max-width: 900px) { .nacht-tickets__raster { grid-template-columns: 1fr; } }
+
+.nacht-formulier { background: var(--nacht-mos); border-radius: var(--rond); padding: clamp(24px, 4vw, 40px); border: 1px solid var(--nacht-lijn); }
+.nacht .vinkje { color: var(--nacht-tekst); }
+.nacht .vinkje input { accent-color: var(--oranje); }
+.nacht .totaal { background: var(--nacht); border: 1px solid var(--nacht-lijn); }
+.nacht .totaal__bedrag span { color: var(--nacht-gedempt); }
+.nacht-formulier .knop:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Bedankpagina in dezelfde sfeer. */
+.nacht-smal { max-width: 860px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: var(--sectie); }
+.nacht-smal h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1; }
+.nacht .uitslag__teken { background: var(--nacht-ster); color: var(--tekst); }

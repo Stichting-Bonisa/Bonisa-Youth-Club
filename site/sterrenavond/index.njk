@@ -1,0 +1,181 @@
+---
+layout: base.njk
+permalink: /sterrenavond/
+paginaKlasse: nacht
+eenvoudigeKop: true
+merk: bonisa
+merkLink: https://www.bonisa.nl
+terug: { link: "#tickets", tekst: "Tickets bestellen" }
+eleventyComputed:
+  titel: "{{ sterrenavond.titel }} · Bonisa"
+  beschrijving: "{{ sterrenavond.ondertitel }}. D.V. {{ sterrenavond.datum | datumLang }}, {{ sterrenavond.plaats }}."
+scripts: ["/assets/js/bestellen.js"]
+---
+{#- Sterrenavond: evenementpagina met tickets (docs/sterrenavond.md).
+    Teksten: site/_data/sterrenavond.json (bewerkscherm → Sterrenavond).
+    Tickets: het ticketsysteem; het evenement heet in /beheer/ zoals "evenement" in het datafile. -#}
+{%- set s = sterrenavond -%}
+{%- set maxPerBestelling = 50 -%}
+
+<section class="nacht-hero" aria-labelledby="kop-sterrenavond">
+  <div class="nacht-hero__sterren" aria-hidden="true"></div>
+  <div class="container nacht-hero__inhoud">
+    <p class="nacht-label">{{ s.label }}</p>
+    <h1 id="kop-sterrenavond">{{ s.titel }}</h1>
+    <p class="nacht-hero__onder">{{ s.ondertitel }}</p>
+    <ul class="nacht-feiten">
+      <li><span class="nacht-feiten__wat">Wanneer</span>D.V. {{ s.datum | datumLang }}</li>
+      <li><span class="nacht-feiten__wat">Aanvang</span>{{ s.aanvang }} uur</li>
+      <li><span class="nacht-feiten__wat">Waar</span>{{ s.locatie }}, {{ s.plaats }}</li>
+      <li><span class="nacht-feiten__wat">Toegang</span>{{ s.prijs | euroKort }} per persoon</li>
+    </ul>
+    <div class="knoppen">
+      <a class="knop knop--oranje knop--groot" href="#tickets">Bestel tickets</a>
+      <a class="knop knop--nacht knop--groot" href="#programma">Bekijk het programma</a>
+    </div>
+  </div>
+  {#- Silhouette of a pine forest along the bottom edge. -#}
+  <svg class="nacht-hero__bos" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 160V118l18-30 14 26 16-52 20 44 12-22 18 34 22-70 24 58 14-26 16 30 20-62 22 50 12-20 18 36 24-80 26 66 14-24 16 28 20-56 22 46 14-18 16 32 26-74 24 60 12-22 18 30 22-64 20 48 14-20 18 34 24-84 26 70 12-24 16 26 22-58 20 44 14-16 18 30 24-72 26 62 14-26 16 30 20-60 22 48 12-18 18 34 26-78 24 64 14-22 16 28 22-62 20 46 14-20 18 32 24-70 26 60 12-26 16 30 22-56 20 44 14-18 18 34 24-76 26 64 14-24 16 28 20-60 22 48 12-20 18 32 26-72 24 58 14-22 16 30 22-54 20 42 14-18 18 34 V160Z"/>
+  </svg>
+</section>
+
+<section class="nacht-blok nacht-intro" aria-label="Over de avond">
+  <div class="container nacht-intro__raster">
+    <div class="nacht-tekst nacht-inleiding">{{ s.intro | renderContent("md") | safe }}</div>
+    {%- if s.bijbeltekst.tekst %}
+    <figure class="nacht-citaat">
+      <blockquote><p>{{ s.bijbeltekst.tekst }}</p></blockquote>
+      <figcaption>{{ s.bijbeltekst.bron }}</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="nacht-blok" id="programma" aria-labelledby="kop-programma">
+  <div class="container">
+    <h2 id="kop-programma" class="nacht-kop">{{ s.programmaTitel }}</h2>
+    <ol class="nacht-programma">
+      {%- for p in s.programma %}
+      <li class="nacht-programma__item">
+        <p class="nacht-programma__tijd">{{ p.tijd }}</p>
+        <div>
+          <h3>{{ p.titel }}</h3>
+          <p>{{ p.tekst }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="nacht-blok nacht-project" aria-labelledby="kop-project">
+  <div class="container nacht-project__raster">
+    {%- if s.project.foto %}
+    <img class="nacht-project__foto" src="{{ s.project.foto }}" alt="{{ s.project.alt }}" sizes="(min-width: 900px) 560px, 100vw">
+    {%- endif %}
+    <div class="nacht-project__tekst">
+      <p class="nacht-label">{{ s.project.kop }}</p>
+      <h2 id="kop-project" class="nacht-kop">{{ s.project.titel }}</h2>
+      <div class="nacht-tekst">{{ s.project.tekst | renderContent("md") | safe }}</div>
+      {%- if s.project.link %}
+      <div class="knoppen">
+        <a class="knop knop--nacht" href="{{ s.project.link }}">{{ s.project.knop }}</a>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="nacht-blok" aria-labelledby="kop-praktisch">
+  <div class="container">
+    <h2 id="kop-praktisch" class="nacht-kop">{{ s.praktischTitel }}</h2>
+    <ul class="nacht-praktisch">
+      {%- for p in s.praktisch %}
+      <li>
+        <h3>{{ p.titel }}</h3>
+        <p>{{ p.tekst }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="nacht-blok nacht-tickets" id="tickets" aria-labelledby="kop-tickets">
+  <div class="container nacht-tickets__raster">
+    <div class="nacht-tickets__uitleg">
+      <h2 id="kop-tickets" class="nacht-kop">{{ s.ticketsTitel }}</h2>
+      <p>{{ s.ticketsTekst }}</p>
+      <dl class="nacht-samenvatting">
+        <dt>Wanneer</dt><dd>D.V. {{ s.datum | datumLang }}, {{ s.aanvang }} uur</dd>
+        <dt>Waar</dt><dd>{{ s.locatie }}, {{ s.plaats }}</dd>
+        <dt>Prijs</dt><dd>{{ s.prijs | euro }} per persoon</dd>
+        <dt>Opbrengst</dt><dd>Bonisa-project 68A, voedsel voor vluchtelingen</dd>
+      </dl>
+    </div>
+
+    {%- if s.verkoopOpen %}
+    <form id="bestelformulier" class="formulier nacht-formulier" method="post" action="{{ ticketsysteem.functiesUrl }}/create-order"
+      data-functies="{{ ticketsysteem.functiesUrl }}" data-evenement="{{ s.evenement }}"
+      data-prijs-cent="{{ (s.prijs * 100) | round }}" data-max="{{ maxPerBestelling }}" novalidate>
+      <p class="klein">Velden met * zijn verplicht.</p>
+
+      <div class="melding" id="melding" role="alert" hidden></div>
+
+      <input type="hidden" name="evenement" value="{{ s.evenement }}">
+      {#- Spamval: mensen zien dit veld niet, robots vullen het in. #}
+      <div class="visueel-verborgen" aria-hidden="true">
+        <label for="website">Laat dit veld leeg</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="velden">
+        <div class="veld">
+          <label for="voornaam">Voornaam *</label>
+          <input id="voornaam" name="voornaam" type="text" required maxlength="100" autocomplete="given-name">
+        </div>
+        <div class="veld">
+          <label for="achternaam">Achternaam *</label>
+          <input id="achternaam" name="achternaam" type="text" required maxlength="100" autocomplete="family-name">
+        </div>
+        <div class="veld">
+          <label for="email">E-mailadres *</label>
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+        </div>
+        <div class="veld">
+          <label for="telefoon">Telefoonnummer</label>
+          <input id="telefoon" name="telefoon" type="tel" maxlength="30" autocomplete="tel">
+        </div>
+        <div class="veld">
+          <label for="woonplaats">Woonplaats *</label>
+          <input id="woonplaats" name="woonplaats" type="text" required maxlength="100" autocomplete="address-level2">
+        </div>
+        <div class="veld">
+          <label for="aantal">Aantal personen *</label>
+          <div class="teller">
+            <button type="button" class="teller__knop" data-stap="-1" aria-label="Eén ticket minder" hidden>−</button>
+            <input id="aantal" name="aantal" type="number" inputmode="numeric" min="1" max="{{ maxPerBestelling }}" value="1" required>
+            <button type="button" class="teller__knop" data-stap="1" aria-label="Eén ticket meer" hidden>+</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="vinkje" for="akkoord">
+        <input id="akkoord" name="akkoord" type="checkbox" required>
+        <span>Ik ga akkoord met de <a href="{{ stichting.documenten.voorwaarden }}">algemene voorwaarden</a> en de <a href="{{ stichting.documenten.privacy }}">privacyverklaring</a>. *</span>
+      </label>
+
+      <div class="totaal">
+        <div class="totaal__bedrag">
+          <span id="totaal-regel">1 × {{ s.prijs | euro }}</span>
+          <strong id="totaal" aria-live="polite">{{ s.prijs | euro }}</strong>
+        </div>
+        <button type="submit" class="knop knop--oranje knop--groot" id="bestelknop">Bestel tickets</button>
+      </div>
+      <p class="klein">Je betaalt met iDEAL op de beveiligde pagina van Mollie. Daarna krijg je je tickets per e-mail.</p>
+    </form>
+    {%- else %}
+    <p class="nacht-formulier">{{ s.gesloten }}</p>
+    {%- endif %}
+  </div>
+</section>

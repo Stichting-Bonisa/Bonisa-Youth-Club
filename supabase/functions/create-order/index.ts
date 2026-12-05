@@ -110,7 +110,8 @@ Deno.serve(async (req) => {
         bedragCent: bestelling.bedrag_cent,
         omschrijving: `${bestelling.aantal}× ticket ${bestelling.evenement}`,
         orderId: bestelling.order_id,
-        redirectUrl: `${siteUrl}/tickets/bedankt/?bestelling=${bestelling.order_id}`,
+        // Thank-you page next to the order page: /tickets/bedankt/, /sterrenavond/bedankt/
+        redirectUrl: `${siteUrl}${pagina}bedankt/?bestelling=${bestelling.order_id}`,
         // Without a public address (local development) Mollie cannot call us;
         // the thank-you page then checks the status itself (see ticketinfo).
         webhookUrl: functiesUrl ? `${functiesUrl}/mollie-webhook?forceFunctionRegion=eu-central-1` : "",

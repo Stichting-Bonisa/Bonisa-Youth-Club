@@ -576,7 +576,7 @@ test("evenement op bonisa.nl: terug naar die pagina, ticketmail van Stichting Bo
   const b = await betaaldeBestelling({ evenement: STER, aantal: "2" });
   assert.equal(b.order.bedrag_cent, 3000);
   const betaling = (await verzoeken()).find((v) => v.methode === "POST" && v.body?.metadata?.order_id === b.id);
-  assert.match(betaling.body.redirectUrl, new RegExp(`/tickets/bedankt/\\?bestelling=${b.id}$`));
+  assert.match(betaling.body.redirectUrl, new RegExp(`/sterrenavond/bedankt/\\?bestelling=${b.id}$`));
   const [m] = await mailsAan(b.email);
   assert.match(m.subject, /^Uw tickets voor Sterrenavond op de Veluwe$/);
   assert.match(m.from.email, /@bonisa\.nl$/);
