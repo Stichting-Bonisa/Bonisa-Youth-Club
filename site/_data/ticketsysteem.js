@@ -11,7 +11,10 @@
 // Supabase) and fails with "Controleer je internetverbinding".
 function verplicht(naam) {
   if (process.env.WORKERS_CI && !(process.env[naam] || "").trim()) {
-    throw new Error(`${naam} ontbreekt in de bouwvariabelen van Cloudflare (Settings → Build → Build variables and secrets, docs/ticketsysteem.md §5).`);
+    // Names that look alike, to spot a typo or a space in the name (values are never shown).
+    const lijkend = Object.keys(process.env).filter((k) => /FUNCTIES|SUPABASE|SLEUTEL/i.test(k));
+    throw new Error(`${naam} ontbreekt in de bouwvariabelen van Cloudflare (Settings → Build → Build variables and secrets, docs/ticketsysteem.md §5). ` +
+      `Wel gevonden: ${lijkend.length ? lijkend.map((k) => JSON.stringify(k)).join(", ") : "geen variabelen met FUNCTIES, SUPABASE of SLEUTEL in de naam"}.`);
   }
 }
 
