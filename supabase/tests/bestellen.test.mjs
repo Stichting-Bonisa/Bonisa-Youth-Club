@@ -382,6 +382,7 @@ test("beheer: evenement instellen en accounts voor scanners", async () => {
 
   assert.equal((await (await opslaan({ max_tickets: 1 })).json()).fout, "minder_dan_verkocht");
   assert.equal((await (await opslaan({ prijs_cent: -1 })).json()).fout, "ongeldig_prijs_cent");
+  assert.equal((await (await opslaan({ begint_op: "0007-02-12T18:00:00Z" })).json()).fout, "ongeldig_begint_op");
   const [nu] = await (await opslaan({ max_per_bestelling: 8 })).json();
   assert.equal(nu.max_per_bestelling, 8);
   await opslaan({ max_per_bestelling: 10 });

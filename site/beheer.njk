@@ -68,7 +68,7 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
             <input id="nw-slug" name="slug" required pattern="[a-z0-9\-]+" maxlength="60" aria-describedby="nw-slug-uitleg">
             <p class="veld__uitleg" id="nw-slug-uitleg">Kleine letters, cijfers en streepjes, bijvoorbeeld jongerenzang-2028. De site zoekt het evenement hiermee op; je kunt hem later niet meer veranderen.</p>
           </div>
-          <div class="veld"><label for="nw-begint">Begint op</label><input id="nw-begint" name="begint_op" type="datetime-local" required></div>
+          <div class="veld"><label for="nw-begint">Begint op</label><input id="nw-begint" name="begint_op" type="datetime-local" min="2020-01-01T00:00" max="2100-12-31T23:59" required></div>
           <div class="veld"><label for="nw-locatie">Locatie</label><input id="nw-locatie" name="locatie" required maxlength="120"></div>
           <div class="veld"><label for="nw-prijs">Prijs per ticket (€)</label><input id="nw-prijs" name="prijs" inputmode="decimal" required pattern="\d+([,.]\d{1,2})?"></div>
           <div class="veld"><label for="nw-max">Aantal tickets</label><input id="nw-max" name="max_tickets" type="number" min="1" required></div>
@@ -135,7 +135,7 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
       <form class="formulier" data-evenementformulier>
         <div class="velden">
           <div class="veld"><label for="ev-naam">Naam</label><input id="ev-naam" name="naam" required maxlength="120"></div>
-          <div class="veld"><label for="ev-begint">Begint op</label><input id="ev-begint" name="begint_op" type="datetime-local" required></div>
+          <div class="veld"><label for="ev-begint">Begint op</label><input id="ev-begint" name="begint_op" type="datetime-local" min="2020-01-01T00:00" max="2100-12-31T23:59" required></div>
           <div class="veld"><label for="ev-locatie">Locatie</label><input id="ev-locatie" name="locatie" required maxlength="120"></div>
           <div class="veld">
             <label for="ev-prijs">Prijs per ticket (€)</label>
@@ -160,8 +160,8 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
           <summary>Verkoop automatisch openen of sluiten</summary>
           <p class="tekst-gedempt">Laat leeg als je de verkoop met de knop bovenaan bedient. Zonder sluitmoment sluit de verkoop bij het begin van het evenement.</p>
           <div class="velden">
-            <div class="veld"><label for="ev-open">Opent op</label><input id="ev-open" name="verkoop_open_vanaf" type="datetime-local"></div>
-            <div class="veld"><label for="ev-dicht">Sluit op</label><input id="ev-dicht" name="verkoop_dicht_op" type="datetime-local"></div>
+            <div class="veld"><label for="ev-open">Opent op</label><input id="ev-open" name="verkoop_open_vanaf" type="datetime-local" min="2020-01-01T00:00" max="2100-12-31T23:59"></div>
+            <div class="veld"><label for="ev-dicht">Sluit op</label><input id="ev-dicht" name="verkoop_dicht_op" type="datetime-local" min="2020-01-01T00:00" max="2100-12-31T23:59"></div>
           </div>
         </details>
         <div><button class="knop knop--groen" type="submit">Wijzigingen opslaan</button></div>

@@ -54,7 +54,8 @@ function evenementVelden(e: Record<string, unknown>) {
       return null;
     }
     const d = new Date(w);
-    if (isNaN(d.getTime())) throw new Fout(`ongeldig_${k}`);
+    // A year like 7 or 20277 is a typing error (the date field allows it).
+    if (isNaN(d.getTime()) || d.getUTCFullYear() < 2020 || d.getUTCFullYear() > 2100) throw new Fout(`ongeldig_${k}`);
     return d.toISOString();
   };
   const slug = String(e.slug ?? "");

@@ -10,7 +10,7 @@ Log in met je eigen account. Bovenaan staat een groen blok met het evenement waa
 
 | Onderdeel | Wat je er doet |
 | --- | --- |
-| **Ticketverkoop** (groene blok) | Eén knop: **Verkoop openen** of **Verkoop sluiten**. Daarboven staat of de verkoop nu open of dicht is |
+| **Ticketverkoop** (groene blok) | Eén knop: **Verkoop openen** of **Verkoop sluiten**. Daarboven staat of de verkoop nu open of dicht is. Is het evenement al begonnen of voorbij, dan is de knop weg; staat er een verkeerd jaartal bij "Begint op", pas dat dan aan |
 | **Aantal tickets** (groene blok) | Pas het getal aan en klik **Opslaan**. Lager dan wat al verkocht is kan niet |
 | **Cijfers** | Verkocht, opbrengst, bestellingen, en op de avond zelf hoeveel mensen binnen zijn |
 | **Bestellingen** | Zoeken op naam, e-mail of woonplaats. Kreeg iemand geen mail? Klik bij die bestelling op **Opnieuw** |

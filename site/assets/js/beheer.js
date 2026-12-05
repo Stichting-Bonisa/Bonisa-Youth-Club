@@ -21,6 +21,7 @@
     al_aangemeld: "Dit account heeft al een wachtwoord gekozen.",
     ongeldig_slug: "De vaste naam mag alleen kleine letters, cijfers en streepjes bevatten.",
     ongeldig_pagina: "Het adres van de bestelpagina mag alleen kleine letters, cijfers, streepjes en / bevatten, bijvoorbeeld /sterrenavond/.",
+    ongeldig_begint_op: "Kies een geldige datum en tijd voor het begin, met een jaartal van vier cijfers (bijvoorbeeld 2027).",
     ongeldige_periode: "Kies een geldige periode: de begindatum vóór de einddatum.",
     geen_toegang: "Dit account heeft geen toegang.",
   };
@@ -84,6 +85,8 @@
       nog_niet_open: gepland ? ["Dicht", "dicht", `Opent automatisch op ${datumTijd(e.verkoop_open_vanaf)}.`] : ["Dicht", "dicht", "Bezoekers kunnen nu geen tickets bestellen."],
       gesloten: ["Dicht", "dicht", voorbij ? "Het evenement is begonnen of voorbij." : `Gesloten sinds ${datumTijd(e.verkoop_dicht_op)}.`],
     }[c.verkoop] ?? [c.verkoop, "dicht", ""];
+    // A past start time hides the button; say why, so a wrong date is easy to spot.
+    if (voorbij) status[2] = "Het evenement is begonnen of voorbij, dus de verkoop kan niet meer open. Klopt de datum niet? Pas \"Begint op\" hieronder aan.";
     pil.textContent = status[0];
     pil.dataset.soort = status[1];
     uitleg.textContent = status[2];
