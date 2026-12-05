@@ -21,7 +21,7 @@
     al_aangemeld: "Dit account heeft al een wachtwoord gekozen.",
     ongeldig_slug: "De vaste naam mag alleen kleine letters, cijfers en streepjes bevatten.",
     ongeldig_pagina: "Het adres van de bestelpagina mag alleen kleine letters, cijfers, streepjes en / bevatten, bijvoorbeeld /sterrenavond/.",
-    ongeldig_begint_op: "Kies een geldige datum en tijd voor het begin, met een jaartal van vier cijfers (bijvoorbeeld 2027).",
+    ongeldig_begint_op: "Kies een geldige datum en tijd, met een jaartal van vier cijfers (bijvoorbeeld 2027).",
     ongeldige_periode: "Kies een geldige periode: de begindatum vóór de einddatum.",
     geen_toegang: "Dit account heeft geen toegang.",
   };
@@ -200,9 +200,15 @@
     if (!iso) return "";
     const d = new Date(iso);
     const p = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    return `${String(d.getFullYear()).padStart(4, "0")}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
   };
-  const isoVan = (w) => (w ? new Date(w).toISOString() : "");
+  // A year below 2020 is a typing error; refuse it here with a clear message.
+  const isoVan = (w) => {
+    if (!w) return "";
+    const d = new Date(w);
+    if (isNaN(d.getTime()) || d.getFullYear() < 2020 || d.getFullYear() > 2100) throw new Error(FOUTEN.ongeldig_begint_op);
+    return d.toISOString();
+  };
   const centen = (tekst) => {
     const [heel, deel = ""] = tekst.replace(",", ".").split(".");
     return Number(heel) * 100 + Number(deel.padEnd(2, "0"));
@@ -223,6 +229,12 @@
   }
 
   const formulier = $("[data-evenementformulier]");
+  // A field with an error inside a closed <details> cannot show its message
+  // (Safari then refuses to save without a word): open the block first.
+  formulier.addEventListener("invalid", (ev) => {
+    const blok = ev.target.closest("details");
+    if (blok && !blok.open) blok.open = true;
+  }, true);
   function vulEvenementformulier(e) {
     const f = formulier.elements;
     f.naam.value = e.naam;
