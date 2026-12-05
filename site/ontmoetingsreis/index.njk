@@ -99,22 +99,26 @@ eleventyComputed:
 {%- if reis.fotos %}
 {#- Text on the left, a collage of up to four photos on the right (no captions). #}
 <section class="reis-werk" aria-labelledby="fotos-titel">
-  <div class="reis-werk__tekst">
-    <p class="bovenkop">Waar u aan bijdraagt</p>
-    <h2 id="fotos-titel">{{ reis.fotos.titel }}</h2>
-    {%- if reis.fotos.tekst %}<p>{{ reis.fotos.tekst }}</p>{% endif %}
-    <div class="knoppen">
-      <a class="knop knop--oranje knop--groot" href="#deelnemers">Sponsor een deelnemer</a>
+  <div class="container reis-werk__inhoud">
+    <div class="reis-werk__kop">
+      <p class="bovenkop">Waar u aan bijdraagt</p>
+      <h2 id="fotos-titel">{{ reis.fotos.titel }}</h2>
     </div>
-  </div>
-  <div class="reis-collage">
-    {%- for foto in reis.fotos.lijst.slice(0, 4) %}
-    <img class="reis-collage__foto" src="{{ foto.foto }}" alt="{{ foto.alt }}" width="1600" height="1200" sizes="(min-width: 900px) 50vw, 100vw">
-    {%- else %}
-    {%- for i in [1, 2, 3, 4] %}
-    <span class="reis-collage__foto reis-collage__foto--leeg" aria-hidden="true">Foto volgt</span>
-    {%- endfor %}
-    {%- endfor %}
+    <div class="reis-werk__tekst">
+      {%- if reis.fotos.tekst %}<p>{{ reis.fotos.tekst }}</p>{% endif %}
+      <div class="knoppen">
+        <a class="knop knop--oranje knop--groot" href="#deelnemers">Sponsor een deelnemer</a>
+      </div>
+    </div>
+    <div class="reis-collage">
+      {%- for foto in reis.fotos.lijst.slice(0, 4) %}
+      <img class="reis-collage__foto" src="{{ foto.foto }}" alt="{{ foto.alt }}" width="1600" height="1200" sizes="(min-width: 900px) 50vw, 100vw">
+      {%- else %}
+      {%- for i in [1, 2, 3, 4] %}
+      <span class="reis-collage__foto reis-collage__foto--leeg" aria-hidden="true">Foto volgt</span>
+      {%- endfor %}
+      {%- endfor %}
+    </div>
   </div>
 </section>
 {%- endif %}
