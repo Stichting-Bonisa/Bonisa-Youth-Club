@@ -1,7 +1,7 @@
 ---
 permalink: /ontmoetingsreis/
 terug: { link: "#deelnemers", tekst: "Sponsor een deelnemer" }
-scripts: ["/assets/js/geven.js"]
+scripts: ["/assets/js/geven.js", "/assets/js/reis-zoeken.js"]
 eleventyComputed:
   titel: "{{ ontmoetingsreis.titel }} · Stichting Bonisa"
   beschrijving: "{{ ontmoetingsreis.intro }}"
@@ -11,30 +11,64 @@ eleventyComputed:
 {%- set reis = ontmoetingsreis %}
 <div id="geven" class="reis" data-functies="{{ ticketsysteem.functiesUrl }}">
 
-<section class="reis-hero" aria-labelledby="reis-titel">
+<section class="reis-hero{% if not reis.heroFoto %} reis-hero--zonder-foto{% endif %}" aria-labelledby="reis-titel">
+  {%- if reis.heroFoto %}
+  <img class="reis-hero__foto" src="{{ reis.heroFoto }}" alt="{{ reis.heroAlt }}" width="1600" height="900" loading="eager" fetchpriority="high">
+  {%- endif %}
   <div class="container reis-hero__inhoud">
-    <div class="reis-hero__tekst">
-      <span class="pil">{{ reis.label }}</span>
-      <h1 id="reis-titel" class="reis-hero__titel">{{ reis.titel }}</h1>
-      <p class="reis-hero__motto">{{ reis.motto }}</p>
-      <p class="reis-hero__intro">{{ reis.intro }}</p>
-      {%- if giften.reisDeelnemers.length %}
-      {%- set project = giften.reisGroep %}
-      <div class="reis-stand">
-        <p class="bovenkop">Samen opgehaald</p>
-        {% include "blokken/voortgang.njk" %}
-      </div>
-      {%- endif %}
-      <div class="knoppen">
-        <a class="knop knop--oranje knop--groot" href="#deelnemers">Sponsor een deelnemer</a>
-        <a class="knop" href="#gift">Waar is mijn gift voor?</a>
-      </div>
+    <span class="pil">{{ reis.label }}</span>
+    <h1 id="reis-titel" class="reis-hero__titel">{{ reis.titel }}</h1>
+    <p class="reis-hero__motto">{{ reis.motto }}</p>
+    <div class="knoppen">
+      <a class="knop knop--oranje knop--groot" href="#deelnemers">Sponsor een deelnemer</a>
+      <a class="knop knop--groot" href="#gift">Waar is mijn gift voor?</a>
     </div>
-    <ul class="reis-woorden" role="list" aria-hidden="true">
-      {%- for woord in reis.woorden %}
-      <li class="reis-woord reis-woord--{{ loop.index }}">{{ woord }}</li>
+  </div>
+</section>
+
+<section class="reis-intro" aria-label="Over de reis">
+  <div class="container reis-intro__inhoud">
+    <p class="reis-intro__tekst">{{ reis.intro }}</p>
+    {%- if giften.reisDeelnemers.length %}
+    {%- set project = giften.reisGroep %}
+    <div class="reis-stand">
+      <p class="bovenkop">Samen opgehaald</p>
+      {% include "blokken/voortgang.njk" %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section id="deelnemers" class="reis-deelnemers" aria-labelledby="deelnemers-titel">
+  <div class="container reis-deelnemers__inhoud">
+    <div class="reis-kop">
+      <p class="bovenkop">De groep</p>
+      <h2 id="deelnemers-titel">{{ reis.deelnemersTitel }}</h2>
+      <p>{{ reis.deelnemersTekst }}</p>
+    </div>
+    {%- if giften.reisDeelnemers.length %}
+    {#- The search box appears only with JavaScript (reis-zoeken.js); without it
+        all participants are listed. #}
+    <div class="veld reis-zoek" data-reis-zoek hidden>
+      <label for="zoek-naam">Naam van de deelnemer</label>
+      <input id="zoek-naam" type="search" autocomplete="off" spellcheck="false" placeholder="Bijvoorbeeld {{ giften.reisDeelnemers[0].voornaam }}">
+    </div>
+    <ul class="reis-lijst" role="list" data-reis-lijst>
+      {%- for deelnemer in giften.reisDeelnemers %}
+      {%- set project = deelnemer.project %}
+      <li class="reis-kaart" data-naam="{{ deelnemer.voornaam | lower }}">
+        {% include "blokken/reis-portret.njk" %}
+        <h3>{{ deelnemer.voornaam }}</h3>
+        {%- if deelnemer.kort %}<p>{{ deelnemer.kort }}</p>{% endif %}
+        {% include "blokken/voortgang.njk" %}
+        <a class="knop knop--groen" href="/ontmoetingsreis/{{ deelnemer.slug }}/">Sponsor {{ deelnemer.voornaam }}</a>
+      </li>
       {%- endfor %}
     </ul>
+    <p class="reis-leeg" data-reis-geen role="status"></p>
+    {%- else %}
+    <p class="reis-leeg">De deelnemers stellen zich hier binnenkort voor.</p>
+    {%- endif %}
   </div>
 </section>
 
@@ -62,31 +96,28 @@ eleventyComputed:
   </ol>
 </section>
 
-<section id="deelnemers" class="reis-deelnemers" aria-labelledby="deelnemers-titel">
-  <div class="container reis-deelnemers__inhoud">
-    <div class="reis-kop">
-      <p class="bovenkop">De groep</p>
-      <h2 id="deelnemers-titel">{{ reis.deelnemersTitel }}</h2>
-      <p>{{ reis.deelnemersTekst }}</p>
+{%- if reis.fotos %}
+{#- Text on the left, a collage of up to four photos on the right (no captions). #}
+<section class="reis-werk" aria-labelledby="fotos-titel">
+  <div class="reis-werk__tekst">
+    <p class="bovenkop">Waar u aan bijdraagt</p>
+    <h2 id="fotos-titel">{{ reis.fotos.titel }}</h2>
+    {%- if reis.fotos.tekst %}<p>{{ reis.fotos.tekst }}</p>{% endif %}
+    <div class="knoppen">
+      <a class="knop knop--oranje knop--groot" href="#deelnemers">Sponsor een deelnemer</a>
     </div>
-    {%- if giften.reisDeelnemers.length %}
-    <ul class="reis-lijst" role="list">
-      {%- for deelnemer in giften.reisDeelnemers %}
-      {%- set project = deelnemer.project %}
-      <li class="reis-kaart">
-        {% include "blokken/reis-portret.njk" %}
-        <h3>{{ deelnemer.voornaam }}</h3>
-        {%- if deelnemer.kort %}<p>{{ deelnemer.kort }}</p>{% endif %}
-        {% include "blokken/voortgang.njk" %}
-        <a class="knop knop--groen" href="/ontmoetingsreis/{{ deelnemer.slug }}/">Sponsor {{ deelnemer.voornaam }}</a>
-      </li>
-      {%- endfor %}
-    </ul>
+  </div>
+  <div class="reis-collage">
+    {%- for foto in reis.fotos.lijst.slice(0, 4) %}
+    <img class="reis-collage__foto" src="{{ foto.foto }}" alt="{{ foto.alt }}" width="1600" height="1200" sizes="(min-width: 900px) 50vw, 100vw">
     {%- else %}
-    <p class="reis-leeg">De deelnemers stellen zich hier binnenkort voor.</p>
-    {%- endif %}
+    {%- for i in [1, 2, 3, 4] %}
+    <span class="reis-collage__foto reis-collage__foto--leeg" aria-hidden="true">Foto volgt</span>
+    {%- endfor %}
+    {%- endfor %}
   </div>
 </section>
+{%- endif %}
 
 <section id="gift" class="reis-gift" aria-labelledby="gift-titel">
   <div class="container reis-gift__inhoud">

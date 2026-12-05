@@ -7,6 +7,9 @@ verborgen: true
 scripts: ["/assets/js/geven-bedankt.js"]
 ---
 {#- Hierheen stuurt Mollie de gever na het betalen. geven-bedankt.js vraagt de status op. -#}
+{#- Without the /geven/ pages (jongerenzang.nl, besluit 79) the buttons go to the Ontmoetingsreis. #}
+{%- set terug = "/geven/" if giften.paginas else "/ontmoetingsreis/" %}
+{%- set terugTekst = "Naar de projecten" if giften.paginas else "Naar de Ontmoetingsreis" %}
 <div class="container geven" id="bedankt" data-functies="{{ ticketsysteem.functiesUrl }}">
   <div class="uitslag" data-toon="laden">
     <h1>Even geduld…</h1>
@@ -16,12 +19,12 @@ scripts: ["/assets/js/geven-bedankt.js"]
   <div class="uitslag" data-toon="betaald" hidden>
     <h1>Hartelijk dank!</h1>
     <p>Uw gift van <strong data-veld="bedrag"></strong> voor <strong data-veld="project"></strong> is ontvangen. U krijgt een bevestiging per e-mail.</p>
-    <a class="knop knop--groen" href="/geven/">Naar de projecten</a>
+    <a class="knop knop--groen" href="{{ terug }}">{{ terugTekst }}</a>
   </div>
   <div class="uitslag" data-toon="maandelijks" hidden>
     <h1>Hartelijk dank!</h1>
     <p>Uw maandelijkse gift van <strong data-veld="bedrag"></strong> voor <strong data-veld="project"></strong> is gestart. De eerste gift is ontvangen; daarna schrijft Mollie het bedrag elke maand af. In de bevestigingsmail staat een link om te stoppen.</p>
-    <a class="knop knop--groen" href="/geven/">Naar de projecten</a>
+    <a class="knop knop--groen" href="{{ terug }}">{{ terugTekst }}</a>
   </div>
   <div class="uitslag" data-toon="open" hidden>
     <h1>We wachten nog op uw betaling</h1>
@@ -30,7 +33,7 @@ scripts: ["/assets/js/geven-bedankt.js"]
   <div class="uitslag" data-toon="mislukt" hidden>
     <h1>De betaling is niet gelukt</h1>
     <p class="tekst-gedempt">Er is niets afgeschreven. U kunt het opnieuw proberen.</p>
-    <a class="knop knop--oranje" href="/geven/">Opnieuw proberen</a>
+    <a class="knop knop--oranje" href="{{ terug }}">Opnieuw proberen</a>
   </div>
   <div class="uitslag" data-toon="onbekend" hidden>
     <h1>We vinden deze gift niet</h1>

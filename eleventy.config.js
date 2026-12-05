@@ -69,11 +69,14 @@ export default function (eleventyConfig) {
     }).format(Number(bedrag)));
 
   // Gift pages (/geven/, bonisa.nl) only with the build variable
-  // GIFTEN_PAGINAS=aan; jongerenzang.nl is built without them. docs/giften.md
-  // The same goes for the sponsor pages of the Ontmoetingsreis.
+  // GIFTEN_PAGINAS=aan. docs/giften.md
+  // Until bonisa.nl is online, the sponsor pages of the Ontmoetingsreis are
+  // always built (on jongerenzang.nl), with the two gift pages they need: the
+  // thank-you page and the project list for create-gift (besluit 79).
   if (process.env.GIFTEN_PAGINAS !== "aan") {
-    eleventyConfig.ignores.add("site/geven/**");
-    eleventyConfig.ignores.add("site/ontmoetingsreis/**");
+    eleventyConfig.ignores.add("site/geven/index.njk");
+    eleventyConfig.ignores.add("site/geven/project.njk");
+    eleventyConfig.ignores.add("site/geven/stoppen.njk");
   }
 
   // "Recht" -> "recht" (for the theme words in the hero)

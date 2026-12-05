@@ -25,7 +25,7 @@ Verhuizen naar de repository van bonisa.nl kan later in één keer (map `supabas
 
 - De site van bonisa.nl krijgt dezelfde bouwvariabelen als jongerenzang.nl: `FUNCTIES_URL` (adres van de functies) en, als er ingelogd wordt, `SUPABASE_PUBLIEKE_SLEUTEL`.
 - De functies accepteren alleen verzoeken van sites in de secret `SITE_ORIGINS`; daar moeten `https://bonisa.nl` en `https://www.bonisa.nl` bij.
-- Giften: `GIFTEN_SITE_URL` wijst naar bonisa.nl. De functie `create-gift` haalt daar de projectenlijst op (`/geven/projecten.json`), die de site van bonisa.nl publiceert uit `site/_data/projecten.json`.
+- Giften: `GIFTEN_SITE_URL` wijst naar bonisa.nl. **Tijdelijk naar jongerenzang.nl**, zolang de Ontmoetingsreis daar staat (besluit 79). De functie `create-gift` haalt daar de projectenlijst op (`/geven/projecten.json`), die de site van bonisa.nl publiceert uit `site/_data/projecten.json`.
 - Formulieren: functie `formulier` (zie [formulieren.md](formulieren.md)).
 - Lokaal: start de achterkant vanuit deze repository (`npm run db:start`, `npm run functies`, `npm run nep`) en de site van bonisa.nl in de andere map met `npm start`. Beide gebruiken http://localhost:8080; draai één site tegelijk.
 
@@ -35,4 +35,4 @@ Kantoor beheert tickets, giften, formulieren en accounts op één pagina: `/behe
 
 ## Wat er nog verhuist
 
-De geefpagina's (`site/geven/`) en de sponsorpagina's van de Ontmoetingsreis (`site/ontmoetingsreis/`) zijn hier gebouwd, achter `GIFTEN_PAGINAS=aan`. Ze staan sinds 24 november ook in de repository van bonisa.nl; wijzig ze alleen daar. Zodra die online is, gaan ze hier weg, met `projecten.json`, `ontmoetingsreis.json`, `giften.js` en de scripts `geven*.js` en `delen.js` (besluit 74).
+De geefpagina's (`site/geven/`) zijn hier gebouwd, achter `GIFTEN_PAGINAS=aan`. Ze staan sinds 24 november ook in de repository van bonisa.nl; wijzig ze alleen daar. Uitzondering (besluit 79): de sponsorpagina's van de Ontmoetingsreis (`site/ontmoetingsreis/`, met `/geven/bedankt/` en `/geven/projecten.json`) staan tijdelijk op jongerenzang.nl en worden hier bijgewerkt, tot bonisa.nl online is. Zodra die online is, gaan ze hier weg, met `projecten.json`, `ontmoetingsreis.json`, `giften.js` en de scripts `geven*.js` en `delen.js` (besluit 74).
