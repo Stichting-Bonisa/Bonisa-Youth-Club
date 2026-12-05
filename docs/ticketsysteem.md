@@ -204,6 +204,14 @@ Staat **Verkocht op** op bonisa.nl, dan volgen de site en de afzender van de tic
 
 De site van bonisa.nl heeft daarvoor dan een bestelpagina, `<pagina>bedankt/` en `/tickets/mijn/` nodig (zoals hier). Voor de Sterrenavond is dat nu niet zo: die staat op jongerenzang.nl.
 
+### Inloggen lukt niet
+
+| Melding op `/beheer/` of `/scan/` | Oorzaak |
+| --- | --- |
+| "E-mailadres of wachtwoord klopt niet." | Verkeerd wachtwoord of e-mailadres |
+| "Je wachtwoord klopt, maar de functies zijn vanaf dit adres niet bereikbaar…" | Het adres van de site staat niet in de secret `SITE_ORIGINS` (komma's ertussen, geen `/` aan het eind). Testversies per pull request (`<code>-bonisa-youth-club…workers.dev`) staan er nooit in: gebruik het vaste adres. Of een functie start niet: kijk in Supabase bij Edge Functions → beheer → Logs |
+| "Inloggen lukt nu niet. Controleer je internetverbinding." | Supabase is helemaal niet bereikbaar: geen internet, of `FUNCTIES_URL` in Cloudflare klopt niet |
+
 ### Scannen
 
 Een ander evenement dan dat van dit jaar scan je met `/scan/?evenement=<vaste naam>`, bijvoorbeeld `/scan/?evenement=sterrenavond-2027`. Tickets van een ander evenement geven "Ander evenement".
