@@ -229,6 +229,12 @@
   }
 
   const formulier = $("[data-evenementformulier]");
+  // A field with an error inside a closed <details> cannot show its message
+  // (Safari then refuses to save without a word): open the block first.
+  formulier.addEventListener("invalid", (ev) => {
+    const blok = ev.target.closest("details");
+    if (blok && !blok.open) blok.open = true;
+  }, true);
   function vulEvenementformulier(e) {
     const f = formulier.elements;
     f.naam.value = e.naam;
