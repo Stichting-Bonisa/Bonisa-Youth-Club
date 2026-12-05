@@ -100,14 +100,23 @@ window.Inloggen = (() => {
       const f = new FormData(instellingen.formulier);
       const knop = instellingen.formulier.querySelector("button");
       knop.disabled = true;
+      // Which step failed: logging in (Supabase Auth) or the first call to
+      // the functions afterwards. The message says which, so it is clear
+      // whether the password or the connection to the functions is the problem.
+      let stap = "inloggen";
       try {
         const { ok, data } = await auth("token?grant_type=password", { email: f.get("email"), password: f.get("wachtwoord") });
         if (!ok) return toonInlog("E-mailadres of wachtwoord klopt niet.");
         bewaar(uitAntwoord(data));
         instellingen.formulier.reset();
+        stap = "functies";
         await naInloggen();
-      } catch {
-        toonInlog("Inloggen lukt nu niet. Controleer je internetverbinding.");
+      } catch (e) {
+        if (e?.message === "niet_ingelogd") return; // message already shown
+        console.error(`Inloggen mislukt bij stap "${stap}":`, e);
+        toonInlog(stap === "inloggen"
+          ? "Inloggen lukt nu niet. Controleer je internetverbinding."
+          : "Je wachtwoord klopt, maar de functies zijn vanaf dit adres niet bereikbaar. Vraag het technisch aanspreekpunt om dit adres toe te voegen aan SITE_ORIGINS.");
       } finally {
         knop.disabled = false;
       }

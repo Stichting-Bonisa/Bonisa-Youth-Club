@@ -153,7 +153,7 @@ Testen met de echte Mollie-testomgeving: haal in `.env.local` de regel `MOLLIE_A
    ```
    Alle volgende accounts maakt kantoor zelf aan op `/beheer/`.
 7. **Evenement** aanmaken op `/beheer/` → **+ Nieuw evenement** (naam, vaste naam `jongerenzang-2027`, datum, prijs, aantal tickets). Daarna de verkoop openen met de knop in het groene blok.
-8. **Cloudflare**: zet onder Settings → Build → **Build variables and secrets** de variabelen `FUNCTIES_URL` (`https://<project-ref>.supabase.co/functions/v1`) en `SUPABASE_PUBLIEKE_SLEUTEL` (de "publishable key" uit Project Settings → API Keys; die is openbaar bedoeld) en bouw opnieuw.
+8. **Cloudflare**: zet onder Settings → Build → **Build variables and secrets** de variabelen `FUNCTIES_URL` (`https://<project-ref>.supabase.co/functions/v1`) en `SUPABASE_PUBLIEKE_SLEUTEL` (de "publishable key" uit Project Settings → API Keys; die is openbaar bedoeld) en bouw opnieuw. Die kaart heeft twee tabbladen, **Production** (de site op `main`) en **Previews Base** (testversies per pull request): zet de variabelen in allebei. "Retry" van een oude bouw gebruikt soms nog de oude instellingen; start bij twijfel een nieuwe bouw.
 9. Op de site: in het bewerkscherm "Ticketverkoop is open" aanzetten, met als link `/tickets/`.
 
 ### Eindtest op de testsite
@@ -203,6 +203,15 @@ Staat **Verkocht op** op bonisa.nl, dan volgen de site en de afzender van de tic
 | Toon van de mail | "je" | "u" |
 
 De site van bonisa.nl heeft daarvoor dan een bestelpagina, `<pagina>bedankt/` en `/tickets/mijn/` nodig (zoals hier). Voor de Sterrenavond is dat nu niet zo: die staat op jongerenzang.nl.
+
+### Inloggen lukt niet
+
+| Melding op `/beheer/` of `/scan/` | Oorzaak |
+| --- | --- |
+| "E-mailadres of wachtwoord klopt niet." | Verkeerd wachtwoord of e-mailadres |
+| "Je wachtwoord klopt, maar de functies zijn vanaf dit adres niet bereikbaar…" | Het adres van de site staat niet in de secret `SITE_ORIGINS` (komma's ertussen, geen `/` aan het eind). Testversies per pull request (`<code>-bonisa-youth-club…workers.dev`) staan er nooit in: gebruik het vaste adres. Of een functie start niet: kijk in Supabase bij Edge Functions → beheer → Logs |
+| "Inloggen lukt nu niet. Controleer je internetverbinding." | Supabase is helemaal niet bereikbaar: geen internet, of `FUNCTIES_URL` in Cloudflare klopt niet |
+| Idem, en in de console staat `127.0.0.1:54321` | De site is gebouwd zonder `FUNCTIES_URL` (of je bent op `localhost`). Zet de bouwvariabelen in Cloudflare (stap 8 hierboven) en bouw opnieuw. Sinds 5 december stopt een bouw op Cloudflare zonder deze variabelen met een duidelijke melding |
 
 ### Scannen
 
