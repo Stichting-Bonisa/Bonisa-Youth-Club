@@ -1365,17 +1365,17 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
 /* ---------- Sterrenavond (/sterrenavond/, docs/sterrenavond.md) ----------
   Een eigen, heel donkere sfeer: nachtelijk bos met sterren. Geldt voor elke
   pagina met paginaKlasse "nacht" (ook de bedankpagina).
-  Kleuren alleen hier aanpassen. Contrast: --nacht-tekst 15:1, --nacht-gedempt 10:1
+  Kleuren alleen hier aanpassen. Contrast: --nacht-tekst 13:1, --nacht-gedempt 8:1, --nacht-ster 11:1
   op --nacht; oranje knoppen met donkere tekst (4,8:1).
 */
 .nacht {
-  --nacht: #0a120d;        /* bijna zwart, met een zweem bosgroen */
-  --nacht-bos: #0f1d15;    /* donkere bosgrond, voor blokken */
-  --nacht-mos: #17301f;    /* donkergroen, voor kaarten en het formulier */
-  --nacht-lijn: #2a4a33;
+  --nacht: #13241a;        /* heel donker bosgroen */
+  --nacht-bos: #182d20;    /* donkere bosgrond, voor blokken */
+  --nacht-mos: #21402c;    /* donkergroen, voor kaarten en het formulier */
+  --nacht-lijn: #34573e;
   --nacht-tekst: #e8eee2;
   --nacht-gedempt: #b8c6ae;
-  --nacht-ster: #f3e3a6;   /* warm sterrenlicht, voor accenten */
+  --nacht-ster: #cfe8a6;   /* lichtgroen sterrenlicht, voor sterren en accenten */
   background: var(--nacht);
   color: var(--nacht-tekst);
 }
@@ -1411,32 +1411,32 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
   padding: clamp(64px, 12vw, 140px) 0 clamp(120px, 16vw, 200px);
   /* Lichter aan de horizon, zodat de dennen afsteken tegen de lucht. */
   background:
-    radial-gradient(ellipse at 70% 0%, #173022 0%, transparent 60%),
-    linear-gradient(to bottom, var(--nacht) 0%, #10241a 70%, #1d3a28 100%);
+    radial-gradient(ellipse at 70% 0%, #2a4a33 0%, transparent 60%),
+    linear-gradient(to bottom, var(--nacht) 0%, #1c3626 70%, #2c5038 100%);
 }
 .nacht-hero__sterren, .nacht-hero__sterren::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 90px 120px, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 160px 60px, var(--nacht-ster) 50%, transparent 51%),
-    radial-gradient(1px 1px at 230px 170px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 50px 200px, #dfe8ff 50%, transparent 51%),
-    radial-gradient(2px 2px at 260px 20px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 130px 230px, #fff 50%, transparent 51%);
+    radial-gradient(2px 2px at 20px 30px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 120px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 60px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 230px 170px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 50px 200px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(3px 3px at 260px 20px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 130px 230px, #e6f4d2 50%, transparent 51%);
   background-size: 290px 250px;
   opacity: 0.85;
 }
 .nacht-hero__sterren::after {
   content: "";
   background-image:
-    radial-gradient(1px 1px at 70px 80px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 190px 140px, var(--nacht-ster) 50%, transparent 51%),
-    radial-gradient(1px 1px at 330px 40px, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 280px 260px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 10px 300px, #fff 50%, transparent 51%);
+    radial-gradient(1.5px 1.5px at 70px 80px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(3px 3px at 190px 140px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 330px 40px, #e6f4d2 50%, transparent 51%),
+    radial-gradient(2px 2px at 280px 260px, var(--nacht-ster) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 10px 300px, #e6f4d2 50%, transparent 51%);
   background-size: 370px 330px;
   animation: twinkel 5s ease-in-out infinite alternate;
 }
