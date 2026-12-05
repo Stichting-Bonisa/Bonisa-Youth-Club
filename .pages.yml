@@ -383,7 +383,11 @@ content:
       - { name: titel, label: Titel, type: string, required: true }
       - { name: motto, label: Motto, type: string }
       - { name: intro, label: Inleiding, type: text }
-      - { name: woorden, label: Drie woorden naast de titel, type: string, list: { max: 3 } }
+      - name: heroFoto
+        label: Grote foto bovenaan
+        component: foto
+        description: "Liggende foto over de hele breedte (minstens 1600 pixels breed). Een algemene foto van het werk van Bonisa, zonder herkenbare partners, plaatsnamen of borden. Leeg laten = groen vlak."
+      - { name: heroAlt, component: alt, required: false }
       - name: doelPerDeelnemer
         label: Doelbedrag per deelnemer (in euro)
         type: number
@@ -412,6 +416,21 @@ content:
             fields:
               - { name: titel, label: Titel, type: string }
               - { name: tekst, label: Tekst, type: text }
+      - name: fotos
+        label: Foto's van het werk van Bonisa
+        type: object
+        description: "Komt onder 'Waarom deze reis'. Zonder foto's staan er drie lege vakken 'Foto volgt'."
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: tekst, label: Tekst, type: text }
+          - name: lijst
+            label: Foto's
+            type: object
+            list: { max: 6 }
+            fields:
+              - { name: foto, label: Foto, component: foto, description: "Liggend. Geen herkenbare partners of werkers, geen plaatsnamen, borden of iets waaraan je het land herkent. De naam van het bestand ook niet." }
+              - { name: alt, component: alt }
+              - { name: onderschrift, label: Onderschrift, type: string, description: Optioneel. Alleen "Azië", geen land of plaats. }
       - name: gift
         label: Waar is de gift voor
         type: object

@@ -39,7 +39,8 @@ await new Promise((ok) => server.listen(8080, "127.0.0.1", ok));
 const BASIS = "http://localhost:8080";
 
 const paginas = ["/", "/tickets/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/bestaat-niet/",
-  ...(giften ? ["/geven/", "/geven/bedankt/", "/geven/stoppen/", "/ontmoetingsreis/"] : [])];
+  "/ontmoetingsreis/", "/ontmoetingsreis/hugo/", "/geven/bedankt/",
+  ...(giften ? ["/geven/", "/geven/stoppen/"] : [])];
 const schermen = [
   { naam: "laptop", viewport: { width: 1280, height: 800 } },
   { naam: "telefoon", viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true },

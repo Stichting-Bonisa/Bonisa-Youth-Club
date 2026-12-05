@@ -3,9 +3,14 @@
   "titel": "Ontmoetingsreis",
   "motto": "Hart voor Azië, meer dan een reis.",
   "intro": "D.V. in de zomer van 2027 gaat een groep jongeren van Bonisa naar Azië. Zij ontmoeten daar christenen en lokale werkers, om hen te bemoedigen en van hen te leren. Elke deelnemer haalt daarvoor sponsorgeld op. Helpt u mee?",
-  "woorden": ["Ontmoeten", "Bemoedigen", "Doorvertellen"],
+  "heroFoto": "/assets/img/reis-tas-met-bijbels.jpg",
+  "heroAlt": "Een gehaakte tas in felle kleuren met Bijbels erin, op een rode houten bank.",
   "doelPerDeelnemer": 5000,
-  "bedragen": [25, 50, 100],
+  "bedragen": [
+    25,
+    50,
+    100
+  ],
   "bijbeltekst": {
     "tekst": "Hoe liefelijk zijn de voeten dergenen, die vrede verkondigen, dergenen, die het goede verkondigen!",
     "bron": "Romeinen 10:15"
@@ -14,10 +19,38 @@
     "titel": "Meer dan een reis",
     "tekst": "Bonisa steunt in Azië evangelisten, voorgangers en andere christenen die het Evangelie doorgeven, vaak onder moeilijke omstandigheden. Tijdens deze reis zien jongeren dat werk met eigen ogen.",
     "doelen": [
-      { "titel": "Bemoedigen", "tekst": "We bezoeken christenen en werkers van Bonisa. Zij merken dat zij niet vergeten zijn." },
-      { "titel": "Leren", "tekst": "We luisteren naar hun verhalen en leren het werk en de projecten van Bonisa van dichtbij kennen." },
-      { "titel": "Geven", "tekst": "Samen halen we geld op voor projecten die Bonisa ondersteunt." },
-      { "titel": "Doorvertellen", "tekst": "Na de reis vertelt elke deelnemer minstens een jaar als ambassadeur over wat hij of zij heeft gezien." }
+      {
+        "titel": "Bemoedigen",
+        "tekst": "We bezoeken christenen en werkers van Bonisa. Zij merken dat zij niet vergeten zijn."
+      },
+      {
+        "titel": "Leren",
+        "tekst": "We luisteren naar hun verhalen en leren het werk en de projecten van Bonisa van dichtbij kennen."
+      },
+      {
+        "titel": "Geven",
+        "tekst": "Samen halen we geld op voor projecten die Bonisa ondersteunt."
+      },
+      {
+        "titel": "Doorvertellen",
+        "tekst": "Na de reis vertelt elke deelnemer minstens een jaar als ambassadeur over wat hij of zij heeft gezien."
+      }
+    ]
+  },
+  "fotos": {
+    "titel": "Het werk van Bonisa",
+    "tekst": "Een indruk van het werk dat Bonisa in Azië steunt.",
+    "lijst": [
+      {
+        "foto": "/assets/img/reis-dozen-bijbels.jpg",
+        "alt": "Een open kartonnen doos vol nieuwe Bijbels.",
+        "onderschrift": "Bijbels voor christenen in Azië."
+      },
+      {
+        "foto": "/assets/img/reis-oude-bijbel.jpg",
+        "alt": "Een hand op een oude, versleten Bijbel.",
+        "onderschrift": "Een Bijbel die veel gelezen is."
+      }
     ]
   },
   "gift": {
@@ -29,8 +62,8 @@
       "U krijgt een bevestiging per e-mail."
     ]
   },
-  "deelnemersTitel": "Kies een deelnemer",
-  "deelnemersTekst": "Elke deelnemer heeft een eigen pagina. Daar ziet u hoeveel er al is opgehaald en kunt u direct geven.",
+  "deelnemersTitel": "Zoek een deelnemer",
+  "deelnemersTekst": "Typ de naam van de deelnemer die u wilt steunen. Op zijn of haar eigen pagina ziet u hoeveel er al is opgehaald en kunt u direct geven.",
   "veiligheid": {
     "titel": "Waarom zo weinig details?",
     "tekst": "De veiligheid van onze werkers en partners gaat voor. Daarom noemen we geen land, plaatsen of namen, en delen we geen foto's van de mensen die we bezoeken. Na de reis vertellen de deelnemers graag persoonlijk wat zij hebben meegemaakt."
@@ -38,23 +71,33 @@
   "slotTitel": "Help een deelnemer op weg",
   "deelnemers": [
     {
-      "slug": "anna",
-      "voornaam": "Anna",
+      "slug": "adrienne",
+      "voornaam": "Adrienne",
       "foto": "",
       "alt": "",
-      "kort": "Voorbeeld: één zin over deze deelnemer.",
-      "tekst": "Dit is een voorbeeld. Hier vertelt de deelnemer in een paar zinnen waarom hij of zij meegaat en welke acties er gepland zijn.",
+      "kort": "",
+      "tekst": "[Plaatshouder] Hier vertelt Adrienne in een paar zinnen waarom zij meegaat en welke acties er gepland zijn.",
       "bank": 0,
       "open": true
     },
     {
-      "slug": "daan",
-      "voornaam": "Daan",
+      "slug": "annemarie",
+      "voornaam": "Annemarie",
       "foto": "",
       "alt": "",
-      "kort": "Voorbeeld: één zin over deze deelnemer.",
-      "tekst": "Dit is een voorbeeld. Hier vertelt de deelnemer in een paar zinnen waarom hij of zij meegaat en welke acties er gepland zijn.",
-      "bank": 1250,
+      "kort": "",
+      "tekst": "[Plaatshouder] Hier vertelt Annemarie in een paar zinnen waarom zij meegaat en welke acties er gepland zijn.",
+      "bank": 0,
+      "open": true
+    },
+    {
+      "slug": "hugo",
+      "voornaam": "Hugo",
+      "foto": "",
+      "alt": "",
+      "kort": "",
+      "tekst": "[Plaatshouder] Hier vertelt Hugo in een paar zinnen waarom hij meegaat en welke acties er gepland zijn.",
+      "bank": 0,
       "open": true
     }
   ]

@@ -31,8 +31,9 @@ const verplicht = [
   "/index.html", "/404.html", "/_headers", "/robots.txt",
   "/tickets/index.html", "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
   "/scan/index.html", "/beheer/index.html", "/welkom/index.html",
-  ...(giften ? ["/geven/index.html", "/geven/bedankt/index.html", "/geven/stoppen/index.html",
-    "/geven/projecten.json", "/ontmoetingsreis/index.html"] : []),
+  // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 78).
+  "/ontmoetingsreis/index.html", "/geven/bedankt/index.html", "/geven/projecten.json",
+  ...(giften ? ["/geven/index.html", "/geven/stoppen/index.html"] : []),
 ];
 for (const p of verplicht) if (!aanwezig.has(p)) fout(p, "pagina ontbreekt");
 
