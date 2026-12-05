@@ -20,6 +20,7 @@
     uitnodigen_mislukt: "De uitnodiging kon niet worden verstuurd. Controleer het e-mailadres en probeer het opnieuw.",
     al_aangemeld: "Dit account heeft al een wachtwoord gekozen.",
     ongeldig_slug: "De vaste naam mag alleen kleine letters, cijfers en streepjes bevatten.",
+    ongeldig_pagina: "Het adres van de bestelpagina mag alleen kleine letters, cijfers, streepjes en / bevatten, bijvoorbeeld /sterrenavond/.",
     ongeldige_periode: "Kies een geldige periode: de begindatum vóór de einddatum.",
     geen_toegang: "Dit account heeft geen toegang.",
   };
@@ -210,6 +211,7 @@
       naam: e.naam, slug: e.slug, locatie: e.locatie, begint_op: e.begint_op,
       prijs_cent: e.prijs_cent, max_tickets: e.max_tickets, max_per_bestelling: e.max_per_bestelling,
       verkoop_open_vanaf: e.verkoop_open_vanaf ?? "", verkoop_dicht_op: e.verkoop_dicht_op ?? "",
+      site: e.site ?? "jongerenzang", pagina: e.pagina ?? "/tickets/",
     } });
     slug = opgeslagen.slug;
     await laadEvenementen();
@@ -227,6 +229,8 @@
     f.max_per_bestelling.value = e.max_per_bestelling;
     f.verkoop_open_vanaf.value = lokaal(e.verkoop_open_vanaf);
     f.verkoop_dicht_op.value = lokaal(e.verkoop_dicht_op);
+    f.site.value = e.site ?? "jongerenzang";
+    f.pagina.value = e.pagina ?? "/tickets/";
   }
   formulier.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -236,6 +240,7 @@
         naam: f.naam.value, locatie: f.locatie.value, begint_op: isoVan(f.begint_op.value),
         prijs_cent: centen(f.prijs.value), max_per_bestelling: Number(f.max_per_bestelling.value),
         verkoop_open_vanaf: isoVan(f.verkoop_open_vanaf.value) || null, verkoop_dicht_op: isoVan(f.verkoop_dicht_op.value) || null,
+        site: f.site.value, pagina: f.pagina.value,
       }, (e) => `De gegevens van "${e.naam}" zijn opgeslagen.`);
     } catch (e) { melding(e.message); }
   });
@@ -286,6 +291,7 @@
         naam: f.naam.value, slug: f.slug.value, locatie: f.locatie.value, begint_op: isoVan(f.begint_op.value),
         prijs_cent: centen(f.prijs.value), max_tickets: Number(f.max_tickets.value),
         max_per_bestelling: Number(f.max_per_bestelling.value), verkoop_open_vanaf: "", verkoop_dicht_op: "",
+        site: f.site.value, pagina: f.pagina.value,
       } });
       slug = nieuw.slug;
       nieuwformulier.reset();

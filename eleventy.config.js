@@ -72,7 +72,7 @@ export default function (eleventyConfig) {
   // GIFTEN_PAGINAS=aan. docs/giften.md
   // Until bonisa.nl is online, the sponsor pages of the Ontmoetingsreis are
   // always built (on jongerenzang.nl), with the two gift pages they need: the
-  // thank-you page and the project list for create-gift (besluit 78).
+  // thank-you page and the project list for create-gift (besluit 79).
   if (process.env.GIFTEN_PAGINAS !== "aan") {
     eleventyConfig.ignores.add("site/geven/index.njk");
     eleventyConfig.ignores.add("site/geven/project.njk");

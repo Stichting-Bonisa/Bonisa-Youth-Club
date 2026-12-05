@@ -14,6 +14,7 @@
   const totaalRegel = document.getElementById("totaal-regel");
   const melding = document.getElementById("melding");
   const knop = document.getElementById("bestelknop");
+  const tekstKnop = knop.textContent;
   const euro = (cent) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(cent / 100);
 
   const MELDINGEN = {
@@ -95,7 +96,7 @@
       toonMelding(MELDINGEN.fout);
     }
     knop.disabled = false;
-    knop.textContent = "Bestel je ticket";
+    knop.textContent = tekstKnop;
   });
 
   werkBij();

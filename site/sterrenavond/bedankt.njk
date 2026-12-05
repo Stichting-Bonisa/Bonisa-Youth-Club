@@ -1,0 +1,39 @@
+---
+layout: base.njk
+permalink: /sterrenavond/bedankt/
+titel: Je bestelling · Sterrenavond
+paginaKlasse: nacht
+eenvoudigeKop: true
+merk: bonisa
+merkLink: https://www.bonisa.nl
+terug: { link: "/sterrenavond/", tekst: "← Naar de Sterrenavond" }
+verborgen: true
+scripts: ["/assets/js/bedankt.js"]
+---
+{#- Hierheen stuurt Mollie de koper na het betalen (docs/sterrenavond.md). bedankt.js vraagt de status op. -#}
+<div class="container nacht-smal" id="bedankt" data-functies="{{ ticketsysteem.functiesUrl }}">
+  <div class="uitslag" data-toon="laden">
+    <h1>Even geduld…</h1>
+    <p>We controleren je betaling.</p>
+    <noscript><p>Zet JavaScript aan om de status te zien. Je krijgt je tickets ook per e-mail zodra de betaling binnen is.</p></noscript>
+  </div>
+  <div class="uitslag" data-toon="betaald" hidden>
+    <div class="uitslag__teken" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+    <h1>Bedankt, je bent erbij!</h1>
+    <p>We hebben je betaling voor <strong data-veld="aantal"></strong> ontvangen. Totaal: <strong data-veld="bedrag"></strong>. Je tickets komen per e-mail; neem ze mee op je telefoon of geprint. Trek warme kleren aan!</p>
+    <a class="knop knop--oranje" href="/sterrenavond/">Terug naar de Sterrenavond</a>
+  </div>
+  <div class="uitslag" data-toon="open" hidden>
+    <h1>We wachten nog op je betaling</h1>
+    <p>Zodra Mollie de betaling bevestigt, zie je het hier. Dit duurt meestal een paar seconden.</p>
+  </div>
+  <div class="uitslag" data-toon="mislukt" hidden>
+    <h1>De betaling is niet gelukt</h1>
+    <p>Er is niets afgeschreven. Je kunt het opnieuw proberen.</p>
+    <a class="knop knop--oranje" href="/sterrenavond/#tickets">Opnieuw bestellen</a>
+  </div>
+  <div class="uitslag" data-toon="onbekend" hidden>
+    <h1>We vinden deze bestelling niet</h1>
+    <p>Heb je wel betaald en geen e-mail gekregen? Mail <a href="mailto:{{ stichting.email }}">{{ stichting.email }}</a>.</p>
+  </div>
+</div>

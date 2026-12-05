@@ -31,7 +31,8 @@ const verplicht = [
   "/index.html", "/404.html", "/_headers", "/robots.txt",
   "/tickets/index.html", "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
   "/scan/index.html", "/beheer/index.html", "/welkom/index.html",
-  // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 78).
+  "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
+  // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
   "/ontmoetingsreis/index.html", "/geven/bedankt/index.html", "/geven/projecten.json",
   ...(giften ? ["/geven/index.html", "/geven/stoppen/index.html"] : []),
 ];

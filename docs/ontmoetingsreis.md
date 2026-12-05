@@ -11,7 +11,7 @@ De Ontmoetingsreis is de jongerenreis van Bonisa naar Azië, D.V. in de zomer va
 | `/ontmoetingsreis/` | Grote foto met titel en knoppen, uitleg over de reis, de stand van de hele groep, foto's van het werk van Bonisa en een zoekvak om een deelnemer op naam te vinden |
 | `/ontmoetingsreis/<vaste naam>/` | De pagina van één deelnemer: foto, eigen tekst, teller tot € 5.000, geefformulier (iDEAL) en een knop om de pagina te delen |
 
-Tijdelijk staan de pagina's op **jongerenzang.nl** (besluit 78), tot bonisa.nl online is. Ze worden altijd gebouwd, ook zonder `GIFTEN_PAGINAS=aan`, samen met `/geven/bedankt/` en `/geven/projecten.json`, die de giften nodig hebben. De rest van `/geven/` blijft uit. Ze staan niet in het menu en niet in Google. Lokaal bekijken: `npm start` en dan http://localhost:8080/ontmoetingsreis/.
+Tijdelijk staan de pagina's op **jongerenzang.nl** (besluit 79), tot bonisa.nl online is. Ze worden altijd gebouwd, ook zonder `GIFTEN_PAGINAS=aan`, samen met `/geven/bedankt/` en `/geven/projecten.json`, die de giften nodig hebben. De rest van `/geven/` blijft uit. Ze staan niet in het menu en niet in Google. Lokaal bekijken: `npm start` en dan http://localhost:8080/ontmoetingsreis/.
 
 Dezelfde pagina's staan ook in de repository van bonisa.nl. Wijzig ze tot de verhuizing hier, en neem de wijzigingen mee als bonisa.nl online gaat ([twee-sites.md](twee-sites.md)).
 

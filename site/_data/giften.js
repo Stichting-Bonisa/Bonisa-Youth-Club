@@ -1,6 +1,6 @@
 // Gift pages (/geven/) are only built when the build variable GIFTEN_PAGINAS
 // is "aan" (see eleventy.config.js). The Ontmoetingsreis pages, /geven/bedankt/
-// and /geven/projecten.json are always built (besluit 78). Locally, all gift
+// and /geven/projecten.json are always built (besluit 79). Locally, all gift
 // pages: npm run start:giften.
 // Docs: docs/giften.md and docs/ontmoetingsreis.md
 import { readFileSync } from "node:fs";

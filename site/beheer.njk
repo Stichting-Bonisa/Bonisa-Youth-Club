@@ -73,6 +73,18 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
           <div class="veld"><label for="nw-prijs">Prijs per ticket (€)</label><input id="nw-prijs" name="prijs" inputmode="decimal" required pattern="\d+([,.]\d{1,2})?"></div>
           <div class="veld"><label for="nw-max">Aantal tickets</label><input id="nw-max" name="max_tickets" type="number" min="1" required></div>
           <div class="veld"><label for="nw-per">Maximaal per bestelling</label><input id="nw-per" name="max_per_bestelling" type="number" min="1" max="50" value="10" required></div>
+          <div class="veld">
+            <label for="nw-site">Verkocht op</label>
+            <select id="nw-site" name="site">
+              <option value="jongerenzang">jongerenzang.nl</option>
+              <option value="bonisa">bonisa.nl</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="nw-pagina">Adres van de bestelpagina</label>
+            <input id="nw-pagina" name="pagina" maxlength="100" pattern="/?[a-z0-9\-/]*" placeholder="/tickets/" aria-describedby="nw-pagina-uitleg">
+            <p class="veld__uitleg" id="nw-pagina-uitleg">Op die site staat het bestelformulier, bijvoorbeeld /tickets/ (jongerenzang.nl) of /sterrenavond/ (bonisa.nl). De ticketmail komt van die site.</p>
+          </div>
         </div>
         <p class="tekst-gedempt">De ticketverkoop staat na het aanmaken dicht. Je zet hem open met de knop bovenaan.</p>
         <div><button class="knop knop--groen" type="submit">Evenement aanmaken</button></div>
@@ -131,6 +143,18 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
             <p class="veld__uitleg" id="ev-prijs-uitleg">Dit bedrag betalen mensen echt. Zet dezelfde prijs ook in het bewerkscherm van de site.</p>
           </div>
           <div class="veld"><label for="ev-per">Maximaal per bestelling</label><input id="ev-per" name="max_per_bestelling" type="number" min="1" max="50" required></div>
+          <div class="veld">
+            <label for="ev-site">Verkocht op</label>
+            <select id="ev-site" name="site">
+              <option value="jongerenzang">jongerenzang.nl</option>
+              <option value="bonisa">bonisa.nl</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="ev-pagina">Adres van de bestelpagina</label>
+            <input id="ev-pagina" name="pagina" maxlength="100" pattern="/?[a-z0-9\-/]*" placeholder="/tickets/" aria-describedby="ev-pagina-uitleg">
+            <p class="veld__uitleg" id="ev-pagina-uitleg">Op die site staat het bestelformulier, bijvoorbeeld /tickets/ (jongerenzang.nl) of /sterrenavond/ (bonisa.nl). De ticketmail komt van die site.</p>
+          </div>
         </div>
         <details class="uitklap">
           <summary>Verkoop automatisch openen of sluiten</summary>
