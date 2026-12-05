@@ -1375,6 +1375,7 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
   --nacht-lijn: #34573e;
   --nacht-tekst: #e8eee2;
   --nacht-gedempt: #b8c6ae;
+  --nacht-lucht: #111d30;  /* nachtblauw, de lucht achter de sterren */
   --nacht-ster: #c4dce6;   /* lichtblauw sterrenlicht (huisstijlblauw, lichter), voor sterren en accenten */
   background: var(--nacht);
   color: var(--nacht-tekst);
@@ -1409,10 +1410,10 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
   position: relative;
   overflow: hidden;
   padding: clamp(64px, 12vw, 140px) 0 clamp(120px, 16vw, 200px);
-  /* Lichter aan de horizon, zodat de dennen afsteken tegen de lucht. */
+  /* Nachtblauwe lucht, lichter aan de horizon, zodat de groene dennen afsteken. */
   background:
-    radial-gradient(ellipse at 70% 0%, #2a4a33 0%, transparent 60%),
-    linear-gradient(to bottom, var(--nacht) 0%, #1c3626 70%, #2c5038 100%);
+    radial-gradient(ellipse at 70% 0%, #2b4866 0%, transparent 60%),
+    linear-gradient(to bottom, var(--nacht-lucht) 0%, #1a2f48 70%, #2d4a68 100%);
 }
 .nacht-hero__sterren, .nacht-hero__sterren::after {
   position: absolute;
