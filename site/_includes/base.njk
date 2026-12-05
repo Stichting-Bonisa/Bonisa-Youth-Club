@@ -26,7 +26,7 @@
 </head>
 {#- The round ticket button is always shown, except on the order/work pages. -#}
 {%- set zwevendeKnop = not eenvoudigeKop %}
-<body{% if zwevendeKnop %} class="met-zwevende-knop"{% endif %}>
+<body{% if zwevendeKnop or paginaKlasse %} class="{{ 'met-zwevende-knop' if zwevendeKnop }}{{ ' ' if zwevendeKnop and paginaKlasse }}{{ paginaKlasse }}"{% endif %}>
 <a class="overslaan" href="#inhoud">Naar de inhoud</a>
 
 <div class="menubalk">

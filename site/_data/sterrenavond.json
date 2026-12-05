@@ -1,0 +1,71 @@
+{
+  "evenement": "sterrenavond-2027",
+  "verkoopOpen": true,
+  "label": "Bonisa Sterrenavond",
+  "titel": "Sterrenavond op de Veluwe",
+  "ondertitel": "Eén avond het donkere bos in, met een boswachter en een sterrenkundige",
+  "datum": "2027-02-12",
+  "aanvang": "19.00",
+  "locatie": "Veenweg 185",
+  "plaats": "Ermelo",
+  "prijs": 15,
+  "intro": "Normaal mag je hier 's avonds het bos niet in. Op deze avond wel. Samen met een boswachter en een sterrenkundige loop je door een stuk Veluwe waar geen straatlantaarn de hemel bleek maakt. Hoe donkerder het bos, hoe meer sterren je ziet.\n\nDe opbrengst gaat naar vluchtelingen die geen dak boven hun hoofd hebben. Voor hen is de sterrenhemel geen uitje, maar vaak het enige plafond dat ze hebben.",
+  "bijbeltekst": {
+    "tekst": "Heft uw ogen op omhoog, en ziet, Wie heeft deze dingen geschapen? Hij is het, Die hun heir in getal uitvoert, Die ze allen bij name roept.",
+    "bron": "Jesaja 40:26"
+  },
+  "programmaTitel": "Zo ziet de avond eruit",
+  "programma": [
+    {
+      "tijd": "19.00",
+      "titel": "Koffie en het verhaal van de boswachter",
+      "tekst": "We beginnen binnen, met koffie en thee. De boswachter vertelt over zijn werk: wat er 's nachts in het bos leeft, waarom sommige delen gesloten zijn en hoe je het bos stil en donker houdt."
+    },
+    {
+      "tijd": "20.00",
+      "titel": "Het bos in",
+      "tekst": "In het donker lopen we naar een deel van het bos dat normaal gesloten is. Zonder zaklamp wennen je ogen langzaam aan het donker, en dan verschijnen er steeds meer sterren."
+    },
+    {
+      "tijd": "20.00 – 21.30",
+      "titel": "Een ronde onder de sterrenhemel",
+      "tekst": "Onderweg wijst de sterrenkundige de sterrenbeelden aan en vertelt over planeten, de Melkweg en de afstanden in het heelal. De boswachter vertelt over de geluiden en sporen om je heen."
+    },
+    {
+      "tijd": "21.30",
+      "titel": "Terug bij de vuurschaal",
+      "tekst": "We lopen terug naar de basis en sluiten af rond de vuurschaal, met een hapje en een drankje. Tijd om na te praten over wat je hebt gezien."
+    }
+  ],
+  "project": {
+    "kop": "De opbrengst gaat naar Bonisa-project 68A",
+    "titel": "Zij slapen elke nacht onder de sterren",
+    "tekst": "Wij kijken één avond naar de sterrenhemel en gaan daarna naar huis, naar een warm bed. Duizenden mensen uit Myanmar zijn gevlucht naar Thailand. Zij leven vaak op de vuilnisbelt, in oude koeienstallen of onder de blote hemel.\n\nSamen met lokale christenen deelt Stichting Bonisa pakketten uit met voedsel en een Bijbel in het Birmees. Het verlangen is 1200 pakketten. Eén pakket kost € 12,50: ongeveer de prijs van je ticket.",
+    "foto": "/assets/img/collecte-2026-project-68a.jpg",
+    "alt": "Kinderen in een vluchtelingenkamp met een voedselpakket en een Bijbel",
+    "knop": "Geef ook een pakket",
+    "link": ""
+  },
+  "praktischTitel": "Goed om te weten",
+  "praktisch": [
+    {
+      "titel": "Warm aankleden",
+      "tekst": "In februari is het 's avonds koud in het bos. Trek warme kleding, een muts en handschoenen aan, en stevige schoenen: we lopen ongeveer anderhalf uur over bospaden."
+    },
+    {
+      "titel": "Liever geen zaklamp",
+      "tekst": "Je ogen hebben zo'n twintig minuten nodig om aan het donker te wennen. Eén wit lampje maakt dat voor iedereen weer ongedaan. Een rood lampje mag wel."
+    },
+    {
+      "titel": "Bewolkt?",
+      "tekst": "Dan gaat de avond gewoon door. De boswachter en de sterrenkundige hebben ook zonder heldere hemel genoeg te vertellen, en het bos in het donker is altijd bijzonder."
+    },
+    {
+      "titel": "Je ticket",
+      "tekst": "Na het betalen krijg je je tickets per e-mail, met een QR-code per persoon. Laat die bij aankomst scannen, op je telefoon of geprint."
+    }
+  ],
+  "ticketsTitel": "Tickets bestellen",
+  "ticketsTekst": "Het aantal plaatsen is beperkt: met een kleine groep blijft het bos stil en donker.",
+  "gesloten": "De ticketverkoop is nu gesloten. Vragen? Mail naar info@bonisa.nl."
+}

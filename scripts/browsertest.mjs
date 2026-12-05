@@ -38,7 +38,7 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(8080, "127.0.0.1", ok));
 const BASIS = "http://localhost:8080";
 
-const paginas = ["/", "/tickets/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/bestaat-niet/",
+const paginas = ["/", "/tickets/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/sterrenavond/", "/sterrenavond/bedankt/", "/bestaat-niet/",
   ...(giften ? ["/geven/", "/geven/bedankt/", "/geven/stoppen/", "/ontmoetingsreis/"] : [])];
 const schermen = [
   { naam: "laptop", viewport: { width: 1280, height: 800 } },

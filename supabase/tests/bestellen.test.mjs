@@ -552,3 +552,44 @@ test("T5: naam van de koper komt letterlijk (ontsnapt) in de ticketmail", async 
   assert.ok(m.html.includes("&lt;b&gt;x&lt;/b&gt;&quot;&amp;&#39;"));
   assert.ok(!m.html.includes("<b>x</b>"));
 });
+
+test("evenement op bonisa.nl: terug naar die pagina, ticketmail van Stichting Bonisa met u", async () => {
+  const STER = "sterrenavond-test";
+  await db(`events?slug=eq.${STER}`, { method: "DELETE" });
+  await db("events", { method: "POST", body: JSON.stringify({
+    slug: STER, naam: "Sterrenavond op de Veluwe", begint_op: "2099-02-12T18:00:00Z", locatie: "Veenweg 185, Ermelo",
+    prijs_cent: 1500, max_tickets: 40, max_per_bestelling: 10, verkoop_open_vanaf: new Date(Date.now() - 864e5).toISOString(),
+    site: "bonisa", pagina: "/sterrenavond/",
+  }) });
+  // An unknown site or a page address outside the site is refused by the database.
+  const fout = await fetch(`${API}/rest/v1/events?slug=eq.${STER}`, {
+    method: "PATCH", headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ pagina: "https://elders.nl/" }),
+  });
+  assert.equal(fout.status, 400);
+
+  // Without JavaScript an error returns to the order form on bonisa.nl.
+  const r = await bestelFormulier({ evenement: STER, akkoord: "" });
+  assert.equal(r.status, 303);
+  assert.match(r.headers.get("location"), /\/sterrenavond\/\?fout=geen_akkoord$/);
+
+  const b = await betaaldeBestelling({ evenement: STER, aantal: "2" });
+  assert.equal(b.order.bedrag_cent, 3000);
+  const betaling = (await verzoeken()).find((v) => v.methode === "POST" && v.body?.metadata?.order_id === b.id);
+  assert.match(betaling.body.redirectUrl, new RegExp(`/sterrenavond/bedankt/\\?bestelling=${b.id}$`));
+  const [m] = await mailsAan(b.email);
+  assert.match(m.subject, /^Uw tickets voor Sterrenavond op de Veluwe$/);
+  assert.match(m.from.email, /@bonisa\.nl$/);
+  assert.equal(m.from.name, "Stichting Bonisa");
+  assert.ok(m.html.includes("Fijn dat u erbij bent, Test!"));
+  assert.ok(m.html.includes(`/tickets/mijn/#${b.order.toegang}`));
+
+  // The ticket of jongerenzang.nl still says "je" and comes from the jongerenzang sender.
+  const jz = await betaaldeBestelling({ aantal: "1" });
+  const [mj] = await mailsAan(jz.email);
+  assert.match(mj.subject, /^Je ticket voor/);
+  assert.notEqual(mj.from.email, m.from.email);
+
+  await db(`orders?event_id=eq.${(await db(`events?slug=eq.${STER}&select=id`))[0].id}`, { method: "DELETE" });
+  await db(`events?slug=eq.${STER}`, { method: "DELETE" });
+});

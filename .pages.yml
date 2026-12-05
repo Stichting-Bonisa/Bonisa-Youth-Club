@@ -325,6 +325,67 @@ content:
         type: boolean
         description: Pas aanzetten bij livegang. Uit = zoekmachines slaan de site over.
 
+  # Sterrenavond (docs/sterrenavond.md): eigen pagina /sterrenavond/ met tickets.
+  - name: sterrenavond
+    label: Sterrenavond
+    type: file
+    path: site/_data/sterrenavond.json
+    format: json
+    description: 'Prijs en aantal tickets die mensen echt betalen staan op /beheer/ (evenement "Sterrenavond op de Veluwe"). Houd de prijs hier gelijk.'
+    fields:
+      - name: evenement
+        label: Vaste naam van het evenement
+        type: string
+        readonly: true
+        description: Zoals op /beheer/. Alleen het technisch aanspreekpunt wijzigt dit.
+      - { name: verkoopOpen, label: Bestelformulier tonen, type: boolean, description: 'Uit = in plaats van het formulier staat de tekst "Verkoop gesloten" hieronder.' }
+      - { name: label, label: Label boven de titel, type: string }
+      - { name: titel, label: Titel, type: string, required: true }
+      - { name: ondertitel, label: Ondertitel, type: string }
+      - { name: datum, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: aanvang, label: Aanvang, type: string, description: 'Bijvoorbeeld "19.00"' }
+      - { name: locatie, label: Adres, type: string }
+      - { name: plaats, label: Plaats, type: string }
+      - { name: prijs, label: Prijs per persoon (in euro), type: number, options: { min: 0, step: 0.01 }, description: Alleen om te tonen. Het echte bedrag staat op /beheer/. }
+      - { name: intro, label: Inleiding, type: text, description: Een lege regel begint een nieuwe alinea. }
+      - name: bijbeltekst
+        label: Bijbeltekst
+        type: object
+        fields:
+          - { name: tekst, label: Tekst, type: text }
+          - { name: bron, label: Bron, type: string }
+      - { name: programmaTitel, label: Kop boven het programma, type: string }
+      - name: programma
+        label: Programma
+        type: object
+        list: true
+        fields:
+          - { name: tijd, label: Tijd, type: string }
+          - { name: titel, label: Titel, type: string }
+          - { name: tekst, label: Tekst, type: text }
+      - name: project
+        label: Waar de opbrengst naartoe gaat
+        type: object
+        fields:
+          - { name: kop, label: Label boven de titel, type: string }
+          - { name: titel, label: Titel, type: string }
+          - { name: tekst, label: Tekst, type: text, description: Een lege regel begint een nieuwe alinea. }
+          - { name: foto, label: Foto, component: foto, description: 'Geen herkenbare partners in Azië.' }
+          - { name: alt, component: alt, required: false }
+          - { name: knop, label: Tekst op de knop, type: string }
+          - { name: link, label: Link van de knop, type: string, description: 'Bijvoorbeeld de projectpagina op bonisa.nl. Leeg = geen knop.' }
+      - { name: praktischTitel, label: Kop boven "goed om te weten", type: string }
+      - name: praktisch
+        label: Goed om te weten
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: tekst, label: Tekst, type: text }
+      - { name: ticketsTitel, label: Kop boven het bestelformulier, type: string }
+      - { name: ticketsTekst, label: Tekst bij het bestelformulier, type: text }
+      - { name: gesloten, label: Tekst als de verkoop gesloten is, type: text }
+
   # Giften voor bonisa.nl (docs/giften.md). De vaste naam van een project
   # staat in elke gift; verander hem niet meer zodra er giften binnenkomen.
   - name: projecten

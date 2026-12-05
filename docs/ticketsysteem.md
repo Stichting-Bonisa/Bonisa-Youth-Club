@@ -1,6 +1,6 @@
 # Ticketsysteem
 
-Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 4 november 2026.
+Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 5 december 2026.
 
 Fase 2 (bestellen en betalen) en fase 3 (ticketmail, ticketpagina, scannen, beheer, nieuwsbrief) zijn gebouwd en lokaal getest. Handleiding voor kantoor: [beheer-tickets.md](beheer-tickets.md).
 
@@ -178,3 +178,36 @@ Live gaan met echte betalingen: alleen de `MOLLIE_API_KEY` vervangen door de `li
 1. Op `/beheer/`: **+ Nieuw evenement**, bijvoorbeeld vaste naam `jongerenzang-2028`.
 2. In Cloudflare (Settings → Build → Build variables and secrets) de variabele `EVENEMENT` op die vaste naam zetten en opnieuw bouwen. De bestel- en scanpagina gebruiken dan het nieuwe evenement.
 3. Tickets van vorig jaar worden bij het scannen herkend als "ander evenement".
+
+## 7. Meer evenementen, elk met een eigen pagina
+
+Sinds 5 december 2026 (besluit 78) verkoopt het ticketsysteem naast de Jongerenzang ook andere evenementen, elk op een eigen pagina. De eerste is de Sterrenavond op `/sterrenavond/` van deze site (uitleg: [sterrenavond.md](sterrenavond.md)). Database, Mollie, ticketmail, scannen en beheer zijn hetzelfde.
+
+Per evenement staan in de tabel `events` twee extra velden, in te stellen op `/beheer/` bij **Gegevens van dit evenement**:
+
+| Veld | Betekenis |
+| --- | --- |
+| **Verkocht op** (`site`) | `jongerenzang` (deze site) of `bonisa` (bonisa.nl, voor later) |
+| **Adres van de bestelpagina** (`pagina`) | Waar het bestelformulier staat, bijvoorbeeld `/tickets/` of `/sterrenavond/`. Na het betalen stuurt Mollie de koper naar `<pagina>bedankt/` (dus `/sterrenavond/bedankt/`); een formulier zonder JavaScript met een fout komt terug op de pagina zelf |
+
+De ticketpagina `/tickets/mijn/` is voor alle evenementen dezelfde; hij toont de naam, datum en plaats van het evenement van de koper.
+
+### Later: evenementen op bonisa.nl
+
+Staat **Verkocht op** op bonisa.nl, dan volgen de site en de afzender van de ticketmail uit `supabase/functions/_shared/sites.ts`:
+
+| | jongerenzang.nl | bonisa.nl |
+| --- | --- | --- |
+| Site (terug na Mollie, links in de mail) | `SITE_URL` | `BONISA_SITE_URL`, leeg = `GIFTEN_SITE_URL` |
+| Afzender ticketmail | `MAIL_FROM`, `MAIL_FROM_NAAM` | `BONISA_MAIL_FROM` (leeg = `GIFTEN_MAIL_FROM`), `BONISA_MAIL_FROM_NAAM` (leeg = "Stichting Bonisa"), `BONISA_MAIL_REPLY_TO` |
+| Toon van de mail | "je" | "u" |
+
+De site van bonisa.nl heeft daarvoor dan een bestelpagina, `<pagina>bedankt/` en `/tickets/mijn/` nodig (zoals hier). Voor de Sterrenavond is dat nu niet zo: die staat op jongerenzang.nl.
+
+### Scannen
+
+Een ander evenement dan dat van dit jaar scan je met `/scan/?evenement=<vaste naam>`, bijvoorbeeld `/scan/?evenement=sterrenavond-2027`. Tickets van een ander evenement geven "Ander evenement".
+
+### Mollie
+
+Alle tickets lopen via hetzelfde websiteprofiel (`MOLLIE_API_KEY`). Op het afschrift staat de naam van dat profiel.

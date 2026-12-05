@@ -59,6 +59,13 @@ function evenementVelden(e: Record<string, unknown>) {
   };
   const slug = String(e.slug ?? "");
   if (!SLUG.test(slug)) throw new Fout("ongeldig_slug");
+  // Which website sells the event, and where its order form is (besluit 75).
+  const site = String(e.site ?? "jongerenzang");
+  if (!["jongerenzang", "bonisa"].includes(site)) throw new Fout("ongeldig_site");
+  let pagina = String(e.pagina ?? "").trim().toLowerCase() || "/tickets/";
+  if (!pagina.startsWith("/")) pagina = `/${pagina}`;
+  if (!pagina.endsWith("/")) pagina = `${pagina}/`;
+  if (!/^\/([a-z0-9-]+\/)*$/.test(pagina) || pagina.length > 100) throw new Fout("ongeldig_pagina");
   return {
     slug,
     naam: tekst("naam", 120),
@@ -69,6 +76,8 @@ function evenementVelden(e: Record<string, unknown>) {
     max_per_bestelling: geheel("max_per_bestelling", 1, 50),
     verkoop_open_vanaf: tijd("verkoop_open_vanaf", false),
     verkoop_dicht_op: tijd("verkoop_dicht_op", false),
+    site,
+    pagina,
   };
 }
 

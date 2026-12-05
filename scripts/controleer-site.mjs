@@ -31,6 +31,7 @@ const verplicht = [
   "/index.html", "/404.html", "/_headers", "/robots.txt",
   "/tickets/index.html", "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
   "/scan/index.html", "/beheer/index.html", "/welkom/index.html",
+  "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
   ...(giften ? ["/geven/index.html", "/geven/bedankt/index.html", "/geven/stoppen/index.html",
     "/geven/projecten.json", "/ontmoetingsreis/index.html"] : []),
 ];
