@@ -13,15 +13,15 @@
   "hero": {
     "foto": "/assets/img/hero-2025.jpg",
     "alt": "Jongeren zingen samen in de Nieuwe Kerk in Katwijk, in warm zonlicht",
-    "label": "Jongerenzang 2025"
+    "label": "Terugblik 2025"
   },
   "tickets": {
     "prijs": 4.5,
     "tekst": "Meld je aan, dan is je plaats gereserveerd. Tijdens de avond is er een collecte voor het werk van Stichting Bonisa.",
+    "instagramTekst": "Volg ons op Instagram en wees als eerste op de hoogte!",
     "verkoopOpen": true,
     "link": "/tickets/",
-    "tekstVoorVerkoop": "De ticketverkoop start binnenkort.",
-    "instagramTekst": "Volg ons op Instagram en wees als eerste op de hoogte!"
+    "tekstVoorVerkoop": "De ticketverkoop start binnenkort."
   },
   "slotTitel": "Ben jij erbij op {datum}?"
 }
