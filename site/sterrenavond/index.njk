@@ -52,23 +52,6 @@ scripts: ["/assets/js/bestellen.js"]
   </div>
 </section>
 
-<section class="nacht-blok" id="programma" aria-labelledby="kop-programma">
-  <div class="container">
-    <h2 id="kop-programma" class="nacht-kop">{{ s.programmaTitel }}</h2>
-    <ol class="nacht-programma">
-      {%- for p in s.programma %}
-      <li class="nacht-programma__item">
-        <p class="nacht-programma__tijd">{{ p.tijd }}</p>
-        <div>
-          <h3>{{ p.titel }}</h3>
-          <p>{{ p.tekst }}</p>
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
-  </div>
-</section>
-
 <section class="nacht-blok nacht-project" aria-labelledby="kop-project">
   <div class="container nacht-project__raster">
     {%- if s.project.foto %}
@@ -84,6 +67,23 @@ scripts: ["/assets/js/bestellen.js"]
       </div>
       {%- endif %}
     </div>
+  </div>
+</section>
+
+<section class="nacht-blok" id="programma" aria-labelledby="kop-programma">
+  <div class="container">
+    <h2 id="kop-programma" class="nacht-kop">{{ s.programmaTitel }}</h2>
+    <ol class="nacht-programma">
+      {%- for p in s.programma %}
+      <li class="nacht-programma__item">
+        <p class="nacht-programma__tijd">{{ p.tijd }}</p>
+        <div>
+          <h3>{{ p.titel }}</h3>
+          <p>{{ p.tekst }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
   </div>
 </section>
 
