@@ -122,6 +122,12 @@ if (aanwezig.has("/winkel/producten.json")) {
     if (!Number.isInteger(p.prijs_cent) || p.prijs_cent < 1) fout("/winkel/producten.json", `${p.slug}: geen geldige prijs`);
     if (!aanwezig.has(`/winkel/${p.slug}/index.html`)) fout(`/winkel/${p.slug}/`, "productpagina ontbreekt");
   }
+  // "Wie zijn wij" switched on in Pages CMS: the block must really be there
+  // (a template error can cut the page off without a message).
+  if (JSON.parse(readFileSync("site/_data/winkel.json", "utf8")).wieZijnWij === true
+    && !readFileSync(join(map, "winkel", "index.html"), "utf8").includes('id="byc"')) {
+    fout("/winkel/index.html", 'blok "Wie zijn wij" ontbreekt onderaan de webwinkel');
+  }
   if (new Set((winkel.producten ?? []).map((p) => p.slug)).size !== (winkel.producten ?? []).length) {
     fout("/winkel/producten.json", "twee producten met hetzelfde adres (slug)");
   }
