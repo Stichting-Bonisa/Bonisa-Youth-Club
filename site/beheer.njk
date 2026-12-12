@@ -183,25 +183,19 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
 
     <section class="beheer__blok" aria-labelledby="kop-mailteksten" data-heeft-evenement>
       <h2 id="kop-mailteksten">Teksten van de ticketmail</h2>
-      <p class="tekst-gedempt">Deze teksten gelden alleen voor dit evenement. De logo's, de QR-codes, de knop naar de tickets en het betaalde bedrag staan er altijd in. Een lege regel begint een nieuwe alinea.</p>
+      <p class="tekst-gedempt">Deze teksten gelden alleen voor dit evenement. Je past de kop en de inhoud aan. Het onderwerp, de logo's, de knop naar de tickets, de QR-codes, het betaalde bedrag en de regels onderaan staan er altijd in. Een lege regel begint een nieuwe alinea.</p>
       <p class="veld__uitleg">Deze woorden tussen accolades worden in de mail vervangen: <code>{voornaam}</code> <code>{evenement}</code> <code>{datum}</code> <code>{tijd}</code> <code>{locatie}</code> <code>{aantal}</code> <code>{tickets}</code> ("ticket" of bijvoorbeeld "3 tickets"). Datum, tijd en locatie komen uit "Gegevens van dit evenement".</p>
       <form class="formulier" data-mailtekstenformulier>
         <h3>Ticketmail (direct na betalen)</h3>
         <div class="velden velden--breed">
-          <div class="veld"><label for="mt-onderwerp">Onderwerp</label><input id="mt-onderwerp" name="tm_onderwerp" maxlength="150" required></div>
           <div class="veld"><label for="mt-kop">Kop</label><input id="mt-kop" name="tm_kop" maxlength="150" required></div>
-          <div class="veld"><label for="mt-intro">Eerste alinea</label><textarea id="mt-intro" name="tm_intro" rows="3" maxlength="1000" required></textarea></div>
-          <div class="veld"><label for="mt-datumregel">Datum en plaats</label><textarea id="mt-datumregel" name="tm_datumregel" rows="2" maxlength="300" required></textarea></div>
-          <div class="veld"><label for="mt-uitleg">Uitleg bij de ingang</label><textarea id="mt-uitleg" name="tm_uitleg" rows="4" maxlength="1000" required></textarea></div>
-          <div class="veld"><label for="mt-knop">Tekst op de knop</label><input id="mt-knop" name="tm_knop" maxlength="60" required></div>
-          <div class="veld"><label for="mt-voet">Onderaan</label><textarea id="mt-voet" name="tm_voet" rows="2" maxlength="1000" required></textarea></div>
+          <div class="veld"><label for="mt-inhoud">Inhoud</label><textarea id="mt-inhoud" name="tm_inhoud" rows="9" maxlength="3000" required></textarea></div>
         </div>
         <h3>Herinnering (vlak voor het evenement)</h3>
-        <p class="tekst-gedempt">De herinnering is dezelfde mail met dezelfde tickets. Alleen het onderwerp, de kop en de eerste alinea zijn anders.</p>
+        <p class="tekst-gedempt">De herinnering is dezelfde mail met dezelfde tickets, met een eigen kop en inhoud.</p>
         <div class="velden velden--breed">
-          <div class="veld"><label for="hr-onderwerp">Onderwerp</label><input id="hr-onderwerp" name="hr_onderwerp" maxlength="150" required></div>
           <div class="veld"><label for="hr-kop">Kop</label><input id="hr-kop" name="hr_kop" maxlength="150" required></div>
-          <div class="veld"><label for="hr-intro">Eerste alinea</label><textarea id="hr-intro" name="hr_intro" rows="3" maxlength="1000" required></textarea></div>
+          <div class="veld"><label for="hr-inhoud">Inhoud</label><textarea id="hr-inhoud" name="hr_inhoud" rows="9" maxlength="3000" required></textarea></div>
         </div>
         <div class="knoppen">
           <button class="knop knop--groen" type="submit">Teksten opslaan</button>

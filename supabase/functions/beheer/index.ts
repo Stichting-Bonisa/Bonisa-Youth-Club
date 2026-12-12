@@ -334,9 +334,11 @@ Deno.serve(async (req) => {
         // The texts as they are used now, and the standard texts (for "standaardtekst terugzetten").
         const e = await mailEvenement(v.evenement);
         const standaard = standaardTeksten(siteGegevens(e.site).mail.u);
+        const kies = (eigen: Record<string, string> | undefined, std: Record<string, string>) =>
+          Object.fromEntries(Object.keys(std).map((k) => [k, eigen?.[k] || std[k]]));
         antwoord = {
-          ticketmail: { ...standaard.ticketmail, ...e.mailteksten },
-          herinnering: { ...standaard.herinnering, ...e.herinnering },
+          ticketmail: kies(e.mailteksten, standaard.ticketmail),
+          herinnering: kies(e.herinnering, standaard.herinnering),
           standaard,
         };
         break;

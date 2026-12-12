@@ -25,47 +25,39 @@ export type Ticketgegevens = {
 };
 
 // --- Texts -------------------------------------------------------------------
-// Fields office can change, with their maximum length. Placeholders in the
-// texts: {voornaam} {evenement} {datum} {tijd} {locatie} {aantal} {tickets}.
-export const TICKETMAIL_VELDEN = { onderwerp: 150, kop: 150, intro: 1000, datumregel: 300, uitleg: 1000, knop: 60, voet: 1000 };
-export const HERINNERING_VELDEN = { onderwerp: 150, kop: 150, intro: 1000 };
+// Office can change two texts per mail: the heading and the content (above the
+// button and the QR codes). Placeholders: {voornaam} {evenement} {datum} {tijd}
+// {locatie} {aantal} {tickets}. Subject, button and footer are fixed (vasteTeksten).
+export const TICKETMAIL_VELDEN = { kop: 150, inhoud: 3000 };
+export const HERINNERING_VELDEN = TICKETMAIL_VELDEN;
 export type Teksten = Record<keyof typeof TICKETMAIL_VELDEN, string>;
 
 // jongerenzang.nl says "je", bonisa.nl says "u" (house style of each site).
-export function standaardTeksten(u: boolean): { ticketmail: Teksten; herinnering: Record<keyof typeof HERINNERING_VELDEN, string> } {
-  return u
-    ? {
-      ticketmail: {
-        onderwerp: "Uw {tickets} voor {evenement}",
-        kop: "Beste {voornaam}, bedankt voor uw aanmelding!",
-        intro: "Hier is uw {tickets} voor {evenement}.",
-        datumregel: "D.V. {datum}, aanvang {tijd}\n{locatie}",
-        uitleg: "Laat bij aankomst per persoon één QR-code scannen, op uw telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel uw tickets alleen met wie met u meekomt.",
-        knop: "Bekijk uw tickets online",
-        voet: "Vragen? Beantwoord deze mail.\nStichting Bonisa · Hart voor Azië",
-      },
-      herinnering: {
-        onderwerp: "Herinnering: uw {tickets} voor {evenement}",
-        kop: "Tot binnenkort, {voornaam}!",
-        intro: "{evenement} komt eraan! Voor het gemak sturen we uw {tickets} nog een keer.",
-      },
-    }
-    : {
-      ticketmail: {
-        onderwerp: "Je {tickets} voor {evenement}",
-        kop: "Hoi {voornaam}, bedankt voor je aanmelding!",
-        intro: "Hier is je {tickets} voor {evenement}.",
-        datumregel: "D.V. {datum}, aanvang {tijd}\n{locatie}",
-        uitleg: "Laat bij de ingang per persoon één QR-code scannen, op je telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel je tickets alleen met wie met je meekomt.",
-        knop: "Bekijk je tickets online",
-        voet: "Vragen? Beantwoord deze mail.\nStichting Bonisa · Bonisa Youth Club",
-      },
-      herinnering: {
-        onderwerp: "Herinnering: je {tickets} voor {evenement}",
-        kop: "Tot binnenkort, {voornaam}!",
-        intro: "{evenement} komt eraan! Voor het gemak sturen we je {tickets} nog een keer.",
-      },
-    };
+export function standaardTeksten(u: boolean): { ticketmail: Teksten; herinnering: Teksten } {
+  const je = u ? "uw" : "je";
+  const datum = "D.V. {datum}, aanvang {tijd}\n{locatie}";
+  const uitleg = u
+    ? "Laat bij aankomst per persoon één QR-code scannen, op uw telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel uw tickets alleen met wie met u meekomt."
+    : "Laat bij de ingang per persoon één QR-code scannen, op je telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel je tickets alleen met wie met je meekomt.";
+  return {
+    ticketmail: {
+      kop: `Bedankt voor ${je} aanmelding, {voornaam}!`,
+      inhoud: `Hier is ${je} {tickets} voor {evenement}.\n\n${datum}\n\n${uitleg}`,
+    },
+    herinnering: {
+      kop: "Tot binnenkort, {voornaam}!",
+      inhoud: `{evenement} komt eraan! Voor het gemak sturen we ${je} {tickets} nog een keer.\n\n${datum}\n\n${uitleg}`,
+    },
+  };
+}
+
+function vasteTeksten(u: boolean, soort: "ticketmail" | "herinnering") {
+  const je = u ? "uw" : "je";
+  return {
+    onderwerp: `${soort === "herinnering" ? `Herinnering: ${je}` : u ? "Uw" : "Je"} {tickets} voor {evenement}`,
+    knop: `Bekijk ${je} tickets online`,
+    voet: `Vragen? Beantwoord deze mail.\nStichting Bonisa · ${u ? "Hart voor Azië" : "Bonisa Youth Club"}`,
+  };
 }
 
 // Keeps only known fields that differ from the standard text, trimmed and
@@ -124,9 +116,13 @@ function alineas(tekst: string, stijl: string) {
 export function maakTicketmail(g: Ticketgegevens, site: SiteGegevens, soort: "ticketmail" | "herinnering" = "ticketmail") {
   const { datum, tijd } = datumTijd(g.evenement.begint_op);
   const link = `${site.url}/tickets/mijn/#${g.toegang}`;
-  const standaard = standaardTeksten(site.mail.u);
-  const t: Teksten = { ...standaard.ticketmail, ...(g.evenement.mailteksten ?? {}) };
-  if (soort === "herinnering") Object.assign(t, standaard.herinnering, g.evenement.herinnering ?? {});
+  const standaard = standaardTeksten(site.mail.u)[soort];
+  const eigen = (soort === "herinnering" ? g.evenement.herinnering : g.evenement.mailteksten) ?? {};
+  const t = {
+    ...vasteTeksten(site.mail.u, soort),
+    kop: eigen.kop || standaard.kop,
+    inhoud: eigen.inhoud || standaard.inhoud,
+  };
 
   const waarden = {
     voornaam: g.voornaam,
@@ -137,9 +133,8 @@ export function maakTicketmail(g: Ticketgegevens, site: SiteGegevens, soort: "ti
     aantal: String(g.aantal),
     tickets: g.aantal === 1 ? "ticket" : `${g.aantal} tickets`,
   };
-  const h = (veld: keyof Teksten) => invullen(t[veld], waarden, true);
-  const tk = (veld: keyof Teksten) => invullen(t[veld], waarden, false);
-  const p = "margin:0 0 12px;line-height:1.5";
+  const h = (veld: keyof typeof t) => invullen(t[veld], waarden, true);
+  const tk = (veld: keyof typeof t) => invullen(t[veld], waarden, false);
 
   const logos = maillogos.map((l) =>
     `<img src="cid:${l.id}" width="${l.breedte}" height="${l.hoogte}" alt="${html(l.alt)}" style="display:inline-block;vertical-align:middle;margin:0 16px 0 0;border:0">`).join("");
@@ -157,9 +152,7 @@ export function maakTicketmail(g: Ticketgegevens, site: SiteGegevens, soort: "ti
 <tr><td style="padding:0 0 20px">${logos}</td></tr>
 <tr><td>
   <h1 style="margin:0 0 12px;font-size:24px;color:${site.mail.kleur}">${h("kop")}</h1>
-  ${alineas(h("intro"), p)}
-  ${alineas(h("datumregel"), p)}
-  ${alineas(h("uitleg"), "margin:0 0 16px;line-height:1.5")}
+  ${alineas(h("inhoud"), "margin:0 0 14px;line-height:1.5")}
   <p style="margin:0 0 16px"><a href="${link}" style="display:inline-block;background:${site.mail.knopKleur};color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold">${html(tk("knop"))}</a></p>
 </td></tr>
 ${tickets}
@@ -172,11 +165,8 @@ ${tickets}
   const tekst = [
     tk("kop"),
     "",
-    tk("intro"),
+    tk("inhoud"),
     "",
-    tk("datumregel"),
-    "",
-    tk("uitleg"),
     `${tk("knop")}: ${link}`,
     "",
     ...g.tickets.map((x) => `Ticket ${x.volgnummer} van ${g.aantal}: ${x.code.toUpperCase()}`),
