@@ -24,6 +24,9 @@
     ongeldig_begint_op: "Kies een geldige datum en tijd, met een jaartal van vier cijfers (bijvoorbeeld 2027).",
     ongeldige_periode: "Kies een geldige periode: de begindatum vóór de einddatum.",
     geen_toegang: "Dit account heeft geen toegang.",
+    herinnering_bezig: "De vorige herinnering is nog niet aan iedereen verstuurd. Gebruik eerst \"Verder versturen\".",
+    geen_herinnering: "Er is nog geen herinnering gestart.",
+    mail_limiet: "MailerSend heeft zijn limiet voor vandaag bereikt. Probeer het morgen opnieuw.",
   };
 
   // On phones the tables are shown as stacked cards; each cell gets its column name
@@ -330,8 +333,148 @@
   });
   async function toonEvenement() {
     $("[data-zoek]").value = "";
-    await Promise.all([laadCijfers(), laadBestellingen()]);
+    await Promise.all([laadCijfers(), laadBestellingen(), laadHerinnering(), laadMailteksten()]);
   }
+
+  // --- Reminder with the tickets (besluit 81) -----------------------------------
+  // Sending happens in batches: the page asks the server for the next batch
+  // until nobody is left. Closing the page halfway is fine: "Verder versturen"
+  // continues where it stopped, nobody gets the reminder twice in one round.
+  const herinneringKnop = $('[data-actie="herinnering"]');
+  const herinneringAnnuleer = $('[data-actie="herinnering-annuleer"]');
+  let herinnering = null;
+  let herinneringBezig = false;
+
+  function toonHerinnering() {
+    const s = herinnering;
+    const l = s.laatste;
+    const status = $("[data-herinnering-status]");
+    herinneringKnop.dataset.zeker = "";
+    herinneringAnnuleer.hidden = true;
+    herinneringKnop.hidden = false;
+    if (l && s.over > 0) {
+      status.textContent = `De herinnering is nog niet aan iedereen verstuurd: nog ${s.over} bestelling(en) te gaan.`;
+      herinneringKnop.textContent = `Verder versturen (${s.over})`;
+      herinneringKnop.dataset.soort = "verder";
+    } else if (s.betaald > 0) {
+      status.textContent = `${s.betaald} betaalde bestelling(en) krijgen de herinnering met hun tickets.`;
+      herinneringKnop.textContent = "Herinnering met tickets versturen";
+      herinneringKnop.dataset.soort = "nieuw";
+    } else {
+      status.textContent = "Er zijn nog geen betaalde bestellingen.";
+      herinneringKnop.hidden = true;
+    }
+    $("[data-herinnering-log]").textContent = l
+      ? `Laatst gestart op ${datumTijd(l.gestart_op)} door ${l.gestart_door}: ${l.verstuurd} verstuurd${l.mislukt ? `, ${l.mislukt} mislukt (onbestaand e-mailadres?)` : ""}${l.klaar_op ? `, klaar op ${datumTijd(l.klaar_op)}` : ""}.`
+      : "Nog geen herinnering verstuurd voor dit evenement.";
+  }
+  async function laadHerinnering() {
+    herinnering = await vraag("herinnering_status", { evenement: slug });
+    toonHerinnering();
+  }
+
+  async function verstuurBatches() {
+    herinneringBezig = true;
+    herinneringKnop.disabled = true;
+    herinneringAnnuleer.hidden = true;
+    const status = $("[data-herinnering-status]");
+    let totaal = 0;
+    try {
+      for (;;) {
+        status.textContent = `Bezig met versturen… ${totaal} verstuurd. Laat deze pagina open.`;
+        const r = await vraag("herinnering_verder", { evenement: slug });
+        totaal += r.verstuurd;
+        herinnering = r.status;
+        if (r.gestopt === "limiet") {
+          melding(`MailerSend heeft zijn limiet bereikt na ${totaal} mail(s). Nog ${r.status.over} te gaan: klik morgen op "Verder versturen". Zie docs/beheer-tickets.md over het abonnement van MailerSend.`);
+          break;
+        }
+        if (r.gestopt === "storing") {
+          melding(`MailerSend is nu niet bereikbaar (${totaal} verstuurd). Klik later op "Verder versturen".`);
+          break;
+        }
+        if (r.status.over === 0) {
+          melding(`De herinnering is verstuurd: ${totaal} mail(s) in deze keer.`, true);
+          break;
+        }
+        // Nothing sent and nothing failed: someone else is busy with the same orders.
+        if (r.verstuurd + r.mislukt === 0) break;
+      }
+    } catch (e) { melding(e.message); }
+    finally {
+      herinneringBezig = false;
+      herinneringKnop.disabled = false;
+      await laadHerinnering().catch(() => {});
+      await laadBestellingen().catch(() => {});
+    }
+  }
+
+  herinneringKnop.addEventListener("click", async () => {
+    if (herinneringBezig) return;
+    if (herinneringKnop.dataset.soort === "verder") return verstuurBatches();
+    // Two steps: first click asks for confirmation.
+    if (herinneringKnop.dataset.zeker !== "ja") {
+      herinneringKnop.dataset.zeker = "ja";
+      herinneringKnop.textContent = `Ja, verstuur nu naar ${herinnering.betaald} bestelling(en)`;
+      herinneringAnnuleer.hidden = false;
+      $("[data-herinnering-status]").textContent = herinnering.laatste
+        ? `Let op: op ${datumTijd(herinnering.laatste.gestart_op)} is al een herinnering verstuurd. Iedereen krijgt hem nog een keer. Weet je het zeker?`
+        : "Iedereen krijgt de mail met de teksten hieronder. Stuur eerst een proefmail naar jezelf als je dat nog niet deed. Weet je het zeker?";
+      return;
+    }
+    try {
+      herinnering = await vraag("herinnering_starten", { evenement: slug });
+      await verstuurBatches();
+    } catch (e) { melding(e.message); toonHerinnering(); }
+  });
+  herinneringAnnuleer.addEventListener("click", toonHerinnering);
+
+  // --- Texts of the ticket mail and the reminder -----------------------------------
+  const mailformulier = $("[data-mailtekstenformulier]");
+  const TM = ["onderwerp", "kop", "intro", "datumregel", "uitleg", "knop", "voet"];
+  const HR = ["onderwerp", "kop", "intro"];
+  let standaardteksten = null;
+  function vulMailteksten(t) {
+    const f = mailformulier.elements;
+    TM.forEach((k) => { f[`tm_${k}`].value = t.ticketmail[k] ?? ""; });
+    HR.forEach((k) => { f[`hr_${k}`].value = t.herinnering[k] ?? ""; });
+  }
+  async function laadMailteksten() {
+    const t = await vraag("mailteksten", { evenement: slug });
+    standaardteksten = t.standaard;
+    vulMailteksten(t);
+  }
+  async function bewaarMailteksten() {
+    const f = mailformulier.elements;
+    await vraag("mailteksten_opslaan", {
+      evenement: slug,
+      ticketmail: Object.fromEntries(TM.map((k) => [k, f[`tm_${k}`].value])),
+      herinnering: Object.fromEntries(HR.map((k) => [k, f[`hr_${k}`].value])),
+    });
+  }
+  mailformulier.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    try { await bewaarMailteksten(); melding("De teksten van de ticketmail zijn opgeslagen.", true); }
+    catch (e) { melding(e.message); }
+  });
+  // A test mail first saves the form, so it shows what is in the fields.
+  for (const soort of ["ticketmail", "herinnering"]) {
+    const knop = $(`[data-actie="proef-${soort}"]`);
+    knop.addEventListener("click", async () => {
+      if (!mailformulier.reportValidity()) return;
+      knop.disabled = true;
+      try {
+        await bewaarMailteksten();
+        const { verstuurd } = await vraag("proefmail", { evenement: slug, soort });
+        melding(`De teksten zijn opgeslagen en de proefmail is verstuurd naar ${verstuurd}.`, true);
+      } catch (e) { melding(e.message); } finally { knop.disabled = false; }
+    });
+  }
+  $('[data-actie="standaardteksten"]').addEventListener("click", () => {
+    if (!standaardteksten) return;
+    vulMailteksten(standaardteksten);
+    melding('De standaardteksten staan in het formulier. Klik op "Teksten opslaan" om ze te bewaren.', true);
+  });
 
   // --- Accounts --------------------------------------------------------------
   async function laadAccounts() {
@@ -555,7 +698,7 @@
           return melding("Er is nog geen evenement. Maak hieronder het eerste evenement aan.", true);
         }
         if (!evenementen.some((e) => e.slug === slug)) slug = evenementen[0].slug;
-        await Promise.all([laadCijfers(), laadBestellingen(), laadAccounts(), laadGiften(), laadFormulieren()]);
+        await Promise.all([laadCijfers(), laadBestellingen(), laadHerinnering(), laadMailteksten(), laadAccounts(), laadGiften(), laadFormulieren()]);
       } catch (e) { melding(e.message); }
     },
   });

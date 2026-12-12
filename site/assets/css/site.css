@@ -899,6 +899,21 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
   width: 100%;
 }
 .veld input:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+.veld textarea {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--invoerrand);
+  border-radius: var(--rond);
+  font: inherit;
+  line-height: 1.45;
+  color: var(--tekst);
+  background: var(--wit);
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+}
+.veld textarea:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+.velden--breed { grid-template-columns: 1fr; }
 /* iOS geeft datumvelden een eigen minimale breedte; zo blijven ze binnen het vak. */
 .veld { min-width: 0; }
 .veld input { min-width: 0; max-width: 100%; }

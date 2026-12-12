@@ -271,8 +271,11 @@ test("ticketmail: één mail met een QR-code per ticket en een link naar de tick
   await webhook(b.pid); // Mollie calls again: no second mail
   const m = await mailsAan(b.email);
   assert.equal(m.length, 1);
-  assert.match(m[0].subject, /Je tickets voor Katwijkse Jongerenzang 2027/);
-  assert.deepEqual(m[0].attachments.map((a) => [a.id, a.disposition]), [["ticket1", "inline"], ["ticket2", "inline"]]);
+  assert.equal(m[0].subject, "Je 2 tickets voor Katwijkse Jongerenzang 2027");
+  assert.deepEqual(m[0].attachments.map((a) => [a.id, a.disposition]),
+    [["logo-byc", "inline"], ["logo-bonisa", "inline"], ["ticket1", "inline"], ["ticket2", "inline"]]);
+  assert.ok(m[0].html.includes("cid:logo-byc") && m[0].html.includes("cid:logo-bonisa"));
+  assert.ok(m[0].html.includes("Je bent erbij, Test!"));
   assert.ok(m[0].html.includes(`/tickets/mijn/#${b.order.toegang}`));
   assert.ok(m[0].html.includes("cid:ticket2"));
   assert.ok(m[0].text.includes("Ticket 2 van 2"));
@@ -579,7 +582,7 @@ test("evenement op bonisa.nl: terug naar die pagina, ticketmail van Stichting Bo
   const betaling = (await verzoeken()).find((v) => v.methode === "POST" && v.body?.metadata?.order_id === b.id);
   assert.match(betaling.body.redirectUrl, new RegExp(`/sterrenavond/bedankt/\\?bestelling=${b.id}$`));
   const [m] = await mailsAan(b.email);
-  assert.match(m.subject, /^Uw tickets voor Sterrenavond op de Veluwe$/);
+  assert.match(m.subject, /^Uw 2 tickets voor Sterrenavond op de Veluwe$/);
   assert.match(m.from.email, /@bonisa\.nl$/);
   assert.equal(m.from.name, "Stichting Bonisa");
   assert.ok(m.html.includes("Fijn dat u erbij bent, Test!"));
@@ -593,4 +596,100 @@ test("evenement op bonisa.nl: terug naar die pagina, ticketmail van Stichting Bo
 
   await db(`orders?event_id=eq.${(await db(`events?slug=eq.${STER}&select=id`))[0].id}`, { method: "DELETE" });
   await db(`events?slug=eq.${STER}`, { method: "DELETE" });
+});
+
+// --- Mail texts per event and the reminder with the tickets (besluit 81) -------
+test("ticketmail: teksten per evenement aanpassen in beheer, met proefmail", async () => {
+  const kantoor = await maakAccount("kantoor");
+  const scanner = await maakAccount("scanner");
+  assert.equal((await beheer(scanner.token, "mailteksten", { evenement: SLUG })).status, 403);
+
+  const t = await (await beheer(kantoor.token, "mailteksten", { evenement: SLUG })).json();
+  assert.equal(t.ticketmail.kop, "Je bent erbij, {voornaam}!");
+  assert.deepEqual(t.ticketmail, t.standaard.ticketmail);
+
+  // Too long is refused; a text equal to the standard text is not stored.
+  const opslaan = (tm, hr = t.herinnering) => beheer(kantoor.token, "mailteksten_opslaan", { evenement: SLUG, ticketmail: tm, herinnering: hr });
+  assert.equal((await (await opslaan({ ...t.ticketmail, onderwerp: "x".repeat(151) })).json()).fout, "ongeldig_onderwerp");
+  const nu = await (await opslaan({ ...t.ticketmail, kop: "Welkom {voornaam} <b>!</b>", voet: "Groeten\nDe BYC" })).json();
+  assert.deepEqual(nu.mailteksten, { kop: "Welkom {voornaam} <b>!</b>", voet: "Groeten\nDe BYC" });
+  assert.deepEqual(nu.herinnering, {});
+
+  const b = await betaaldeBestelling({ aantal: "1", voornaam: "Anna" });
+  const [m] = await mailsAan(b.email);
+  assert.equal(m.subject, "Je ticket voor Katwijkse Jongerenzang 2027");
+  assert.ok(m.html.includes("Welkom Anna &lt;b&gt;!&lt;/b&gt;"), "own text, escaped");
+  assert.ok(m.html.includes("Groeten<br>De BYC"));
+  assert.ok(m.text.startsWith("Welkom Anna <b>!</b>"));
+
+  // Test mail to the person who is logged in, with example tickets.
+  const proef = await (await beheer(kantoor.token, "proefmail", { evenement: SLUG, soort: "herinnering" })).json();
+  assert.equal(proef.verstuurd, kantoor.email);
+  const [p] = await mailsAan(kantoor.email);
+  assert.equal(p.subject, "Herinnering: je 2 tickets voor Katwijkse Jongerenzang 2027");
+  assert.ok(p.text.includes("VOORBEELD1"));
+
+  // Back to the standard texts: nothing stored any more.
+  assert.deepEqual((await (await opslaan(t.standaard.ticketmail)).json()).mailteksten, {});
+});
+
+test("herinnering: iedereen met een betaalde bestelling één keer, in delen, met logboek", async () => {
+  const kantoor = await maakAccount("kantoor");
+  const scanner = await maakAccount("scanner");
+  const EV = "herinnering-test";
+  await db("events", { method: "POST", body: JSON.stringify({
+    slug: EV, naam: "Herinneringsavond", begint_op: "2099-05-21T17:45:00Z", locatie: "Nieuwe Kerk Katwijk",
+    prijs_cent: 450, max_tickets: 50, verkoop_open_vanaf: new Date(Date.now() - 864e5).toISOString(),
+  }) });
+  const h = (actie) => beheer(kantoor.token, actie, { evenement: EV });
+  assert.equal((await beheer(scanner.token, "herinnering_starten", { evenement: EV })).status, 403);
+
+  const kopers = [
+    await betaaldeBestelling({ evenement: EV, aantal: "2" }),
+    await betaaldeBestelling({ evenement: EV, aantal: "1" }),
+    await betaaldeBestelling({ evenement: EV, aantal: "1", email: `onbestaand${Date.now()}@voorbeeld.nl` }),
+  ];
+  const nietBetaald = await (await bestelJson({ evenement: EV, aantal: "1" })).json();
+  const nietBetaaldEmail = (await order(nietBetaald.bestelling)).email;
+
+  let s = await (await h("herinnering_status")).json();
+  assert.equal(s.betaald, 3);
+  assert.equal(s.laatste, null);
+  assert.equal((await (await h("herinnering_verder")).json()).fout, "geen_herinnering");
+
+  s = await (await h("herinnering_starten")).json();
+  assert.equal(s.laatste.gestart_door, kantoor.email);
+  assert.equal(s.over, 3);
+  const r = await (await h("herinnering_verder")).json();
+  assert.deepEqual([r.verstuurd, r.mislukt, r.gestopt, r.status.over], [2, 1, null, 0]);
+  assert.ok(r.status.laatste.klaar_op);
+  assert.deepEqual([r.status.laatste.verstuurd, r.status.laatste.mislukt], [2, 1]);
+
+  const herinneringen = async (email) => (await mailsAan(email)).filter((m) => m.subject.startsWith("Herinnering:"));
+  const [eerste] = await herinneringen(kopers[0].email);
+  assert.equal(eerste.subject, "Herinnering: je 2 tickets voor Herinneringsavond");
+  assert.ok(eerste.html.includes(`/tickets/mijn/#${kopers[0].order.toegang}`));
+  assert.deepEqual(eerste.attachments.map((a) => a.id), ["logo-byc", "logo-bonisa", "ticket1", "ticket2"]);
+  assert.equal((await herinneringen(kopers[1].email)).length, 1);
+  assert.equal((await mailsAan(nietBetaaldEmail)).length, 0);
+  // Calling again sends nothing more.
+  assert.equal((await (await h("herinnering_verder")).json()).verstuurd, 0);
+
+  // Second round, MailerSend unreachable: stops, and continues later where it stopped.
+  await fetch(`${NEP}/__mailstoring`, { method: "POST", body: JSON.stringify({ aan: true }) });
+  await h("herinnering_starten");
+  const storing = await (await h("herinnering_verder")).json();
+  assert.equal(storing.gestopt, "storing");
+  assert.equal(storing.status.over, 3);
+  assert.equal((await (await h("herinnering_starten")).json()).fout, "herinnering_bezig");
+  await fetch(`${NEP}/__mailstoring`, { method: "POST", body: JSON.stringify({ aan: "limiet" }) });
+  assert.equal((await (await h("herinnering_verder")).json()).gestopt, "limiet");
+  await fetch(`${NEP}/__mailstoring`, { method: "POST", body: JSON.stringify({ aan: false }) });
+  const verder = await (await h("herinnering_verder")).json();
+  assert.deepEqual([verder.verstuurd, verder.mislukt, verder.status.over], [2, 1, 0]);
+  assert.equal((await herinneringen(kopers[0].email)).length, 2);
+  assert.equal((await herinneringen(kopers[1].email)).length, 2);
+
+  await db(`orders?event_id=eq.${(await db(`events?slug=eq.${EV}&select=id`))[0].id}`, { method: "DELETE" });
+  await db(`events?slug=eq.${EV}`, { method: "DELETE" });
 });

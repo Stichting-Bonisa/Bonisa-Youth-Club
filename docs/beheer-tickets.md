@@ -1,6 +1,6 @@
 # Tickets beheren
 
-Voor kantoor en de vrijwilligers bij de deur. Laatst bijgewerkt: 5 november 2026.
+Voor kantoor en de vrijwilligers bij de deur. Laatst bijgewerkt: 12 december 2026.
 
 Technische uitleg staat in [ticketsysteem.md](ticketsysteem.md).
 
@@ -16,12 +16,35 @@ Log in met je eigen account. Bovenaan staat een groen blok met het evenement waa
 | **Bestellingen** | Zoeken op naam, e-mail of woonplaats. Kreeg iemand geen mail? Klik bij die bestelling op **Opnieuw** |
 | **Exporteer (CSV)** | Twee bestanden voor de wekelijkse back-up (zie [back-up.md](back-up.md)). Opent in Excel |
 | **Gegevens van dit evenement** | Naam, datum, locatie, prijs en maximum per bestelling. De prijs is wat mensen echt betalen: zet dezelfde prijs ook in het bewerkscherm van de site. Onder **Verkoop automatisch openen of sluiten** kun je de verkoop op een vast moment laten openen of sluiten |
+| **Herinnering met tickets** | Vlak voor het evenement iedereen de tickets nog een keer sturen; zie hieronder |
+| **Teksten van de ticketmail** | Onderwerp, kop, alinea's, knoptekst en onderaan van de ticketmail en de herinnering, per evenement; zie hieronder |
 | **+ Nieuw evenement** (bovenaan) | Opent een apart formulier. De **vaste naam** (bijvoorbeeld `jongerenzang-2028`) kies je één keer: de site zoekt het evenement daarmee op. Een nieuw evenement begint met de verkoop dicht |
 | **Accounts** | Mensen uitnodigen als scanner (alleen de scanpagina) of kantoor (alles); zie hieronder. Bij elk account kies je de **rol**: Geen rol, Scanner of Kantoor. Verwijder accounts na het evenement |
 
 **Let op:** de knop **Ticketverkoop** hier regelt of bestellen kan. De knop "Bestel je ticket" op de homepage zet je apart aan of uit in het bewerkscherm van de site ("Ticketverkoop is open"). Zet ze samen open en dicht.
 
 Terugbetalen gaat in het dashboard van **Mollie** (Betalingen → de betaling → Terugbetalen). De bestelling staat daarna vanzelf op "Terugbetaald" en de tickets werken niet meer bij de deur.
+
+## Herinnering met tickets, vlak voor het evenement
+
+Mensen kopen hun ticket soms maanden van tevoren. Stuur daarom een paar dagen voor het evenement iedereen met een betaalde bestelling de tickets nog een keer, met een herinnering erbij. De tickets (QR-codes) zijn dezelfde als in de eerste mail.
+
+1. Kijk eerst bij **Teksten van de ticketmail** of de tekst van de herinnering goed is, en klik **Proefmail herinnering naar mij**. Bekijk die mail.
+2. Klik bij **Herinnering met tickets** op **Herinnering met tickets versturen**, en daarna op **Ja, verstuur nu**.
+3. Laat de pagina open tot er staat dat de herinnering is verstuurd. Het gaat in delen van 25 mails.
+
+Is de pagina toch dicht gegaan, of meldt hij dat MailerSend zijn limiet heeft bereikt? Klik dan later op **Verder versturen**. Niemand krijgt de herinnering twee keer. Onder de knop staat wie de laatste herinnering verstuurde, wanneer, en hoeveel mails er zijn verstuurd. "Mislukt" betekent meestal dat het e-mailadres niet bestaat; die mensen kun je zelf mailen of bellen.
+
+**Let op: het aantal mails.** MailerSend is gratis tot 500 mails per maand en 100 per dag. Elke bestelling krijgt één mail (met al haar tickets), bij het kopen én bij de herinnering. Zijn er meer dan ongeveer 80 bestellingen, neem dan voor de maand van het evenement het betaalde abonnement Hobby (5.000 mails per maand, 1.000 per dag, ongeveer 7 dollar per maand; in MailerSend onder Plans and billing). Daarna kun je het weer stopzetten. Ook als de verkoop opengaat kunnen het op één dag meer dan 100 mails zijn.
+
+## Teksten van de ticketmail
+
+Per evenement pas je de teksten van de ticketmail aan: onderwerp, kop, eerste alinea, datum en plaats, uitleg bij de ingang, tekst op de knop en de regels onderaan. Voor de herinnering zijn alleen het onderwerp, de kop en de eerste alinea anders. De logo's van de BYC en Bonisa, de QR-codes, de knop naar de tickets en het betaalde bedrag staan er altijd in.
+
+- Woorden tussen accolades worden ingevuld: `{voornaam}`, `{evenement}`, `{datum}`, `{tijd}`, `{locatie}`, `{aantal}` en `{tickets}` ("ticket" of bijvoorbeeld "3 tickets"). Datum, tijd en locatie komen uit **Gegevens van dit evenement**: klopt de tijd in de mail niet, pas hem daar aan.
+- Een lege regel begint een nieuwe alinea.
+- **Teksten opslaan** bewaart ze. Een **proefmail** gaat naar je eigen e-mailadres, met twee voorbeeldtickets die bij de deur niet werken.
+- **Standaardteksten terugzetten** zet de oorspronkelijke teksten terug in het formulier; klik daarna op **Teksten opslaan**.
 
 ## Andere evenementen, zoals de Sterrenavond
 

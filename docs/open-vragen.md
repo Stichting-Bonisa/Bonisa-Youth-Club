@@ -23,6 +23,7 @@ De bouw begint lokaal en met testaccounts. Deze punten moeten geregeld zijn voor
 - [ ] Startdatum van de ticketverkoop.
 - [ ] Maximum aantal tickets (capaciteit van de kerk) en maximum per bestelling (nu voorlopig 10, besluit 33; online staat het evenement op 50, aanpassen op `/beheer/`).
 - [ ] Ticketmail: MailerSend-account (gratis tot 500 mails per maand), domein jongerenzang.nl daar verifiëren, en een afzender kiezen (voorstel: tickets@jongerenzang.nl, antwoorden naar het adres van de BYC). Navragen waar MailerSend de mailgegevens bewaart.
+- [ ] MailerSend-abonnement rond de verkoopstart en de maand van het evenement: gratis is 500 mails per maand en 100 per dag, te weinig voor alle ticketmails plus de herinnering. Voorstel: dan het abonnement Hobby (5.000 per maand). Zie docs/ticketsysteem.md §6.
 - [ ] MailerLite: API-sleutel en de groep waarin nieuwe aanmeldingen moeten komen.
 - [ ] Domein jongerenzang.nl (in eigen beheer) bij livegang naar Cloudflare laten wijzen. Let op: neem bestaande mailinstellingen (MX-records) mee, anders stopt de mail op dat domein. (Volgens Hugo geen zorg; regelen bij livegang.)
 - [ ] Toestemming voor foto's van herkenbare jongeren op de site (onder 16: ouders).

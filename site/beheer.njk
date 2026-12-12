@@ -168,6 +168,51 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
       </form>
     </section>
 
+    {#- Reminder with the tickets shortly before the event, and the texts of
+        both mails (besluit 81, docs/beheer-tickets.md). -#}
+    <section class="beheer__blok" aria-labelledby="kop-herinnering" data-heeft-evenement>
+      <h2 id="kop-herinnering">Herinnering met tickets</h2>
+      <p class="tekst-gedempt">Stuur vlak voor het evenement iedereen met een betaalde bestelling de tickets nog een keer, met een herinnering erbij. Dan hoeft niemand de eerste mail maanden te bewaren. Elke bestelling krijgt één mail met al haar tickets.</p>
+      <p data-herinnering-status></p>
+      <p class="tekst-gedempt" data-herinnering-log></p>
+      <div class="knoppen">
+        <button class="knop knop--oranje" type="button" data-actie="herinnering"></button>
+        <button class="knop knop--klein" type="button" data-actie="herinnering-annuleer" hidden>Annuleren</button>
+      </div>
+    </section>
+
+    <section class="beheer__blok" aria-labelledby="kop-mailteksten" data-heeft-evenement>
+      <h2 id="kop-mailteksten">Teksten van de ticketmail</h2>
+      <p class="tekst-gedempt">Deze teksten gelden alleen voor dit evenement. De logo's, de QR-codes, de knop naar de tickets en het betaalde bedrag staan er altijd in. Een lege regel begint een nieuwe alinea.</p>
+      <p class="veld__uitleg">Deze woorden tussen accolades worden in de mail vervangen: <code>{voornaam}</code> <code>{evenement}</code> <code>{datum}</code> <code>{tijd}</code> <code>{locatie}</code> <code>{aantal}</code> <code>{tickets}</code> ("ticket" of bijvoorbeeld "3 tickets"). Datum, tijd en locatie komen uit "Gegevens van dit evenement".</p>
+      <form class="formulier" data-mailtekstenformulier>
+        <h3>Ticketmail (direct na betalen)</h3>
+        <div class="velden velden--breed">
+          <div class="veld"><label for="mt-onderwerp">Onderwerp</label><input id="mt-onderwerp" name="tm_onderwerp" maxlength="150" required></div>
+          <div class="veld"><label for="mt-kop">Kop</label><input id="mt-kop" name="tm_kop" maxlength="150" required></div>
+          <div class="veld"><label for="mt-intro">Eerste alinea</label><textarea id="mt-intro" name="tm_intro" rows="3" maxlength="1000" required></textarea></div>
+          <div class="veld"><label for="mt-datumregel">Datum en plaats</label><textarea id="mt-datumregel" name="tm_datumregel" rows="2" maxlength="300" required></textarea></div>
+          <div class="veld"><label for="mt-uitleg">Uitleg bij de ingang</label><textarea id="mt-uitleg" name="tm_uitleg" rows="4" maxlength="1000" required></textarea></div>
+          <div class="veld"><label for="mt-knop">Tekst op de knop</label><input id="mt-knop" name="tm_knop" maxlength="60" required></div>
+          <div class="veld"><label for="mt-voet">Onderaan</label><textarea id="mt-voet" name="tm_voet" rows="2" maxlength="1000" required></textarea></div>
+        </div>
+        <h3>Herinnering (vlak voor het evenement)</h3>
+        <p class="tekst-gedempt">De herinnering is dezelfde mail met dezelfde tickets. Alleen het onderwerp, de kop en de eerste alinea zijn anders.</p>
+        <div class="velden velden--breed">
+          <div class="veld"><label for="hr-onderwerp">Onderwerp</label><input id="hr-onderwerp" name="hr_onderwerp" maxlength="150" required></div>
+          <div class="veld"><label for="hr-kop">Kop</label><input id="hr-kop" name="hr_kop" maxlength="150" required></div>
+          <div class="veld"><label for="hr-intro">Eerste alinea</label><textarea id="hr-intro" name="hr_intro" rows="3" maxlength="1000" required></textarea></div>
+        </div>
+        <div class="knoppen">
+          <button class="knop knop--groen" type="submit">Teksten opslaan</button>
+          <button class="knop knop--klein" type="button" data-actie="proef-ticketmail">Proefmail ticketmail naar mij</button>
+          <button class="knop knop--klein" type="button" data-actie="proef-herinnering">Proefmail herinnering naar mij</button>
+          <button class="knop knop--klein" type="button" data-actie="standaardteksten">Standaardteksten terugzetten</button>
+        </div>
+        <p class="veld__uitleg">Een proefmail gaat naar je eigen e-mailadres, met de opgeslagen teksten en twee voorbeeldtickets die bij de deur niet werken.</p>
+      </form>
+    </section>
+
     <section class="beheer__blok" aria-labelledby="kop-giften">
       <h2 id="kop-giften">Giften (bonisa.nl)</h2>
       <p class="tekst-gedempt">Online giften per project. Giften via de bank vult u per project in bij het bewerkscherm van de site (Pages CMS); die staan hier niet bij.</p>

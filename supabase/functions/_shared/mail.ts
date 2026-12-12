@@ -4,7 +4,11 @@ import { env } from "./algemeen.ts";
 
 export type Bijlage = { inhoudBase64: string; bestandsnaam: string; inlineId?: string };
 
-export class MailFout extends Error {}
+// status: the HTTP status of MailerSend (429 = limit reached, 422 = for
+// example an address that does not exist, 5xx = temporary problem).
+export class MailFout extends Error {
+  constructor(message: string, public status = 0) { super(message); }
+}
 
 export async function verstuurMail(mail: {
   aan: string;
@@ -40,5 +44,5 @@ export async function verstuurMail(mail: {
       })),
     }),
   });
-  if (!antwoord.ok) throw new MailFout(`MailerSend gave ${antwoord.status}`);
+  if (!antwoord.ok) throw new MailFout(`MailerSend gave ${antwoord.status}`, antwoord.status);
 }

@@ -11,8 +11,8 @@ export type Site = "jongerenzang" | "bonisa";
 export type SiteGegevens = {
   url: string;
   afzender: { email: string; naam: string; antwoordAan?: string };
-  // Ticket mail: greeting, colours, footer. Bonisa addresses people with "u".
-  mail: { aanhef: (voornaam: string) => string; kleur: string; knopKleur: string; voet: string; u: boolean };
+  // Ticket mail: colours, and "u" or "je" in the standard texts (ticketmail.ts).
+  mail: { kleur: string; knopKleur: string; u: boolean };
 };
 
 const zonderSlash = (s: string) => s.replace(/\/$/, "");
@@ -27,10 +27,8 @@ export function siteGegevens(site: string | null | undefined): SiteGegevens {
         antwoordAan: env("BONISA_MAIL_REPLY_TO", false) || env("GIFTEN_MAIL_REPLY_TO", false),
       },
       mail: {
-        aanhef: (v) => `Fijn dat u erbij bent, ${v}!`,
         kleur: "#2f5a1a",
         knopKleur: "#2f5a1a",
-        voet: "Stichting Bonisa · Hart voor Azië",
         u: true,
       },
     };
@@ -43,10 +41,8 @@ export function siteGegevens(site: string | null | undefined): SiteGegevens {
       antwoordAan: env("MAIL_REPLY_TO", false),
     },
     mail: {
-      aanhef: (v) => `Je bent erbij, ${v}!`,
       kleur: "#4d8b2c",
       knopKleur: "#475836",
-      voet: "Stichting Bonisa · Bonisa Youth Club",
       u: false,
     },
   };
