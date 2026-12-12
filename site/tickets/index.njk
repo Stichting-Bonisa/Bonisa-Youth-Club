@@ -14,6 +14,7 @@ scripts: ["/assets/js/bestellen.js"]
   {% include "blokken/ticket-samenvatting.njk" %}
 
   <div class="bestellen__formulier">
+    {%- if ticketknop.verkoopOpen %}
     <form id="bestelformulier" class="formulier" method="post" action="{{ ticketsysteem.functiesUrl }}/create-order"
       data-functies="{{ ticketsysteem.functiesUrl }}" data-evenement="{{ ticketsysteem.evenement }}"
       data-prijs-cent="{{ (evenement.tickets.prijs * 100) | round }}" data-max="{{ maxPerBestelling }}" novalidate>
@@ -81,5 +82,12 @@ scripts: ["/assets/js/bestellen.js"]
       </div>
       <p class="klein tekst-gedempt">Je betaalt met iDEAL op de beveiligde pagina van Mollie. Daarna krijg je je tickets per e-mail.</p>
     </form>
+    {%- else %}
+    <div class="formulier">
+      <h2>Tickets</h2>
+      <p><strong>{{ evenement.tickets.tekstVoorVerkoop }}</strong></p>
+      <a class="knop knop--oranje" href="{{ stichting.instagram }}">Volg ons op Instagram</a>
+    </div>
+    {%- endif %}
   </div>
 </div>

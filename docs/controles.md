@@ -13,7 +13,7 @@ Checks vangen alleen wat ze testen. Ze maken fouten veel kleiner, maar niet onmo
 | Bouwen | De site wordt twee keer gebouwd: als jongerenzang.nl en met de geefpagina's aan | Een foto die is weggehaald maar nog gebruikt wordt, een kapot JSON-bestand |
 | Harde regels (`scripts/controleer-site.mjs`) | Alle pagina's bestaan; geen "undefined" of lege velden in de tekst; elke link en foto bestaat; elke foto heeft een beschrijving (alt); niets van andere domeinen (scripts, lettertypen, trackers); geen `style=""`; beveiligingsregels (CSP) staan er; scan-, beheer-, ticket- en reispagina's altijd verborgen voor Google; geen foto's met EXIF/GPS; geen bestand boven 25 MB | Een veld dat in Pages CMS leeg is gelaten, een plaatje van een andere site, een losse foto met locatiegegevens |
 | Geen sleutels (`scripts/controleer-geheimen.mjs`) | Zoekt in alle bestanden naar sleutels van Mollie, Supabase, MailerSend, MailerLite en GitHub, en naar `.env`-bestanden | Een sleutel die per ongeluk is meegekopieerd |
-| Browsertest (`scripts/browsertest.mjs`) | Opent elke pagina in Chrome, op een laptop en op een telefoon, met dezelfde beveiligingsregels als Cloudflare. Test ook de knop + op het bestelformulier | JavaScript-fouten, bestanden die geblokkeerd worden, een pagina die op een telefoon te breed is |
+| Browsertest (`scripts/browsertest.mjs`) | Opent elke pagina in Chrome, op een laptop en op een telefoon, met dezelfde beveiligingsregels als Cloudflare. Test ook de knop + op het bestelformulier; staat online betalen uit (besluit 80), dan juist dat er geen formulier is. In GitHub draait hij in beide standen | JavaScript-fouten, bestanden die geblokkeerd worden, een pagina die op een telefoon te breed is |
 | Achterkant (`supabase/tests/`) | Alle tests van tickets, giften en formulieren tegen een lokale Supabase en een nagebootste Mollie. Alleen als er iets in `supabase/` of `package.json` is veranderd | Een fout in bestellen, betalen, de ticketmail, scannen, de beheerpagina of giften |
 
 ## Wat te doen bij een rood kruis
@@ -27,7 +27,7 @@ Checks vangen alleen wat ze testen. Ze maken fouten veel kleiner, maar niet onmo
 | Opdracht | Wat |
 | --- | --- |
 | `npm run controle` | Bouwen, harde regels en sleutels, zoals GitHub dat doet (± 10 seconden) |
-| `node scripts/browsertest.mjs` | De browsertest. Eenmalig nodig: `npm install --no-save playwright@1.63.0 && npx playwright install chromium` (besluit 77) |
+| `node scripts/browsertest.mjs` | De browsertest. Met formulieren: eerst `BETALEN=aan npx eleventy`, dan `BETALEN=aan node scripts/browsertest.mjs`. Eenmalig nodig: `npm install --no-save playwright@1.63.0 && npx playwright install chromium` (besluit 77) |
 | `npm run test:tickets`, `test:giften`, `test:formulieren` | De achterkant; eerst `npm run db:start` en `npm run functies` (zie [ticketsysteem.md](ticketsysteem.md)) |
 
 ## Een nieuwe regel of pagina toevoegen

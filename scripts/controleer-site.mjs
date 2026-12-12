@@ -94,6 +94,20 @@ for (const bestand of html) {
   }
 }
 
+// 2b. Online payment off ("Online betalen staat aan" in Pages CMS, or the
+// build variable BETALEN=aan): no page of jongerenzang.nl may start a payment
+// at Mollie. The gift pages of bonisa.nl (/geven/) are not part of this.
+const siteData = JSON.parse(readFileSync("site/_data/site.json", "utf8"));
+if (siteData.betalenAan !== true && process.env.BETALEN !== "aan") {
+  for (const bestand of html) {
+    const naam = rel(bestand);
+    if (naam.startsWith("/geven/")) continue;
+    if (/action="[^"]*\/create-(order|gift)"/.test(readFileSync(bestand, "utf8"))) {
+      fout(naam, "bestel- of geefformulier staat op de site terwijl online betalen uit staat (betalen.js)");
+    }
+  }
+}
+
 // 3. CSS: no fonts or images from other domains.
 for (const css of bestanden.filter((b) => b.endsWith(".css"))) {
   const tekst = readFileSync(css, "utf8");

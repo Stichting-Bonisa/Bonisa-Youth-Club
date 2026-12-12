@@ -40,7 +40,18 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Browsertest jongerenzang.nl
         run: node scripts/browsertest.mjs
+      # Also with online payment on (BETALEN=aan), whatever "Online betalen
+      # staat aan" says, so the order and gift forms stay tested.
+      - name: Browsertest met online betalen aan
+        env:
+          BETALEN: aan
+        run: |
+          rm -rf _site
+          npx eleventy --quiet
+          node scripts/browsertest.mjs
       - name: Browsertest met geefpagina's
+        env:
+          BETALEN: aan
         run: |
           rm -rf _site
           GIFTEN_PAGINAS=aan npx eleventy --quiet

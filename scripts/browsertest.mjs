@@ -3,6 +3,8 @@
 // Fails on JavaScript errors, blocked resources (CSP), missing files and pages
 // that are wider than a phone. Explanation in Dutch: docs/controles.md
 //
+// With online payment off (betalen.js) it checks that /tickets/ shows no form;
+// with BETALEN=aan it tests the order form.
 // Usage: node scripts/browsertest.mjs [--giften]
 // Needs Playwright, installed only for this test (not in package.json):
 //   npm install --no-save playwright@1.63.0 && npx playwright install chromium
@@ -13,6 +15,9 @@ import { chromium } from "playwright";
 
 const MAP = "_site";
 const giften = process.argv.includes("--giften");
+// Same switch as site/_data/betalen.js. The build and this test must use the same value.
+const betalen = JSON.parse(readFileSync("site/_data/site.json", "utf8")).betalenAan === true
+  || process.env.BETALEN === "aan";
 
 // Headers that Cloudflare sends for every page ("/*" block in _headers).
 const headersTekst = readFileSync(join(MAP, "_headers"), "utf8");
@@ -86,7 +91,9 @@ try {
     page.on("pageerror", (e) => fouten.push(`/tickets/ (${scherm.naam}): JavaScript-fout: ${e.message}`));
     await page.goto(BASIS + "/tickets/", { waitUntil: "networkidle" });
     const aantal = page.getByLabel(/Aantal tickets/);
-    if (await aantal.count()) {
+    if (!betalen) {
+      if (await page.locator("#bestelformulier").count()) fouten.push(`/tickets/ (${scherm.naam}): bestelformulier staat er, terwijl online betalen uit staat`);
+    } else if (await aantal.count()) {
       const voor = await aantal.inputValue();
       await page.getByRole("button", { name: "Eén ticket meer" }).first().click();
       const na = await aantal.inputValue();

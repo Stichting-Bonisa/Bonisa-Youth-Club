@@ -4,6 +4,8 @@ Afgevinkt? Zet een `x` tussen de haken en noteer de beslissing in [beslissingen.
 
 ## Vóór livegang (de bouw kan zonder)
 
+Het stappenplan voor de livegang zonder online betalen, en wie wat doet: [livegang.md](livegang.md).
+
 De bouw begint lokaal en met testaccounts. Deze punten moeten geregeld zijn voordat iets live gaat (zie besluit 18).
 
 - [ ] GitHub-organisatie aanmaken. De naam `bonisa` is bezet: nagaan of dat een oud account van Bonisa is (wachtwoord-reset via een Bonisa-adres proberen), anders bijvoorbeeld `stichting-bonisa`.
@@ -62,4 +64,4 @@ De bouw begint lokaal en met testaccounts. Deze punten moeten geregeld zijn voor
 ## Na de bouw van fase 1 (website)
 
 - [ ] Bonisa-logo aanleveren (vak op de site blijft weg zolang het leeg is).
-- [ ] Bij livegang: in het bewerkscherm "Zichtbaar in Google" aanzetten.
+- [x] Bij livegang: in het bewerkscherm "Zichtbaar in Google" aanzetten (12 december 2026).

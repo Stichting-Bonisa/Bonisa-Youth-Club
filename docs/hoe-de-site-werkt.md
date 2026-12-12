@@ -186,7 +186,8 @@ We gebruiken de online versie op [app.pagescms.org](https://app.pagescms.org) (b
 
 - `site/_headers.njk` (wordt `_headers`) geeft Cloudflare beveiligingsregels mee. De belangrijkste is de **Content-Security-Policy**: de browser laadt alleen bestanden van de eigen site. Komt er ooit een ingesloten video, kaart of formulier van een andere dienst bij, dan moet die dienst hier worden toegestaan, en eerst in `beveiliging.md` staan.
 - De lettertypen staan in de eigen site in plaats van bij Google Fonts. Google Fonts zou het IP-adres van elke bezoeker naar Google sturen.
-- Tot livegang staat `zichtbaarVoorZoekmachines` uit: elke pagina krijgt `noindex` en `robots.txt` weert alle zoekmachines. Bij livegang zet kantoor of Hugo dit aan in het bewerkscherm.
+- `zichtbaarVoorZoekmachines` (aan sinds 12 december 2026): uit = elke pagina krijgt `noindex` en `robots.txt` weert alle zoekmachines.
+- `betalenAan` ("Online betalen staat aan", besluit 80): uit = geen bestel- of geefformulier op de site, alleen "binnenkort". De logica staat in `site/_data/betalen.js`; uitleg in [livegang.md](livegang.md).
 
 ## 9. Veelvoorkomende klussen
 

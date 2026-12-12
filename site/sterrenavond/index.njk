@@ -114,7 +114,7 @@ scripts: ["/assets/js/bestellen.js"]
       </dl>
     </div>
 
-    {%- if s.verkoopOpen %}
+    {%- if s.verkoopOpen and betalen.aan %}
     <form id="bestelformulier" class="formulier nacht-formulier" method="post" action="{{ ticketsysteem.functiesUrl }}/create-order"
       data-functies="{{ ticketsysteem.functiesUrl }}" data-evenement="{{ s.evenement }}"
       data-prijs-cent="{{ (s.prijs * 100) | round }}" data-max="{{ maxPerBestelling }}" novalidate>
@@ -174,6 +174,8 @@ scripts: ["/assets/js/bestellen.js"]
       </div>
       <p class="klein">Je betaalt met iDEAL op de beveiligde pagina van Mollie. Daarna krijg je je tickets per e-mail.</p>
     </form>
+    {%- elif s.verkoopOpen %}
+    <p class="nacht-formulier">{{ betalen.tekst }}</p>
     {%- else %}
     <p class="nacht-formulier">{{ s.gesloten }}</p>
     {%- endif %}

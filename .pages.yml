@@ -324,6 +324,11 @@ content:
         label: Zichtbaar in Google
         type: boolean
         description: Pas aanzetten bij livegang. Uit = zoekmachines slaan de site over.
+      - name: betalenAan
+        label: Online betalen staat aan
+        type: boolean
+        description: Pas aanzetten als Mollie live is (docs/livegang.md). Uit = geen bestelformulier voor tickets (Jongerenzang en Sterrenavond) en geen geefformulier bij de Ontmoetingsreis; bezoekers zien "binnenkort".
+      - { name: tekstZonderBetalen, label: Tekst zolang online betalen uit staat, type: text, description: Bij de Sterrenavond en de Ontmoetingsreis. Voor de Jongerenzang geldt de tekst bij Tickets. }
 
   # Sterrenavond (docs/sterrenavond.md): eigen pagina /sterrenavond/ met tickets.
   - name: sterrenavond

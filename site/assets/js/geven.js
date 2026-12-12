@@ -47,7 +47,8 @@
 
   // --- Form ----------------------------------------------------------------
   const form = document.getElementById("geefformulier");
-  if (!form) return;
+  // While online payment is off, #geefformulier is a plain block (betalen.js).
+  if (!(form instanceof HTMLFormElement)) return;
   const anders = form.querySelector(".keuzes__anders");
   const andersVeld = form.querySelector("#bedrag_anders");
   const uitleg = form.querySelector('[data-uitleg="maandelijks"]');

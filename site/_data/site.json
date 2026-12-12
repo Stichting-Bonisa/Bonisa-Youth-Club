@@ -3,5 +3,7 @@
   "beschrijving": "Interkerkelijke jongerenzangavond in de Nieuwe Kerk in Katwijk, D.V. vrijdag 21 mei 2027. Thema: Gods Koninkrijk komt! Met recht, vrede en blijdschap.",
   "url": "https://jongerenzang.nl",
   "deelfoto": "/assets/img/hero-2025.jpg",
-  "zichtbaarVoorZoekmachines": false
+  "zichtbaarVoorZoekmachines": true,
+  "betalenAan": false,
+  "tekstZonderBetalen": "Online betalen kan binnenkort. Houd deze pagina of onze Instagram in de gaten."
 }
