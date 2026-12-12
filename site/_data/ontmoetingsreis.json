@@ -77,32 +77,40 @@
   "slotTitel": "Help een deelnemer op weg",
   "deelnemers": [
     {
-      "slug": "adrienne",
       "voornaam": "Adrienne",
-      "foto": "",
-      "alt": "",
-      "kort": "",
+      "slug": "adrienne",
       "tekst": "[Plaatshouder] Hier vertelt Adrienne in een paar zinnen waarom zij meegaat en welke acties er gepland zijn.",
       "bank": 0,
       "open": true
     },
     {
-      "slug": "annemarie",
+      "voornaam": "Annelieke",
+      "bank": 0,
+      "open": true
+    },
+    {
       "voornaam": "Annemarie",
-      "foto": "",
-      "alt": "",
-      "kort": "",
+      "slug": "annemarie",
       "tekst": "[Plaatshouder] Hier vertelt Annemarie in een paar zinnen waarom zij meegaat en welke acties er gepland zijn.",
       "bank": 0,
       "open": true
     },
     {
-      "slug": "hugo",
+      "voornaam": "Edward",
+      "bank": 0,
+      "open": true
+    },
+    {
       "voornaam": "Hugo",
+      "slug": "hugo",
       "foto": "/assets/img/deelnemer-hugo.jpg",
       "alt": "Portret van Hugo",
-      "kort": "",
       "tekst": "[Plaatshouder] Hier vertelt Hugo in een paar zinnen waarom hij meegaat en welke acties er gepland zijn.",
+      "bank": 0,
+      "open": true
+    },
+    {
+      "voornaam": "Sanne",
       "bank": 0,
       "open": true
     }
