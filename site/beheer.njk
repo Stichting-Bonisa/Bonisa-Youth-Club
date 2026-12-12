@@ -262,6 +262,24 @@ scripts: ["/assets/js/inloggen.js", "/assets/js/beheer.js"]
       </div>
     </section>
 
+    <section class="beheer__blok" aria-labelledby="kop-winkel">
+      <h2 id="kop-winkel">Webwinkel Kingfisher</h2>
+      <p class="tekst-gedempt">Betaalde bestellingen uit de webwinkel. Verstuur of geef de bestelling mee en zet hem dan op "Afgehandeld". Het geld komt op de rekening van de Bonisa Youth Club.</p>
+      <form class="formulier" data-winkelfilter>
+        <div class="velden">
+          <div class="veld"><label for="wi-van">Van</label><input id="wi-van" name="van" type="date" required></div>
+          <div class="veld"><label for="wi-tot">Tot en met</label><input id="wi-tot" name="tot" type="date" required></div>
+        </div>
+        <div><button class="knop knop--zwart knop--klein" type="submit">Toon</button> <button class="knop knop--klein" type="button" data-actie="winkel-export">Exporteer (CSV)</button></div>
+      </form>
+      <div class="tabel-scroll" tabindex="0" role="region" aria-label="Bestellingen webwinkel">
+        <table class="tabel">
+          <thead><tr><th>Nummer</th><th>Datum</th><th>Naam en contact</th><th>Producten</th><th>Levering</th><th>Totaal</th><th>Status</th><th><span class="visueel-verborgen">Actie</span></th></tr></thead>
+          <tbody data-winkelbestellingen></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="beheer__blok" aria-labelledby="kop-accounts">
       <h2 id="kop-accounts">Accounts</h2>
       <p class="tekst-gedempt">Scanners kunnen alleen de scanpagina gebruiken. Kantoor kan alles op deze pagina. Iemand die via Supabase is uitgenodigd, staat hier met "Geen rol": kies dan Scanner of Kantoor.</p>

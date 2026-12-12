@@ -11,8 +11,9 @@
       </div>
       <div class="kingfisher__tekst">
         {{ kingfisher.tekst | renderContent("md") | safe }}
-        {%- if kingfisher.winkellink %}
-        <a class="knop knop--zwart" href="{{ kingfisher.winkellink }}">Bekijk de collectie</a>
+        {%- set winkellink = kingfisher.winkellink or ("/winkel/" if webwinkel.open else "") %}
+        {%- if winkellink %}
+        <a class="knop knop--zwart" href="{{ winkellink }}">Bekijk de collectie</a>
         {%- endif %}
       </div>
     </div>

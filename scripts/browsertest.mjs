@@ -18,6 +18,10 @@ const giften = process.argv.includes("--giften");
 // Same switch as site/_data/betalen.js. The build and this test must use the same value.
 const betalen = JSON.parse(readFileSync("site/_data/site.json", "utf8")).betalenAan === true
   || process.env.BETALEN === "aan" || process.env.TESTSITE === "aan";
+// Same switch as site/_data/webwinkel.js: buying in the webshop needs both.
+const winkelOpen = JSON.parse(readFileSync("site/_data/winkel.json", "utf8")).open === true
+  || process.env.WINKEL === "aan" || process.env.TESTSITE === "aan";
+const winkelKopen = winkelOpen && betalen;
 
 // Headers that Cloudflare sends for every page ("/*" block in _headers).
 const headersTekst = readFileSync(join(MAP, "_headers"), "utf8");
@@ -45,6 +49,7 @@ const BASIS = "http://localhost:8080";
 
 const paginas = ["/", "/tickets/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/sterrenavond/", "/sterrenavond/bedankt/", "/bestaat-niet/",
   "/ontmoetingsreis/", "/ontmoetingsreis/hugo/", "/geven/bedankt/",
+  "/winkel/", "/winkel/wereld-blauw/", "/winkel/sokken-wit/", "/winkel/mandje/", "/winkel/bedankt/",
   ...(giften ? ["/geven/", "/geven/stoppen/"] : [])];
 const schermen = [
   { naam: "laptop", viewport: { width: 1280, height: 800 } },
@@ -102,6 +107,27 @@ try {
       fouten.push(`/tickets/ (${scherm.naam}): bestelformulier niet gevonden`);
     }
     await page.close();
+
+    // Webshop: choose a size, add to the cart, see it in the cart.
+    const winkel = await context.newPage();
+    winkel.on("pageerror", (e) => fouten.push(`/winkel/ (${scherm.naam}): JavaScript-fout: ${e.message}`));
+    await winkel.goto(BASIS + "/winkel/sokken-wit/", { waitUntil: "networkidle" });
+    const knop = winkel.getByRole("button", { name: /^In mandje/ });
+    if (!winkelKopen) {
+      if (await knop.count()) fouten.push(`/winkel/ (${scherm.naam}): knop "In mandje" staat er, terwijl bestellen uit staat`);
+    } else {
+      await winkel.locator(".keuzes--maten label").first().click();
+      await knop.click();
+      const teller = (await winkel.locator("[data-mandteller]").first().textContent())?.trim();
+      if (teller !== "1") fouten.push(`/winkel/ (${scherm.naam}): de teller van het mandje staat op ${teller}, niet op 1`);
+      await winkel.goto(BASIS + "/winkel/mandje/", { waitUntil: "networkidle" });
+      if (await winkel.locator("[data-regels] li").count() !== 1) fouten.push(`/winkel/mandje/ (${scherm.naam}): het product staat niet in het mandje`);
+      const totaal = (await winkel.locator("[data-totaal]").textContent()) ?? "";
+      if (!/12,50/.test(totaal)) fouten.push(`/winkel/mandje/ (${scherm.naam}): totaal is "${totaal}", verwacht € 12,50`);
+      const breed = await winkel.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (breed > 1) fouten.push(`/winkel/mandje/ (${scherm.naam}): pagina is ${breed} px te breed met een product erin`);
+    }
+    await winkel.close();
     await context.close();
   }
 } finally {

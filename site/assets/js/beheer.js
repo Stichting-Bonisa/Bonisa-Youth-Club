@@ -681,6 +681,58 @@
     } catch (e) { melding(e.message); }
   });
 
+  // --- Webshop (docs/winkel.md) ----------------------------------------------------
+  const winkelfilter = $("[data-winkelfilter]");
+  {
+    // Default period: the last 30 days.
+    const p = (n) => String(n).padStart(2, "0");
+    const dag = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const nu = new Date();
+    winkelfilter.elements.tot.value = dag(nu);
+    winkelfilter.elements.van.value = dag(new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() - 30));
+  }
+  const winkelVraag = () => vraag("winkel_bestellingen", { van: winkelfilter.elements.van.value, tot: winkelfilter.elements.tot.value });
+  const winkelStatus = (b) => b.status === "terugbetaald" ? "Terugbetaald"
+    : b.afgehandeld_op ? `Afgehandeld ${datumTijd(b.afgehandeld_op)}` : (b.levering === "verzenden" ? "Nog versturen" : "Klaarleggen");
+  async function laadWinkel() {
+    const lijst = await winkelVraag();
+    $("[data-winkelbestellingen]").replaceChildren(...(lijst.length ? [] : [Object.assign(document.createElement("tr"), { innerHTML: '<td colspan="8">Geen bestellingen in deze periode.</td>' })]), ...lijst.map((b) => {
+      const tr = document.createElement("tr");
+      tr.append(cel(`W-${b.nummer}`), cel(datumTijd(b.datum)),
+        cel([`${b.voornaam} ${b.achternaam}`, b.email, b.telefoon].filter(Boolean).join(" · ")),
+        cel([b.producten, b.opmerking ? `Opmerking: ${b.opmerking}` : ""].filter(Boolean).join(" · ")),
+        cel(b.levering === "verzenden" ? `Verzenden: ${b.adres}` : "Afhalen"), cel(euro(b.totaal_cent)), cel(winkelStatus(b)));
+      const actie = document.createElement("td");
+      if (b.status === "betaald") {
+        const knop = document.createElement("button");
+        knop.type = "button";
+        knop.className = "tabel__knop";
+        knop.textContent = b.afgehandeld_op ? "Terug naar open" : "Afgehandeld";
+        knop.setAttribute("aria-label", `Bestelling W-${b.nummer}: ${knop.textContent}`);
+        knop.addEventListener("click", async () => {
+          try { await vraag("winkel_afhandelen", { id: b.id, klaar: !b.afgehandeld_op }); laadWinkel(); } catch (e) { melding(e.message); }
+        });
+        actie.append(knop);
+      }
+      tr.append(actie);
+      return tr;
+    }));
+  }
+  winkelfilter.addEventListener("submit", (ev) => { ev.preventDefault(); laadWinkel().catch((e) => melding(e.message)); });
+  $('[data-actie="winkel-export"]').addEventListener("click", async () => {
+    try {
+      const lijst = await winkelVraag();
+      if (!lijst.length) return melding("Geen bestellingen in deze periode.", true);
+      download(`webwinkel_${winkelfilter.elements.van.value}_tot_${winkelfilter.elements.tot.value}.csv`, csv(lijst.map((b) => ({
+        nummer: `W-${b.nummer}`, datum: b.datum, voornaam: b.voornaam, achternaam: b.achternaam, email: b.email,
+        telefoon: b.telefoon ?? "", producten: b.producten, levering: b.levering, adres: b.adres ?? "", opmerking: b.opmerking ?? "",
+        verzendkosten: (b.verzendkosten_cent / 100).toFixed(2).replace(".", ","), totaal: (b.totaal_cent / 100).toFixed(2).replace(".", ","),
+        status: winkelStatus(b), mollie_betaling: b.mollie_betaling ?? "",
+      }))));
+      melding("De export staat in je map Downloads. Verwijder hem daar na gebruik.", true);
+    } catch (e) { melding(e.message); }
+  });
+
   $("[data-zoek]").addEventListener("input", toonBestellingen);
   $("[data-status]").addEventListener("change", toonBestellingen);
 
@@ -694,11 +746,11 @@
           root.querySelectorAll("[data-paneel], [data-heeft-evenement]").forEach((el) => { el.hidden = true; });
           nieuwblok.hidden = false;
           $('[data-actie="annuleer-nieuw"]').hidden = true;
-          await Promise.all([laadAccounts(), laadGiften(), laadFormulieren()]);
+          await Promise.all([laadAccounts(), laadGiften(), laadFormulieren(), laadWinkel()]);
           return melding("Er is nog geen evenement. Maak hieronder het eerste evenement aan.", true);
         }
         if (!evenementen.some((e) => e.slug === slug)) slug = evenementen[0].slug;
-        await Promise.all([laadCijfers(), laadBestellingen(), laadHerinnering(), laadMailteksten(), laadAccounts(), laadGiften(), laadFormulieren()]);
+        await Promise.all([laadCijfers(), laadBestellingen(), laadHerinnering(), laadMailteksten(), laadAccounts(), laadGiften(), laadFormulieren(), laadWinkel()]);
       } catch (e) { melding(e.message); }
     },
   });

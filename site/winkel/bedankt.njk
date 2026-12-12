@@ -1,0 +1,34 @@
+---
+permalink: /winkel/bedankt/
+titel: "Bedankt · Kingfisher · Bonisa Youth Club"
+verborgen: true
+---
+{#- Hierheen stuurt Mollie de koper na het betalen. winkel.js vraagt de status op bij winkelinfo. -#}
+<div class="container winkel-bedankt" id="winkelbedankt" data-functies="{{ ticketsysteem.functiesUrl }}">
+  <div class="uitslag" data-toon="laden">
+    <h1>Even geduld…</h1>
+    <p class="tekst-gedempt">We controleren je betaling.</p>
+    <noscript><p>Zet JavaScript aan om de status te zien. Je krijgt ook een e-mail zodra de betaling binnen is.</p></noscript>
+  </div>
+  <div class="uitslag" data-toon="betaald" hidden>
+    <span class="bovenkop">Bestelling <span data-veld="nummer"></span></span>
+    <h1>Bedankt voor je bestelling!</h1>
+    <p>We hebben <strong data-veld="bedrag"></strong> ontvangen. Je krijgt een bevestiging per e-mail.</p>
+    <p class="tekst-gedempt" data-levering="afhalen" hidden>{{ winkel.afhaaltekst }}</p>
+    <p class="tekst-gedempt" data-levering="verzenden" hidden>{{ winkel.verzendtekst }}</p>
+    <a class="knop knop--oranje" href="/winkel/">Terug naar de winkel</a>
+  </div>
+  <div class="uitslag" data-toon="open" hidden>
+    <h1>We wachten nog op je betaling</h1>
+    <p class="tekst-gedempt">Zodra Mollie de betaling bevestigt, zie je het hier. Dit duurt meestal een paar seconden.</p>
+  </div>
+  <div class="uitslag" data-toon="mislukt" hidden>
+    <h1>De betaling is niet gelukt</h1>
+    <p class="tekst-gedempt">Er is niets afgeschreven. Je winkelmand staat nog klaar.</p>
+    <a class="knop knop--oranje" href="/winkel/mandje/">Naar je winkelmand</a>
+  </div>
+  <div class="uitslag" data-toon="onbekend" hidden>
+    <h1>We vinden deze bestelling niet</h1>
+    <p class="tekst-gedempt">Heb je wel betaald en geen e-mail gekregen? Mail <a href="mailto:{{ stichting.bycEmail }}">{{ stichting.bycEmail }}</a>.</p>
+  </div>
+</div>

@@ -8,8 +8,9 @@
       </div>
       <div class="notitieboekjes__tekst">
         {{ notitieboekjes.tekst | renderContent("md") | safe }}
-        {%- if notitieboekjes.winkellink %}
-        <a class="knop knop--zwart" href="{{ notitieboekjes.winkellink }}">Bekijk in de webwinkel</a>
+        {%- set winkellink = notitieboekjes.winkellink or ("/winkel/" if webwinkel.open else "") %}
+        {%- if winkellink %}
+        <a class="knop knop--zwart" href="{{ winkellink }}">Bekijk in de webwinkel</a>
         {%- endif %}
       </div>
     </div>

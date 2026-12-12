@@ -17,6 +17,18 @@ let projecten = [
   { slug: "waar-het-nodig-is", naam: "Waar het nodig is", open: true },
   { slug: "afgerond", naam: "Afgerond project", open: false },
 ];
+// Product list as the website publishes it at /winkel/producten.json.
+const winkelStandaard = () => ({
+  open: true, verzenden: true, verzendkosten_cent: 495, gratis_verzenden_vanaf_cent: 0,
+  producten: [
+    { slug: "shirt", naam: "Shirt wereld blauw", prijs_cent: 2850, uitverkocht: false,
+      maten: [{ naam: "S", uitverkocht: false }, { naam: "M", uitverkocht: false }, { naam: "L", uitverkocht: true }] },
+    { slug: "sokken", naam: "Sokken wit", prijs_cent: 1250, uitverkocht: false, maten: [{ naam: "36–40", uitverkocht: false }] },
+    { slug: "boekje", naam: "Notitieboekje A5", prijs_cent: 700, uitverkocht: false, maten: [] },
+    { slug: "op", naam: "Op", prijs_cent: 500, uitverkocht: true, maten: [] },
+  ],
+});
+let winkel = winkelStandaard();
 export const verzoeken = [];
 export const mails = [];
 export const aanmeldingen = [];
@@ -77,6 +89,8 @@ export function start(poort = 54399) {
     if (url.pathname === "/__abonnementen") return stuur(res, 200, [...abonnementen.values()]);
     if (url.pathname === "/__projecten" && req.method === "POST") { projecten = JSON.parse(body); return stuur(res, 200, {}); }
     if (url.pathname === "/geven/projecten.json") return stuur(res, 200, { projecten });
+    if (url.pathname === "/__winkel" && req.method === "POST") { winkel = body ? JSON.parse(body) : winkelStandaard(); return stuur(res, 200, {}); }
+    if (url.pathname === "/winkel/producten.json") return stuur(res, 200, winkel);
     // A monthly payment that Mollie collects itself for a subscription.
     const ab = url.pathname.match(/^\/__abonnement\/(sub_\w+)\/betaling$/);
     if (ab) {

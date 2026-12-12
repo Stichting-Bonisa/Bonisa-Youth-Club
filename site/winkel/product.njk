@@ -1,0 +1,52 @@
+---
+pagination:
+  data: webwinkel.producten
+  size: 1
+  alias: p
+permalink: "/winkel/{{ p.slug }}/"
+eleventyComputed:
+  titel: "{{ p.naam }} · Kingfisher · Bonisa Youth Club"
+  beschrijving: "{{ p.naam }}: {{ p.omschrijving }}"
+  deelfoto: "{{ p.foto }}"
+---
+{#- Productpagina: foto's, prijs, maat en "In mandje". Gegevens: site/_data/winkel.json. -#}
+{%- set groot = true %}
+<section class="container productpagina" aria-labelledby="product-titel">
+  <a class="terug-link" href="/winkel/#collectie">← Terug naar de collectie</a>
+  <div class="productpagina__inhoud">
+    <div class="galerij" data-galerij>
+      <div class="galerij__groot">
+        <img src="{{ p.fotos[0].foto }}" alt="{{ p.fotos[0].alt }}" sizes="(min-width: 900px) 600px, 100vw" loading="eager" data-galerij-groot>
+        {%- if p.uitverkocht %}<span class="product__label">Uitverkocht</span>{% endif %}
+      </div>
+      {%- if p.fotos.length > 1 %}
+      <ul class="galerij__duimen" aria-label="Meer foto's">
+        {%- for f in p.fotos %}
+        <li><button type="button" class="galerij__duim" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Foto {{ loop.index }}: {{ f.alt }}" data-foto="{{ loop.index0 }}"><img src="{{ f.foto }}" alt="" sizes="96px"></button></li>
+        {%- endfor %}
+      </ul>
+      {#- Alle foto's in groot formaat, verborgen; winkel.js wisselt ze. Zo maakt Eleventy ze klein en zonder EXIF. #}
+      <div hidden data-galerij-bron>
+        {%- for f in p.fotos %}<img src="{{ f.foto }}" alt="{{ f.alt }}" sizes="(min-width: 900px) 600px, 100vw">{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+
+    <div class="productpagina__tekst">
+      <span class="bovenkop">{{ "Notitieboekje van Bonisa" if p.soort == "notitieboekje" else "Kingfisher" }}</span>
+      <h1 id="product-titel">{{ p.naam }}</h1>
+      <strong class="productpagina__prijs">{{ p.prijs | euro }}</strong>
+      <p class="tekst-gedempt">{{ p.detail }}</p>
+      {%- if p.maattip %}<p class="productpagina__tip">{{ p.maattip }}</p>{% endif %}
+      {%- if p.omschrijving %}<p>{{ p.omschrijving }}</p>{% endif %}
+      {%- if webwinkel.kopen and not p.uitverkocht %}
+      {% set formulierId = "kopen" %}
+      {% include "blokken/in-mandje.njk" %}
+      {%- elif p.uitverkocht %}
+      <p class="winkel-hero__binnenkort"><strong>Dit product is uitverkocht.</strong></p>
+      {%- else %}
+      <p class="winkel-hero__binnenkort"><strong>{{ betalen.tekst if webwinkel.open else "Online bestellen kan binnenkort." }}</strong></p>
+      {%- endif %}
+    </div>
+  </div>
+</section>

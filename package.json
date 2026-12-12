@@ -17,6 +17,7 @@
     "test:tickets": "node --test supabase/tests/bestellen.test.mjs",
     "test:giften": "node --test supabase/tests/giften.test.mjs",
     "test:formulieren": "node --test supabase/tests/formulieren.test.mjs",
+    "test:winkel": "node --test supabase/tests/winkel.test.mjs",
     "controle": "node scripts/controle.mjs"
   },
   "license": "UNLICENSED",

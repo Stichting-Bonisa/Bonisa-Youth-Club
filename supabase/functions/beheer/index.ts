@@ -9,6 +9,7 @@
 // periodieke_giften, periodiek_stoppen,
 // and for the forms of bonisa.nl (docs/formulieren.md): formulieren,
 // formulier_afhandelen, formulier_verwijderen,
+// and for the webshop (docs/winkel.md): winkel_bestellingen, winkel_afhandelen,
 // and for the texts of the ticket mail and the reminder (besluit 81):
 // mailteksten, mailteksten_opslaan, proefmail, herinnering_status,
 // herinnering_starten, herinnering_verder.
@@ -326,6 +327,23 @@ Deno.serve(async (req) => {
         if (typeof v.id !== "string" || !UUID.test(v.id)) throw new Fout("onbekend", 404);
         if (!(await rpc<boolean>("formulier_verwijderen", { p_id: v.id }))) throw new Fout("onbekend", 404);
         antwoord = { verwijderd: v.id };
+        break;
+      }
+
+      // --- Webshop (docs/winkel.md) --------------------------------------------
+      case "winkel_bestellingen": {
+        // Paid orders between two dates: to send or have picked up, and for the CSV.
+        const van = String(v.van ?? ""), tot = String(v.tot ?? "");
+        if (!DATUM.test(van) || !DATUM.test(tot) || van > tot) throw new Fout("ongeldige_periode");
+        antwoord = await rpc("winkel_bestellingen", { p_van: van, p_tot: tot });
+        break;
+      }
+
+      case "winkel_afhandelen": {
+        if (typeof v.id !== "string" || !UUID.test(v.id)) throw new Fout("onbekend", 404);
+        const gevonden = await rpc<boolean>("winkel_afhandelen", { p_id: v.id, p_klaar: v.klaar !== false });
+        if (!gevonden) throw new Fout("onbekend", 404);
+        antwoord = { id: v.id, klaar: v.klaar !== false };
         break;
       }
 

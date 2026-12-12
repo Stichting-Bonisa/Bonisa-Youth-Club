@@ -274,6 +274,79 @@ content:
           - { name: naam, label: Naam, type: string }
           - { name: prijs, label: Prijs (in euro), type: number, options: { min: 0, step: 0.01 } }
 
+  - name: webwinkel
+    label: Webwinkel Kingfisher
+    type: file
+    path: site/_data/winkel.json
+    format: json
+    description: De webwinkel op /winkel/. Uitleg in docs/winkel.md. Prijzen hier zijn de echte prijzen die klanten betalen.
+    fields:
+      - { name: open, label: Webwinkel staat open, type: boolean, description: 'Uit = de winkel is te zien, maar bestellen kan niet. Bestellen kan ook alleen als "Online betalen staat aan" (Instellingen site).' }
+      - { name: label, label: Label boven de titel, type: string }
+      - { name: titel, label: Titel, type: string }
+      - { name: tekst, label: Tekst bovenaan, type: text }
+      - { name: heroFoto, label: Grote foto bovenaan, component: foto }
+      - { name: heroAlt, label: Beschrijving van de grote foto, type: string }
+      - { name: collectieLabel, label: Label boven de collectie, type: string }
+      - { name: collectieTitel, label: Titel van de collectie, type: string }
+      - { name: collectieTekst, label: Tekst bij de collectie, type: text }
+      - name: verhaal
+        label: Ons verhaal
+        type: object
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: titel, label: Titel, type: string }
+          - { name: foto, label: Foto, component: foto }
+          - { name: alt, component: alt }
+          - { name: tekst, label: Tekst, type: text, description: Lege regel = nieuwe alinea. }
+          - name: teksten
+            label: Bijbelteksten
+            type: object
+            list: true
+            fields:
+              - { name: tekst, label: Tekst, type: string }
+              - { name: verwijzing, label: Verwijzing, type: string, description: 'Bijvoorbeeld "Mattheüs 4:19"' }
+      - { name: verzenden, label: Verzenden mogelijk, type: boolean, description: Uit = alleen afhalen. }
+      - { name: verzendkosten, label: Verzendkosten (in euro), type: number, options: { min: 0, step: 0.01 } }
+      - { name: gratisVerzendenVanaf, label: Gratis verzenden vanaf (in euro), type: number, options: { min: 0, step: 0.01 }, description: 0 = nooit gratis. }
+      - { name: afhaaltekst, label: Uitleg bij afhalen, type: text }
+      - { name: verzendtekst, label: Uitleg bij verzenden, type: text }
+      - name: producten
+        label: Producten
+        type: object
+        list: true
+        description: De volgorde hier is de volgorde in de winkel.
+        fields:
+          - { name: naam, label: Naam, type: string, required: true }
+          - { name: slug, label: Adres van de pagina, type: string, required: true, description: 'Kleine letters en streepjes, bijvoorbeeld "sokken-wit". Niet meer wijzigen als het product al verkocht is.', pattern: { regex: '^[a-z0-9-]+$', message: Alleen kleine letters, cijfers en streepjes. } }
+          - { name: zichtbaar, label: Toon in de winkel, type: boolean, default: true }
+          - name: soort
+            label: Soort
+            type: select
+            options: { values: [shirt, sokken, notitieboekje] }
+          - { name: detail, label: Korte regel onder de naam, type: string, description: 'Bijvoorbeeld "Wit · uniseks"' }
+          - { name: omschrijving, label: Omschrijving, type: text }
+          - { name: maattip, label: Tip over de maat, type: string }
+          - { name: prijs, label: Prijs (in euro), type: number, required: true, options: { min: 0.01, step: 0.01 } }
+          - { name: uitverkocht, label: Helemaal uitverkocht, type: boolean, default: false }
+          - name: maten
+            label: Maten
+            type: object
+            list: true
+            description: Leeg laten voor producten zonder maat, zoals notitieboekjes.
+            fields:
+              - { name: naam, label: Maat, type: string, required: true }
+              - { name: uitverkocht, label: Uitverkocht, type: boolean, default: false }
+          - { name: foto, label: Hoofdfoto, component: foto, required: true }
+          - { name: alt, component: alt }
+          - name: fotos
+            label: Meer foto's
+            type: object
+            list: true
+            fields:
+              - { name: foto, label: Foto, component: foto }
+              - { name: alt, component: alt }
+
   - name: byc
     label: Wie zijn wij (BYC)
     type: file
