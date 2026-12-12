@@ -306,6 +306,7 @@ content:
             fields:
               - { name: tekst, label: Tekst, type: string }
               - { name: verwijzing, label: Verwijzing, type: string, description: 'Bijvoorbeeld "Mattheüs 4:19"' }
+      - { name: wieZijnWij, label: Toon "Wie zijn wij" onderaan de winkel, type: boolean, description: Hetzelfde blok als op de homepage; de tekst pas je aan bij "Wie zijn wij (BYC)". }
       - { name: verzenden, label: Verzenden mogelijk, type: boolean, description: Uit = alleen afhalen. }
       - { name: verzendkosten, label: Verzendkosten (in euro), type: number, options: { min: 0, step: 0.01 } }
       - { name: gratisVerzendenVanaf, label: Gratis verzenden vanaf (in euro), type: number, options: { min: 0, step: 0.01 }, description: 0 = nooit gratis. }

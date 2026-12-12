@@ -88,3 +88,7 @@ eleventyComputed:
     </div>
   </div>
 </section>
+
+{#- "Wie zijn wij" (same block as on the homepage, _data/byc.json). Chosen by name,
+    not inside an {% if %}: renderContent is async and breaks off the page there. #}
+{% include ("blokken/byc.njk" if w.wieZijnWij else "blokken/leeg.njk") %}
