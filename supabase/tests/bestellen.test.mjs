@@ -275,7 +275,7 @@ test("ticketmail: één mail met een QR-code per ticket en een link naar de tick
   assert.deepEqual(m[0].attachments.map((a) => [a.id, a.disposition]),
     [["logo-byc", "inline"], ["logo-bonisa", "inline"], ["ticket1", "inline"], ["ticket2", "inline"]]);
   assert.ok(m[0].html.includes("cid:logo-byc") && m[0].html.includes("cid:logo-bonisa"));
-  assert.ok(m[0].html.includes("Je bent erbij, Test!"));
+  assert.ok(m[0].html.includes("Hoi Test, bedankt voor je aanmelding!"));
   assert.ok(m[0].html.includes(`/tickets/mijn/#${b.order.toegang}`));
   assert.ok(m[0].html.includes("cid:ticket2"));
   assert.ok(m[0].text.includes("Ticket 2 van 2"));
@@ -585,7 +585,7 @@ test("evenement op bonisa.nl: terug naar die pagina, ticketmail van Stichting Bo
   assert.match(m.subject, /^Uw 2 tickets voor Sterrenavond op de Veluwe$/);
   assert.match(m.from.email, /@bonisa\.nl$/);
   assert.equal(m.from.name, "Stichting Bonisa");
-  assert.ok(m.html.includes("Fijn dat u erbij bent, Test!"));
+  assert.ok(m.html.includes("Beste Test, bedankt voor uw aanmelding!"));
   assert.ok(m.html.includes(`/tickets/mijn/#${b.order.toegang}`));
 
   // The ticket of jongerenzang.nl still says "je" and comes from the jongerenzang sender.
@@ -605,7 +605,7 @@ test("ticketmail: teksten per evenement aanpassen in beheer, met proefmail", asy
   assert.equal((await beheer(scanner.token, "mailteksten", { evenement: SLUG })).status, 403);
 
   const t = await (await beheer(kantoor.token, "mailteksten", { evenement: SLUG })).json();
-  assert.equal(t.ticketmail.kop, "Je bent erbij, {voornaam}!");
+  assert.equal(t.ticketmail.kop, "Hoi {voornaam}, bedankt voor je aanmelding!");
   assert.deepEqual(t.ticketmail, t.standaard.ticketmail);
 
   // Too long is refused; a text equal to the standard text is not stored.

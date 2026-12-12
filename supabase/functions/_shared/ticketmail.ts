@@ -37,7 +37,7 @@ export function standaardTeksten(u: boolean): { ticketmail: Teksten; herinnering
     ? {
       ticketmail: {
         onderwerp: "Uw {tickets} voor {evenement}",
-        kop: "Fijn dat u erbij bent, {voornaam}!",
+        kop: "Beste {voornaam}, bedankt voor uw aanmelding!",
         intro: "Hier is uw {tickets} voor {evenement}.",
         datumregel: "D.V. {datum}, aanvang {tijd}\n{locatie}",
         uitleg: "Laat bij aankomst per persoon één QR-code scannen, op uw telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel uw tickets alleen met wie met u meekomt.",
@@ -53,7 +53,7 @@ export function standaardTeksten(u: boolean): { ticketmail: Teksten; herinnering
     : {
       ticketmail: {
         onderwerp: "Je {tickets} voor {evenement}",
-        kop: "Je bent erbij, {voornaam}!",
+        kop: "Hoi {voornaam}, bedankt voor je aanmelding!",
         intro: "Hier is je {tickets} voor {evenement}.",
         datumregel: "D.V. {datum}, aanvang {tijd}\n{locatie}",
         uitleg: "Laat bij de ingang per persoon één QR-code scannen, op je telefoon of geprint. Elke code kan maar één keer gebruikt worden: deel je tickets alleen met wie met je meekomt.",
