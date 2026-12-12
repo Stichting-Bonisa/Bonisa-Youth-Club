@@ -154,7 +154,7 @@ Testen met de echte Mollie-testomgeving: haal in `.env.local` de regel `MOLLIE_A
    Alle volgende accounts maakt kantoor zelf aan op `/beheer/`.
 7. **Evenement** aanmaken op `/beheer/` → **+ Nieuw evenement** (naam, vaste naam `jongerenzang-2027`, datum, prijs, aantal tickets). Daarna de verkoop openen met de knop in het groene blok.
 8. **Cloudflare**: zet onder Settings → Build → **Build variables and secrets** de variabelen `FUNCTIES_URL` (`https://<project-ref>.supabase.co/functions/v1`) en `SUPABASE_PUBLIEKE_SLEUTEL` (de "publishable key" uit Project Settings → API Keys; die is openbaar bedoeld) en bouw opnieuw. Die kaart heeft twee tabbladen, **Production** (de site op `main`) en **Previews Base** (testversies per pull request): zet de variabelen in allebei. "Retry" van een oude bouw gebruikt soms nog de oude instellingen; start bij twijfel een nieuwe bouw.
-9. Op de site: in het bewerkscherm "Ticketverkoop is open" aanzetten, met als link `/tickets/`.
+9. Op de site: in het bewerkscherm "Ticketverkoop is open" aanzetten, met als link `/tickets/`, en onder Instellingen site "Online betalen staat aan" (besluit 80, [livegang.md](livegang.md)).
 
 ### Eindtest op de testsite
 

@@ -40,6 +40,7 @@ eleventyComputed:
 </section>
 
 <div class="container reis-geef">
+  {%- if betalen.aan %}
   <form id="geefformulier" class="formulier" method="post" action="{{ ticketsysteem.functiesUrl }}/create-gift" novalidate>
     <h2>Uw gift voor {{ deelnemer.voornaam }}</h2>
     <div class="melding" id="melding" role="alert" hidden></div>
@@ -86,6 +87,12 @@ eleventyComputed:
     <button type="submit" class="knop knop--oranje knop--groot" id="geefknop">Geef met iDEAL</button>
     <p class="klein tekst-gedempt">U betaalt op de beveiligde pagina van Mollie. Uw naam komt niet op de site te staan. Lees hoe we met uw gegevens omgaan in de <a href="{{ stichting.documenten.privacy }}">privacyverklaring</a>.</p>
   </form>
+  {%- else %}
+  <div id="geefformulier" class="formulier">
+    <h2>Uw gift voor {{ deelnemer.voornaam }}</h2>
+    <p><strong>{{ betalen.tekst }}</strong></p>
+  </div>
+  {%- endif %}
 
   <aside class="reis-over" aria-labelledby="over-titel">
     <p class="bovenkop">Over de reis</p>

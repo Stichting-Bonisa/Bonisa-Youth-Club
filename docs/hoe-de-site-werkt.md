@@ -58,7 +58,9 @@ site/assets/ (css, foto's...)  ─┘      (bouwen)        (wordt niet bewaard i
 
 Cloudflare bouwt de site bij elke push naar GitHub (`npm run build`) en zet de map `_site/` online (`npx wrangler deploy`). `wrangler.jsonc` vertelt Cloudflare welke map dat is, dat `/beheer` doorstuurt naar `/beheer/`, en dat onbekende adressen de 404-pagina krijgen. Er draait geen eigen code bij Cloudflare.
 
-Variabelen voor het bouwen (`FUNCTIES_URL`, `SUPABASE_PUBLIEKE_SLEUTEL`, eventueel `EVENEMENT`) staan in Cloudflare onder **Settings → Build → Build variables and secrets**. Na het wijzigen ervan: opnieuw bouwen.
+Er zijn twee Workers uit dezelfde repository: `bonisa-youth-club` is de testsite op workers.dev (bouwvariabele `TESTSITE=aan`: alle formulieren, nooit in Google), en `bonisa-youth-club-live` is jongerenzang.nl (`npx wrangler deploy --env live`, zonder `TESTSITE`). Beide bouwen bij elke wijziging op `main`; testversies per pull request maakt alleen de testsite. Uitleg: [livegang.md](livegang.md).
+
+Variabelen voor het bouwen (`FUNCTIES_URL`, `SUPABASE_PUBLIEKE_SLEUTEL`, eventueel `EVENEMENT`, en `TESTSITE` alleen bij de testsite) staan in Cloudflare onder **Settings → Build → Build variables and secrets**. Na het wijzigen ervan: opnieuw bouwen.
 
 Zelf controleren hoe Cloudflare de site serveert, met de beveiligingsregels: `npm run build` en daarna `npx wrangler dev`.
 
@@ -186,7 +188,8 @@ We gebruiken de online versie op [app.pagescms.org](https://app.pagescms.org) (b
 
 - `site/_headers.njk` (wordt `_headers`) geeft Cloudflare beveiligingsregels mee. De belangrijkste is de **Content-Security-Policy**: de browser laadt alleen bestanden van de eigen site. Komt er ooit een ingesloten video, kaart of formulier van een andere dienst bij, dan moet die dienst hier worden toegestaan, en eerst in `beveiliging.md` staan.
 - De lettertypen staan in de eigen site in plaats van bij Google Fonts. Google Fonts zou het IP-adres van elke bezoeker naar Google sturen.
-- Tot livegang staat `zichtbaarVoorZoekmachines` uit: elke pagina krijgt `noindex` en `robots.txt` weert alle zoekmachines. Bij livegang zet kantoor of Hugo dit aan in het bewerkscherm.
+- `zichtbaarVoorZoekmachines` (aan sinds 12 december 2026): uit = elke pagina krijgt `noindex` en `robots.txt` weert alle zoekmachines.
+- `betalenAan` ("Online betalen staat aan", besluit 80): uit = geen bestel- of geefformulier op de site, alleen "binnenkort". De logica staat in `site/_data/betalen.js`; uitleg in [livegang.md](livegang.md).
 
 ## 9. Veelvoorkomende klussen
 

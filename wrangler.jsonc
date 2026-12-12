@@ -17,5 +17,21 @@
   "preview_urls": true,
   // Test version per pull request ("npx wrangler preview" in Workers Builds).
   // That command needs this block; empty means: same settings as above.
-  "previews": {}
+  "previews": {},
+  // The live site jongerenzang.nl: a second Worker, "bonisa-youth-club-live",
+  // built from the same repository with deploy command
+  // "npx wrangler deploy --env live" and WITHOUT the build variable TESTSITE.
+  // The Worker above stays the test site on workers.dev (TESTSITE=aan).
+  // Steps in Dutch: docs/livegang.md
+  "env": {
+    "live": {
+      "assets": {
+        "directory": "./_site",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+      },
+      "workers_dev": false,
+      "preview_urls": false
+    }
+  }
 }
