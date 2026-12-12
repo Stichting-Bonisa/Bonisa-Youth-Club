@@ -27,7 +27,7 @@ const aanwezig = new Set(bestanden.map(rel));
 const html = bestanden.filter((b) => b.endsWith(".html"));
 
 // 1. Pages that must always exist. Missing = something broke a template.
-// Save the date (besluit 81): ordering, Sterrenavond and Ontmoetingsreis are left out.
+// Save the date (besluit 82): ordering, Sterrenavond and Ontmoetingsreis are left out.
 const { default: saveTheDate } = await import("../site/_data/saveTheDate.js");
 const std = saveTheDate();
 const verplicht = [

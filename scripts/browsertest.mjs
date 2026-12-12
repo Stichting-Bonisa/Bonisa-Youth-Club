@@ -43,7 +43,7 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(8080, "127.0.0.1", ok));
 const BASIS = "http://localhost:8080";
 
-// Save the date (besluit 81): only the pages that exist then.
+// Save the date (besluit 82): only the pages that exist then.
 const { default: saveTheDate } = await import("../site/_data/saveTheDate.js");
 const std = saveTheDate();
 const paginas = ["/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/bestaat-niet/", "/geven/bedankt/",

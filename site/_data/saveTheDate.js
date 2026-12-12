@@ -1,7 +1,7 @@
 // jongerenzang.nl shows only a "save the date" homepage until the full site is
 // switched on ("Volledige site op jongerenzang.nl" in Pages CMS, site.json
 // volledigeSite). The test site (TESTSITE=aan) always shows the full site, and
-// so does a build with VOLLEDIGE_SITE=aan (GitHub checks). Besluit 81,
+// so does a build with VOLLEDIGE_SITE=aan (GitHub checks). Besluit 82,
 // docs/livegang.md. Also used by eleventy.config.js to skip pages.
 import { readFileSync } from "node:fs";
 
