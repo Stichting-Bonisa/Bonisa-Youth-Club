@@ -9,7 +9,7 @@
   "locatie": "Veenweg 185",
   "plaats": "Ermelo",
   "prijs": 15,
-  "intro": "Normaal is het bos 's avonds verboden terrein, maar deze avond mogen we samen met een boswachter op pad. Om de sterrenhemel te bekijken zonder lichtvervuiling. We kijken op naar de sterren, hetzelfde uitzicht als Abraham ooit kreeg, vol verwondering en belofte.\n\nDe opbrengst gaat naar vluchtelingen die geen dak boven hun hoofd hebben. Voor hen is de sterrenhemel geen uitje, maar vaak het enige dat ze hebben.",
+  "intro": "Normaal is het bos 's avonds verboden terrein, maar deze avond mogen we samen met een boswachter op pad, om de sterrenhemel te bekijken zonder lichtvervuiling. We kijken op naar de sterren: hetzelfde uitzicht als Abraham ooit kreeg.\n\nDe opbrengst gaat naar vluchtelingen voor wie deze sterrenhemel elke nacht hun dak is.",
   "bijbeltekst": {
     "tekst": "Heft uw ogen op omhoog, en ziet, Wie heeft deze dingen geschapen? Hij is het, Die hun heir in getal uitvoert, Die ze allen bij name roept.",
     "bron": "Jesaja 40:26"
@@ -29,12 +29,12 @@
     {
       "tijd": "20.00 – 21.30",
       "titel": "Een ronde onder de sterrenhemel",
-      "tekst": "Onderweg vertelt Herbert Koekkoek on over de sterren en planeten. "
+      "tekst": "Onderweg vertelt Herbert Koekkoek ons over de sterren en planeten."
     },
     {
       "tijd": "21.30",
       "titel": "Terug bij de vuurschaal",
-      "tekst": "We lopen terug naar de basis en sluiten de avond af rond een vuurschaal, met een hapje en een drankje. "
+      "tekst": "We lopen terug naar de basis en sluiten de avond af rond een vuurschaal, met een hapje en een drankje."
     }
   ],
   "project": {
