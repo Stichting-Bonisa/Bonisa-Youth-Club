@@ -80,7 +80,7 @@ In het Supabase-dashboard en bij de secrets van de functies; Claude kan dit niet
 3. **Authentication → Providers → Email → Password:** minimale lengte 10, eisen "Letters and digits". Ook "Prevent use of leaked passwords" aan (alleen op Pro).
 4. **Authentication → Rate limits:** niet hoger dan de standaard.
 5. **Authentication → URL Configuration:** Site URL `https://jongerenzang.nl`; Redirect URLs `https://jongerenzang.nl/welkom/` en `https://www.jongerenzang.nl/welkom/` (en het workers.dev-adres alleen zolang dat nog gebruikt wordt).
-6. **Secret `SITE_ORIGINS`** (komma's ertussen, zonder `/` op het eind): `https://jongerenzang.nl,https://www.jongerenzang.nl`, later ook `https://bonisa.nl,https://www.bonisa.nl`. `SITE_URL` op `https://jongerenzang.nl`.
+6. **Secret `SITE_ORIGINS`** (komma's ertussen, zonder `/` op het eind): `https://jongerenzang.nl,https://www.jongerenzang.nl,https://bonisa-youth-club.hugoreijersen.workers.dev` (de laatste is de testsite, besluit 80), later ook `https://bonisa.nl,https://www.bonisa.nl`. `SITE_URL` op `https://jongerenzang.nl`.
 7. **Verkoop dicht** tot de startdatum: op `/beheer/` bij het evenement "Verkoop open vanaf" leegmaken of op het startmoment zetten.
 
 ### Datalek

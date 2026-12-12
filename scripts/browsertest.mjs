@@ -17,7 +17,7 @@ const MAP = "_site";
 const giften = process.argv.includes("--giften");
 // Same switch as site/_data/betalen.js. The build and this test must use the same value.
 const betalen = JSON.parse(readFileSync("site/_data/site.json", "utf8")).betalenAan === true
-  || process.env.BETALEN === "aan";
+  || process.env.BETALEN === "aan" || process.env.TESTSITE === "aan";
 
 // Headers that Cloudflare sends for every page ("/*" block in _headers).
 const headersTekst = readFileSync(join(MAP, "_headers"), "utf8");

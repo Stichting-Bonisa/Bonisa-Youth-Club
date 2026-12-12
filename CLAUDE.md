@@ -77,5 +77,5 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 - 25 november: eindtest van jongerenzang.nl op de testsite (`docs/ticketsysteem.md` §5, Eindtest). Ticketverkoop staat aan; alle ticketknoppen gaan naar `/tickets/`.
 - 5 december: Sterrenavond (12 februari 2027) op `/sterrenavond/` met tickets via hetzelfde ticketsysteem; per evenement een eigen bestelpagina (besluit 78, `docs/sterrenavond.md`). Voorlopig op deze site; bonisa.nl later.
 - 5 december: de sponsorpagina's van de Ontmoetingsreis staan tijdelijk op jongerenzang.nl (besluit 79): grote foto bovenaan, foto's van het werk, zoeken op naam, deelnemers Adrienne, Annemarie en Hugo.
-- 12 december: klaar om live te gaan **zonder online betalen** (besluit 80, `docs/livegang.md`): schakelaar "Online betalen staat aan" in `site.json` verbergt alle bestel- en geefformulieren. Aanzetten zodra Mollie live is.
+- 12 december: klaar om live te gaan **zonder online betalen** (besluit 80, `docs/livegang.md`): schakelaar "Online betalen staat aan" in `site.json` verbergt alle bestel- en geefformulieren. Aanzetten zodra Mollie live is. jongerenzang.nl wordt een tweede Worker (`--env live`); workers.dev blijft de testsite (`TESTSITE=aan`).
 - Nog niets op jongerenzang.nl zelf. Volgende stap: online zetten in Hugo's accounts (besluit 38); vanaf 25 november de voorkant van bonisa.nl.

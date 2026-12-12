@@ -98,13 +98,22 @@ for (const bestand of html) {
 // build variable BETALEN=aan): no page of jongerenzang.nl may start a payment
 // at Mollie. The gift pages of bonisa.nl (/geven/) are not part of this.
 const siteData = JSON.parse(readFileSync("site/_data/site.json", "utf8"));
-if (siteData.betalenAan !== true && process.env.BETALEN !== "aan") {
+if (siteData.betalenAan !== true && process.env.BETALEN !== "aan" && process.env.TESTSITE !== "aan") {
   for (const bestand of html) {
     const naam = rel(bestand);
     if (naam.startsWith("/geven/")) continue;
     if (/action="[^"]*\/create-(order|gift)"/.test(readFileSync(bestand, "utf8"))) {
       fout(naam, "bestel- of geefformulier staat op de site terwijl online betalen uit staat (betalen.js)");
     }
+  }
+}
+
+// 2c. Test site (TESTSITE=aan): never in search engines, it takes test payments.
+if (process.env.TESTSITE === "aan") {
+  const robots = existsSync(join(map, "robots.txt")) ? readFileSync(join(map, "robots.txt"), "utf8") : "";
+  if (!/^Disallow: \/\s*$/m.test(robots)) fout("/robots.txt", "de testsite moet alle zoekmachines weren (TESTSITE=aan)");
+  for (const bestand of html) {
+    if (!/<meta name="robots" content="noindex/.test(readFileSync(bestand, "utf8"))) fout(rel(bestand), "testsite zonder noindex (TESTSITE=aan)");
   }
 }
 

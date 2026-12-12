@@ -18,6 +18,11 @@ try {
   rmSync("_site", { recursive: true, force: true });
   stap("Site bouwen zoals jongerenzang.nl", "npx eleventy --quiet", { GIFTEN_PAGINAS: "" });
   stap("Site controleren", "node scripts/controleer-site.mjs _site");
+  rmSync("_site", { recursive: true, force: true });
+  stap("Site bouwen zoals de testsite (workers.dev)", "npx eleventy --quiet", { GIFTEN_PAGINAS: "", TESTSITE: "aan" });
+  stap("Testsite controleren", "node scripts/controleer-site.mjs _site", { TESTSITE: "aan" });
+  rmSync("_site", { recursive: true, force: true });
+  stap("Site opnieuw bouwen zoals jongerenzang.nl", "npx eleventy --quiet", { GIFTEN_PAGINAS: "" });
   console.log("\n✓ Alle controles geslaagd.\n");
 } catch {
   console.error("\n✗ Een controle is mislukt; zie hierboven wat er mis is.\n");
