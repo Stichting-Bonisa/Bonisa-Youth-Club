@@ -43,8 +43,11 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(8080, "127.0.0.1", ok));
 const BASIS = "http://localhost:8080";
 
-const paginas = ["/", "/tickets/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/sterrenavond/", "/sterrenavond/bedankt/", "/bestaat-niet/",
-  "/ontmoetingsreis/", "/ontmoetingsreis/hugo/", "/geven/bedankt/",
+// Save the date (besluit 81): only the pages that exist then.
+const { default: saveTheDate } = await import("../site/_data/saveTheDate.js");
+const std = saveTheDate();
+const paginas = ["/", "/tickets/bedankt/", "/tickets/mijn/", "/scan/", "/beheer/", "/welkom/", "/bestaat-niet/", "/geven/bedankt/",
+  ...(std ? [] : ["/tickets/", "/sterrenavond/", "/sterrenavond/bedankt/", "/ontmoetingsreis/", "/ontmoetingsreis/hugo/"]),
   ...(giften ? ["/geven/", "/geven/stoppen/"] : [])];
 const schermen = [
   { naam: "laptop", viewport: { width: 1280, height: 800 } },

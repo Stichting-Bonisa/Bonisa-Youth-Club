@@ -28,7 +28,9 @@ scripts: ["/assets/js/bedankt.js"]
     <div class="uitslag" data-toon="mislukt" hidden>
       <h2>De betaling is niet gelukt</h2>
       <p class="tekst-gedempt">Er is niets afgeschreven. Je kunt het opnieuw proberen.</p>
+      {%- if not saveTheDate %}
       <a class="knop knop--oranje" href="/tickets/">Opnieuw bestellen</a>
+      {%- endif %}
     </div>
     <div class="uitslag" data-toon="onbekend" hidden>
       <h2>We vinden deze bestelling niet</h2>

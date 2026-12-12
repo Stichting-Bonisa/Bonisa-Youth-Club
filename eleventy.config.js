@@ -4,6 +4,7 @@ import { EleventyRenderPlugin } from "@11ty/eleventy";
 import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import saveTheDate from "./site/_data/saveTheDate.js";
 
 const TIMEZONE = "Europe/Amsterdam";
 
@@ -73,6 +74,16 @@ export default function (eleventyConfig) {
   // Until bonisa.nl is online, the sponsor pages of the Ontmoetingsreis are
   // always built (on jongerenzang.nl), with the two gift pages they need: the
   // thank-you page and the project list for create-gift (besluit 79).
+  // Save the date (besluit 81): on jongerenzang.nl only the homepage (as a
+  // save the date) and the pages needed to run things (beheer, scan, welkom,
+  // tickets/mijn, thank-you pages). Ordering, Sterrenavond and Ontmoetingsreis
+  // stay on the test site until the full site is switched on.
+  if (saveTheDate()) {
+    eleventyConfig.ignores.add("site/tickets/index.njk");
+    eleventyConfig.ignores.add("site/sterrenavond/**");
+    eleventyConfig.ignores.add("site/ontmoetingsreis/**");
+  }
+
   if (process.env.GIFTEN_PAGINAS !== "aan") {
     eleventyConfig.ignores.add("site/geven/index.njk");
     eleventyConfig.ignores.add("site/geven/project.njk");
