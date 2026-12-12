@@ -7,20 +7,34 @@ import { readFileSync } from "node:fs";
 
 const lees = (naam) => JSON.parse(readFileSync(new URL(`./${naam}.json`, import.meta.url), "utf8"));
 
+// "Annemarie" -> "annemarie", "Zoë" -> "zoe", "Jan Willem" -> "jan-willem".
+function vasteNaam(naam) {
+  return naam.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50);
+}
+
 export default function () {
   const { projecten } = lees("projecten");
   const reis = lees("ontmoetingsreis");
   // Every participant of the trip is a gift project of their own
   // ("reis-<slug>"), so gifts, progress and the export are per participant.
-  const reisDeelnemers = reis.deelnemers.filter((d) => d.open).map((d) => ({
-    ...d,
-    project: {
-      slug: `reis-${d.slug}`,
-      naam: `${reis.titel}: ${d.voornaam}`,
-      doel: reis.doelPerDeelnemer,
-      bank: d.bank,
-    },
-  }));
+  // Only the first name is required in Pages CMS: everything else may stay
+  // empty. A missing "vaste naam" is made from the first name.
+  const reisDeelnemers = (reis.deelnemers || [])
+    .filter((d) => d.voornaam && d.open !== false)
+    .map((d) => {
+      const slug = d.slug || vasteNaam(d.voornaam);
+      return {
+        ...d,
+        slug,
+        project: {
+          slug: `reis-${slug}`,
+          naam: `${reis.titel}: ${d.voornaam}`,
+          doel: reis.doelPerDeelnemer,
+          bank: Number(d.bank) || 0,
+        },
+      };
+    });
   return {
     paginas: process.env.GIFTEN_PAGINAS === "aan",
     // Only open projects get a page and can receive gifts.
