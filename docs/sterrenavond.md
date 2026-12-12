@@ -2,7 +2,7 @@
 
 Voor kantoor en het technisch aanspreekpunt. Laatst bijgewerkt: 5 december 2026.
 
-De Sterrenavond is een avond van Stichting Bonisa met een boswachter en een sterrenkundige op de Veluwe: D.V. vrijdag 12 februari 2027, vanaf 19.00 uur, Veenweg 185 in Ermelo. € 15 per persoon. De opbrengst gaat naar Bonisa-project 63 (opvanghuis voor minderjarige vluchtelingen); dat staat in het bewerkscherm onder Sterrenavond → Opbrengst en → Waar de opbrengst naartoe gaat.
+De Sterrenavond is een avond van Stichting Bonisa met een boswachter en een sterrenkundige op de Veluwe: D.V. vrijdag 12 februari 2027, vanaf 19.00 uur in Ermelo. Het precieze adres (Veenweg 185) staat niet op de pagina, alleen in de ticketmail (locatie in /beheer/). € 15 per persoon. De opbrengst gaat naar Bonisa-project 63 (opvanghuis voor minderjarige vluchtelingen); dat staat in het bewerkscherm onder Sterrenavond → Opbrengst en → Waar de opbrengst naartoe gaat.
 
 De pagina staat voorlopig op deze site: **jongerenzang.nl/sterrenavond/**. bonisa.nl komt later (besluit 78).
 

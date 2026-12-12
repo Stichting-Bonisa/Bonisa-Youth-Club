@@ -26,7 +26,7 @@ scripts: ["/assets/js/bestellen.js"]
     <ul class="nacht-feiten">
       <li><span class="nacht-feiten__wat">Wanneer</span>D.V. {{ s.datum | datumLang }}</li>
       <li><span class="nacht-feiten__wat">Aanvang</span>{{ s.aanvang }} uur</li>
-      <li><span class="nacht-feiten__wat">Waar</span>{{ s.locatie }}, {{ s.plaats }}</li>
+      <li><span class="nacht-feiten__wat">Waar</span>{{ (s.locatie + ", ") if s.locatie }}{{ s.plaats }}</li>
       <li><span class="nacht-feiten__wat">Toegang</span>{{ s.prijs | euroKort }} per persoon</li>
     </ul>
     <div class="knoppen">
@@ -108,7 +108,7 @@ scripts: ["/assets/js/bestellen.js"]
       <p>{{ s.ticketsTekst }}</p>
       <dl class="nacht-samenvatting">
         <dt>Wanneer</dt><dd>D.V. {{ s.datum | datumLang }}, {{ s.aanvang }} uur</dd>
-        <dt>Waar</dt><dd>{{ s.locatie }}, {{ s.plaats }}</dd>
+        <dt>Waar</dt><dd>{{ (s.locatie + ", ") if s.locatie }}{{ s.plaats }}</dd>
         <dt>Prijs</dt><dd>{{ s.prijs | euro }} per persoon</dd>
         {%- if s.opbrengst %}
         <dt>Opbrengst</dt><dd>{{ s.opbrengst }}</dd>
