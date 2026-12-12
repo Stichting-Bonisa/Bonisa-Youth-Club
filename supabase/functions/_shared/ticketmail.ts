@@ -136,27 +136,45 @@ export function maakTicketmail(g: Ticketgegevens, site: SiteGegevens, soort: "ti
   const h = (veld: keyof typeof t) => invullen(t[veld], waarden, true);
   const tk = (veld: keyof typeof t) => invullen(t[veld], waarden, false);
 
-  const logos = maillogos.map((l) =>
-    `<img src="cid:${l.id}" width="${l.breedte}" height="${l.hoogte}" alt="${html(l.alt)}" style="display:inline-block;vertical-align:middle;margin:0 16px 0 0;border:0">`).join("");
+  // Colour logos by default; mail programs in dark mode that understand
+  // prefers-color-scheme (Apple Mail, Outlook) show the white logos instead.
+  const logo = (l: typeof maillogos[number], soortLogo: "licht" | "donker") =>
+    `<img class="logo-${soortLogo}" src="cid:${l.id}${soortLogo === "donker" ? "-wit" : ""}" width="${l.breedte}" height="${l.hoogte}" alt="${html(l.alt)}" style="${soortLogo === "donker" ? "display:none;max-height:0;overflow:hidden;mso-hide:all;" : "display:inline-block;"}vertical-align:middle;margin:0 16px 0 0;border:0">`;
+  const logos = maillogos.map((l) => logo(l, "licht") + logo(l, "donker")).join("");
 
   const tickets = g.tickets.map((tk) => `
-    <tr><td style="padding:16px 0;border-top:1px solid #e5e5e5;text-align:center">
+    <tr><td class="lijn" style="padding:16px 0;border-top:1px solid #e5e5e5;text-align:center">
       <img src="cid:ticket${tk.volgnummer}" width="232" height="232" alt="QR-code ticket ${tk.volgnummer}" style="display:block;margin:0 auto">
       <p style="margin:8px 0 0;font-weight:bold">Ticket ${tk.volgnummer} van ${g.aantal}</p>
-      <p style="margin:4px 0 0;font-size:12px;color:#666;font-family:monospace">${tk.code.toUpperCase()}</p>
+      <p class="gedempt" style="margin:4px 0 0;font-size:12px;color:#666;font-family:monospace">${tk.code.toUpperCase()}</p>
     </td></tr>`).join("");
 
-  const inhoud = `<!doctype html><html lang="nl"><body style="margin:0;background:#f5f5f0;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:12px;padding:24px">
+  // Dark mode: our own dark colours, so the mail program does not invert it.
+  const stijl = `<style>
+:root { color-scheme: light dark; supported-color-schemes: light dark; }
+@media (prefers-color-scheme: dark) {
+  .achter { background:#111111 !important; }
+  .kaart { background:#1f1f1f !important; color:#eeeeee !important; }
+  .kop { color:#8cc866 !important; }
+  .gedempt { color:#bbbbbb !important; }
+  .lijn { border-color:#444444 !important; }
+  .logo-licht { display:none !important; }
+  .logo-donker { display:inline-block !important; max-height:none !important; }
+}
+</style>`;
+
+  const inhoud = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">${stijl}</head>
+<body class="achter" style="margin:0;background:#f5f5f0;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">
+<table class="achter" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f0"><tr><td align="center" style="padding:24px 12px">
+<table class="kaart" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;color:#1a1a1a;border-radius:12px;padding:24px">
 <tr><td style="padding:0 0 20px">${logos}</td></tr>
 <tr><td>
-  <h1 style="margin:0 0 12px;font-size:24px;color:${site.mail.kleur}">${h("kop")}</h1>
+  <h1 class="kop" style="margin:0 0 12px;font-size:24px;color:${site.mail.kleur}">${h("kop")}</h1>
   ${alineas(h("inhoud"), "margin:0 0 14px;line-height:1.5")}
   <p style="margin:0 0 16px"><a href="${link}" style="display:inline-block;background:${site.mail.knopKleur};color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold">${html(tk("knop"))}</a></p>
 </td></tr>
 ${tickets}
-<tr><td style="padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#555;line-height:1.5">
+<tr><td class="lijn gedempt" style="padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#555;line-height:1.5">
   Betaald: € ${centNaarEuro(g.bedrag_cent).replace(".", ",")} voor ${g.aantal} ticket${g.aantal === 1 ? "" : "s"}.<br>
   ${h("voet").replace(/\n/g, "<br>")}
 </td></tr>
@@ -176,7 +194,10 @@ ${tickets}
   ].join("\n");
 
   const bijlagen = [
-    ...maillogos.map((l) => ({ inhoudBase64: l.png, bestandsnaam: `${l.id}.png`, inlineId: l.id })),
+    ...maillogos.flatMap((l) => [
+      { inhoudBase64: l.licht, bestandsnaam: `${l.id}.png`, inlineId: l.id },
+      { inhoudBase64: l.donker, bestandsnaam: `${l.id}-wit.png`, inlineId: `${l.id}-wit` },
+    ]),
     ...g.tickets.map((x) => ({
       inhoudBase64: qrGif(x.code).split(",")[1],
       bestandsnaam: `ticket-${x.volgnummer}.gif`,

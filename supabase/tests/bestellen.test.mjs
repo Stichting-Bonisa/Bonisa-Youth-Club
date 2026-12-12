@@ -273,7 +273,8 @@ test("ticketmail: één mail met een QR-code per ticket en een link naar de tick
   assert.equal(m.length, 1);
   assert.equal(m[0].subject, "Je 2 tickets voor Katwijkse Jongerenzang 2027");
   assert.deepEqual(m[0].attachments.map((a) => [a.id, a.disposition]),
-    [["logo-byc", "inline"], ["logo-bonisa", "inline"], ["ticket1", "inline"], ["ticket2", "inline"]]);
+    [["logo-byc", "inline"], ["logo-byc-wit", "inline"], ["logo-bonisa", "inline"], ["logo-bonisa-wit", "inline"],
+      ["ticket1", "inline"], ["ticket2", "inline"]]);
   assert.ok(m[0].html.includes("cid:logo-byc") && m[0].html.includes("cid:logo-bonisa"));
   assert.ok(m[0].html.includes("Bedankt voor je aanmelding, Test!"));
   assert.ok(m[0].html.includes(`/tickets/mijn/#${b.order.toegang}`));
@@ -672,7 +673,7 @@ test("herinnering: iedereen met een betaalde bestelling één keer, in delen, me
   const [eerste] = await herinneringen(kopers[0].email);
   assert.equal(eerste.subject, "Herinnering: je 2 tickets voor Herinneringsavond");
   assert.ok(eerste.html.includes(`/tickets/mijn/#${kopers[0].order.toegang}`));
-  assert.deepEqual(eerste.attachments.map((a) => a.id), ["logo-byc", "logo-bonisa", "ticket1", "ticket2"]);
+  assert.deepEqual(eerste.attachments.map((a) => a.id), ["logo-byc", "logo-byc-wit", "logo-bonisa", "logo-bonisa-wit", "ticket1", "ticket2"]);
   assert.equal((await herinneringen(kopers[1].email)).length, 1);
   assert.equal((await mailsAan(nietBetaaldEmail)).length, 0);
   // Calling again sends nothing more.
