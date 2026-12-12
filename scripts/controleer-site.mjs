@@ -48,6 +48,13 @@ if (std) {
     if (aanwezig.has(p)) fout(p, "staat op de site terwijl alleen de save the date aan staat (saveTheDate.js)");
   }
   if (!/Save the date/.test(readFileSync(join(map, "index.html"), "utf8"))) fout("/index.html", "geen save the date (saveTheDate.js)");
+} else {
+  // Full homepage: every block must be there. A template error can silently
+  // cut the page off halfway (12 December 2026: everything after the look-back).
+  const home = readFileSync(join(map, "index.html"), "utf8");
+  for (const id of ["top", "thema", "terugblik", "bonisa", "programma", "tickets", "byc", "slot-titel"]) {
+    if (!home.includes(`id="${id}"`)) fout("/index.html", `blok #${id} ontbreekt op de homepage`);
+  }
 }
 
 // Pages with personal data or first names: never in search engines.
