@@ -1815,3 +1815,31 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
 .winkel-bedankt { max-width: 760px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: var(--sectie); }
 .winkel-bedankt h1 { font-weight: 900; font-size: clamp(40px, 6vw, 64px); line-height: 1; }
 .winkel-bedankt .bovenkop { color: var(--rood); }
+
+/* ---------------------------------------------------------------------------
+   Gescheurde rand tussen secties, op alle pagina's (zoals in de webwinkel).
+   Elke sectie na de eerste schuift 12px over de vorige en krijgt een
+   gescheurde bovenrand; daaronder schemert de vorige sectie door. Drie
+   varianten wisselen elkaar af, zodat de rand niet steeds hetzelfde is.
+   Een sectie zonder eigen kleur krijgt de achtergrondkleur van de pagina
+   (:where heeft geen gewicht, dus de eigen kleur van een sectie gaat voor).
+   Volgt er geen sectie maar een los blok (bijvoorbeeld op de homepage), dan
+   scheurt de onderkant van de sectie zelf. Ook de footer.
+   ------------------------------------------------------------------------ */
+:root {
+  --rafel-boven-2: polygon(0% 7px, 7.3% 6px, 13.2% 1px, 19.9% 1px, 24.5% 0px, 31.6% 3px, 34.8% 6px, 39.7% 3px, 43.1% 6px, 46.4% 9px, 49.9% 3px, 55.7% 9px, 63.0% 9px, 68.6% 0px, 76.0% 0px, 81.5% 2px, 85.9% 2px, 91.3% 9px, 95.7% 10px, 99.5% 9px, 100% 3px, 100% 100%, 0 100%);
+  --rafel-boven-3: polygon(0% 4px, 4.9% 6px, 10.7% 7px, 17.5% 7px, 24.2% 8px, 28.0% 8px, 32.1% 0px, 35.1% 9px, 40.0% 2px, 46.6% 3px, 53.8% 11px, 57.0% 11px, 63.4% 6px, 69.2% 0px, 76.5% 8px, 81.7% 1px, 87.7% 5px, 90.8% 11px, 97.4% 1px, 100% 0px, 100% 100%, 0 100%);
+  --rafel-onder-2: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95.9% calc(100% - 5px), 89.3% calc(100% - 11px), 83.3% calc(100% - 8px), 80.2% calc(100% - 7px), 73.7% calc(100% - 3px), 67.8% calc(100% - 2px), 64.3% calc(100% - 7px), 57.4% calc(100% - 6px), 51.9% calc(100% - 9px), 47.8% calc(100% - 11px), 43.8% calc(100% - 4px), 40.0% calc(100% - 6px), 36.3% calc(100% - 1px), 32.7% calc(100% - 9px), 27.7% calc(100% - 2px), 24.7% calc(100% - 0px), 20.7% calc(100% - 3px), 13.4% calc(100% - 2px), 6.5% calc(100% - 4px), 2.1% calc(100% - 3px), 0% calc(100% - 10px));
+}
+:where(main > * + section, .reis > section + section) {
+  position: relative;
+  margin-top: -12px;
+  padding-top: 12px;
+  background-color: var(--achtergrond);
+  clip-path: var(--rafel-boven);
+}
+:where(main > * + section:nth-child(3n+1), .reis > section + section:nth-child(3n+1)) { clip-path: var(--rafel-boven-2); }
+:where(main > * + section:nth-child(3n+2), .reis > section + section:nth-child(3n+2)) { clip-path: var(--rafel-boven-3); }
+:where(main > section:has(+ div)) { clip-path: var(--rafel-onder-2); }
+:where(main > * + section:has(+ div)) { clip-path: var(--rafel-beide); }
+.footer { position: relative; margin-top: -12px; padding-top: 12px; clip-path: var(--rafel-boven-2); }
