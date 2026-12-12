@@ -74,7 +74,7 @@ export default function (eleventyConfig) {
   // Until bonisa.nl is online, the sponsor pages of the Ontmoetingsreis are
   // always built (on jongerenzang.nl), with the two gift pages they need: the
   // thank-you page and the project list for create-gift (besluit 79).
-  // Save the date (besluit 81): on jongerenzang.nl only the homepage (as a
+  // Save the date (besluit 82): on jongerenzang.nl only the homepage (as a
   // save the date) and the pages needed to run things (beheer, scan, welkom,
   // tickets/mijn, thank-you pages). Ordering, Sterrenavond and Ontmoetingsreis
   // stay on the test site until the full site is switched on.

@@ -2,7 +2,7 @@
 
 Stand 12 december 2026. De site gaat eerst online **zonder online betalen**: alle informatie, prijzen, voorwaarden en contactgegevens staan erop, maar er is nog geen bestel- of geefformulier. Bezoekers zien "binnenkort". Zodra Mollie live is, zet je één schakelaar om (besluit 80). Het workers.dev-adres blijft de testsite, mét formulieren.
 
-## Save the date (besluit 81)
+## Save the date (besluit 82)
 
 Zolang **"Volledige site op jongerenzang.nl"** (bewerkscherm, Instellingen site) uit staat, toont jongerenzang.nl alleen een save the date: titel, thema, datum, tijd, kerk, de tekst "Tekst op de save the date" en een knop naar Instagram. Geen menu, geen musici, geen tickets. De bestelpagina, de Sterrenavond en de Ontmoetingsreis worden op jongerenzang.nl niet gebouwd. Wel blijven `/beheer/`, `/scan/`, `/welkom/`, `/tickets/mijn/` en de bedankpagina's werken.
 
