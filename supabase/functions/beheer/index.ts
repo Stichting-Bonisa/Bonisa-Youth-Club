@@ -8,13 +8,21 @@
 // and for gifts (docs/giften.md): giften_overzicht, giften_export,
 // periodieke_giften, periodiek_stoppen,
 // and for the forms of bonisa.nl (docs/formulieren.md): formulieren,
-// formulier_afhandelen, formulier_verwijderen.
+// formulier_afhandelen, formulier_verwijderen,
+// and for the texts of the ticket mail and the reminder (besluit 81):
+// mailteksten, mailteksten_opslaan, proefmail, herinnering_status,
+// herinnering_starten, herinnering_verder.
 // Everything except "ik" is only for the role kantoor.
 import {
   authAdmin, corsHeaders, DatabaseFout, gebruikerVan, json, log, rpc, siteVan, tabel, uitnodigen,
 } from "../_shared/algemeen.ts";
 import { stopPeriodiek } from "../_shared/giften.ts";
-import { verstuurTicketmail } from "../_shared/ticketmail.ts";
+import { siteGegevens } from "../_shared/sites.ts";
+import {
+  HERINNERING_VELDEN, schoneTeksten, standaardTeksten, TICKETMAIL_VELDEN, type Ticketgegevens,
+  verstuurHerinneringen, verstuurProefmail, verstuurTicketmail,
+} from "../_shared/ticketmail.ts";
+import { MailFout } from "../_shared/mail.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^[a-z0-9-]{1,60}$/;
@@ -80,6 +88,14 @@ function evenementVelden(e: Record<string, unknown>) {
     site,
     pagina,
   };
+}
+
+type MailEvenement = Ticketgegevens["evenement"] & { id: string };
+
+async function mailEvenement(slug: unknown): Promise<MailEvenement> {
+  const id = await eventId(slug);
+  const [e] = await tabel(`events?id=eq.${id}&select=id,naam,begint_op,locatie,site,mailteksten,herinnering`) as MailEvenement[];
+  return e;
 }
 
 async function alleGebruikers(): Promise<
@@ -313,6 +329,71 @@ Deno.serve(async (req) => {
         break;
       }
 
+      // --- Texts of the ticket mail and the reminder (besluit 81) --------------
+      case "mailteksten": {
+        // The texts as they are used now, and the standard texts (for "standaardtekst terugzetten").
+        const e = await mailEvenement(v.evenement);
+        const standaard = standaardTeksten(siteGegevens(e.site).mail.u);
+        antwoord = {
+          ticketmail: { ...standaard.ticketmail, ...e.mailteksten },
+          herinnering: { ...standaard.herinnering, ...e.herinnering },
+          standaard,
+        };
+        break;
+      }
+
+      case "mailteksten_opslaan": {
+        const e = await mailEvenement(v.evenement);
+        const standaard = standaardTeksten(siteGegevens(e.site).mail.u);
+        let velden;
+        try {
+          velden = {
+            mailteksten: schoneTeksten(v.ticketmail, TICKETMAIL_VELDEN, standaard.ticketmail),
+            herinnering: schoneTeksten(v.herinnering, HERINNERING_VELDEN, standaard.herinnering),
+          };
+        } catch (fout) {
+          throw new Fout(String((fout as Error).message));
+        }
+        await tabel(`events?id=eq.${e.id}`, { method: "PATCH", body: JSON.stringify(velden) });
+        antwoord = velden;
+        break;
+      }
+
+      case "proefmail": {
+        // To the person who is logged in, with the saved texts.
+        const soort = v.soort === "herinnering" ? "herinnering" : "ticketmail";
+        const e = await mailEvenement(v.evenement);
+        try {
+          await verstuurProefmail(gebruiker.email, e, soort);
+        } catch (fout) {
+          if (fout instanceof MailFout && fout.status === 429) throw new Fout("mail_limiet", 429);
+          throw fout;
+        }
+        antwoord = { verstuurd: gebruiker.email };
+        break;
+      }
+
+      case "herinnering_status":
+        await eventId(v.evenement);
+        antwoord = await rpc("herinnering_status", { p_slug: v.evenement });
+        break;
+
+      case "herinnering_starten":
+        // A new round: everyone with a paid order gets the reminder once more.
+        await eventId(v.evenement);
+        antwoord = await rpc("herinnering_starten", { p_slug: v.evenement, p_door: gebruiker.email });
+        break;
+
+      case "herinnering_verder": {
+        // One batch of the latest round; the page calls again while "over" > 0.
+        await eventId(v.evenement);
+        const voor = await rpc<{ laatste: { id: string } | null; over: number }>("herinnering_status", { p_slug: v.evenement });
+        if (!voor.laatste) throw new Fout("geen_herinnering", 409);
+        const batch = voor.over > 0 ? await verstuurHerinneringen(voor.laatste.id) : { verstuurd: 0, mislukt: 0, gestopt: null };
+        antwoord = { ...batch, status: await rpc("herinnering_status", { p_slug: v.evenement }) };
+        break;
+      }
+
       default:
         throw new Fout("onbekende_actie");
     }
@@ -321,6 +402,9 @@ Deno.serve(async (req) => {
     return json(req, antwoord);
   } catch (e) {
     if (e instanceof Fout) return json(req, { fout: e.code }, e.status);
+    if (e instanceof DatabaseFout && ["herinnering_bezig", "onbekend_evenement"].includes(e.message)) {
+      return json(req, { fout: e.message }, 409);
+    }
     if (e instanceof DatabaseFout) {
       log("beheer_fout", { actie, fout: e.message });
       return json(req, { fout: "database", melding: e.message }, 400);

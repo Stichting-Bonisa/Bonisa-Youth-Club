@@ -1,6 +1,6 @@
 # Ticketsysteem
 
-Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 5 december 2026.
+Voor het technisch aanspreekpunt en een opvolger. Laatst bijgewerkt: 12 december 2026.
 
 Fase 2 (bestellen en betalen) en fase 3 (ticketmail, ticketpagina, scannen, beheer, nieuwsbrief) zijn gebouwd en lokaal getest. Handleiding voor kantoor: [beheer-tickets.md](beheer-tickets.md).
 
@@ -63,8 +63,9 @@ Een bestelling die nog niet betaald is, houdt de plaatsen 30 minuten vast (de ti
 | `supabase/functions/ticketinfo` | Openbare info: prijs en status van de verkoop, en de status van één bestelling voor de bedankpagina. Vraagt bij een open bestelling zelf bij Mollie na, voor als de webhook laat is |
 | `supabase/functions/mijn-tickets` | Ticketpagina: tickets met QR-code bij de geheime sleutel |
 | `supabase/functions/scan` | Scanpagina: controleert een ticket (alleen met login) |
-| `supabase/functions/beheer` | Beheerpagina: cijfers, bestellingen, export, ticketmail opnieuw, evenement instellen, accounts en hun rol (alleen rol `kantoor`) |
-| `supabase/functions/_shared/ticketmail.ts`, `mail.ts`, `nieuwsbrief.ts` | Ticketmail (MailerSend) en nieuwsbrief (MailerLite) |
+| `supabase/functions/beheer` | Beheerpagina: cijfers, bestellingen, export, ticketmail opnieuw, evenement instellen, teksten van de ticketmail, herinnering met tickets, accounts en hun rol (alleen rol `kantoor`) |
+| `supabase/functions/_shared/ticketmail.ts`, `mail.ts`, `nieuwsbrief.ts` | Ticketmail en herinnering (MailerSend), met de standaardteksten, en nieuwsbrief (MailerLite) |
+| `supabase/functions/_shared/maillogos.ts` | Logo's van de BYC en Bonisa in de ticketmail (PNG als base64). Gemaakt met `node scripts/maillogos.mjs` uit `site/assets/img/`; opnieuw draaien als een logo verandert |
 | `supabase/functions/_shared/vendor/qrcode.mjs` | QR-codes maken (qrcode-generator 2.0.4, MIT), als GIF |
 | `site/assets/js/vendor/jsQR.js` | QR-codes lezen met de camera (jsQR 1.4.0, Apache-2.0) |
 | `site/tickets/mijn.njk`, `site/scan.njk`, `site/beheer.njk` | Ticketpagina, scanpagina, beheerpagina |
@@ -173,13 +174,28 @@ Live gaan met echte betalingen: alleen de `MOLLIE_API_KEY` vervangen door de `li
 
 **Let op:** de prijs op de site (bewerkscherm) is alleen om te tonen. Het bedrag dat mensen betalen staat in `events.prijs_cent` (op `/beheer/` bij Gegevens van dit evenement). De bestelpagina haalt de echte prijs op en toont die, maar houd ze gelijk.
 
-## 6. Nieuw jaar
+## 6. Teksten van de ticketmail en de herinnering (besluit 81)
+
+**Teksten.** Kantoor past per evenement de teksten van de ticketmail aan op `/beheer/` (handleiding: [beheer-tickets.md](beheer-tickets.md)). Ze staan in `events.mailteksten` (onderwerp, kop, intro, datumregel, uitleg, knop, voet) en `events.herinnering` (onderwerp, kop, intro), als JSON. Alleen wat afwijkt van de standaardtekst wordt bewaard; de standaardteksten staan in `_shared/ticketmail.ts` (met "je" voor jongerenzang.nl, met "u" voor bonisa.nl). Niet in Pages CMS: de mail wordt door de functies in Supabase gemaakt, niet bij het bouwen van de site, en zo werkt een wijziging direct. Alle tekst wordt als gewone tekst in de mail gezet (HTML wordt niet uitgevoerd).
+
+**Logo's.** Bovenaan de mail staan de logo's van de BYC en Bonisa, als PNG op een witte achtergrond, meegestuurd als ingesloten afbeelding (`cid:`), net als de QR-codes. Zo laden ze ook als een mailprogramma externe afbeeldingen blokkeert.
+
+**Herinnering.** Met de knop **Herinnering met tickets versturen** krijgt elke betaalde bestelling van het evenement de ticketmail nog een keer, met de teksten van de herinnering.
+
+- Elke keer is een "ronde" in de tabel `herinneringen`: wie hem startte (`gestart_door`, e-mailadres van het kantooraccount), wanneer, hoeveel verstuurd en mislukt, en wanneer klaar.
+- `orders.herinnering_id` zegt in welke ronde een bestelling de herinnering kreeg. Zo krijgt niemand hem twee keer in één ronde, ook niet als de pagina halverwege dicht gaat of twee mensen tegelijk klikken (dezelfde korte claim als bij de ticketmail).
+- De pagina vraagt de functie steeds om een volgende portie van maximaal 25 mails (`herinnering_verder`), tot niemand meer over is. Een nieuwe ronde kan pas als de vorige klaar is.
+- MailerSend antwoordt 429 (limiet bereikt) of is onbereikbaar: de portie stopt en de pagina meldt het; **Verder versturen** gaat later verder. Weigert MailerSend één adres (bijvoorbeeld 422, bestaat niet), dan telt die bestelling als "mislukt" (`orders.herinnering_mislukt`) en gaat de rest door.
+
+**Aantal mails.** Het gratis abonnement van MailerSend geeft 500 mails per maand en 100 per dag (stand december 2026: [Plans, features and limits](https://www.mailersend.com/help/plans-features-and-limits), [rate limits](https://www.mailersend.com/help/rate-limits-how-to-reduce-403-422-429-errors)). Eén mail per bestelling, bij kopen en bij de herinnering. Voor de Jongerenzang is dat te weinig: neem voor de maand van het evenement (en eventueel bij de start van de verkoop) het abonnement Hobby, 5.000 per maand en 1.000 per dag. Komt de daglimiet toch, dan krijgen nieuwe kopers hun ticketmail later: Mollie probeert de webhook opnieuw, en kantoor kan **Opnieuw** gebruiken.
+
+## 7. Nieuw jaar
 
 1. Op `/beheer/`: **+ Nieuw evenement**, bijvoorbeeld vaste naam `jongerenzang-2028`.
 2. In Cloudflare (Settings → Build → Build variables and secrets) de variabele `EVENEMENT` op die vaste naam zetten en opnieuw bouwen. De bestel- en scanpagina gebruiken dan het nieuwe evenement.
 3. Tickets van vorig jaar worden bij het scannen herkend als "ander evenement".
 
-## 7. Meer evenementen, elk met een eigen pagina
+## 8. Meer evenementen, elk met een eigen pagina
 
 Sinds 5 december 2026 (besluit 78) verkoopt het ticketsysteem naast de Jongerenzang ook andere evenementen, elk op een eigen pagina. De eerste is de Sterrenavond op `/sterrenavond/` van deze site (uitleg: [sterrenavond.md](sterrenavond.md)). Database, Mollie, ticketmail, scannen en beheer zijn hetzelfde.
 

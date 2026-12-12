@@ -100,8 +100,13 @@ export function start(poort = 54399) {
     // Fake MailerSend
     if (req.method === "POST" && url.pathname === "/v1/email") {
       if (!(req.headers.authorization ?? "").startsWith("Bearer ")) return stuur(res, 401, {});
+      // mailstoring true: MailerSend unreachable; "limiet": daily limit reached.
+      if (server.mailstoring === "limiet") return stuur(res, 429, { message: "Daily request quota exceeded" });
       if (server.mailstoring) return stuur(res, 503, { message: "Service unavailable" });
-      mails.push(JSON.parse(body));
+      const mail = JSON.parse(body);
+      // An address starting with "onbestaand" is refused, like a wrong address.
+      if (/^onbestaand/.test(mail.to?.[0]?.email ?? "")) return stuur(res, 422, { message: "The to.0.email must be a valid email address." });
+      mails.push(mail);
       res.writeHead(202, { "X-Message-Id": randomBytes(8).toString("hex") });
       return res.end();
     }
