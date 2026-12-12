@@ -39,8 +39,8 @@
       "slug": "wereld-blauw",
       "zichtbaar": true,
       "soort": "shirt",
-      "naam": "Wereldblauw shirt",
-      "detail": "Lichtblauw · uniseks",
+      "naam": "Praise the Lord · lichtblauw",
+      "detail": "Shirt · uniseks",
       "omschrijving": "Lichtblauw shirt met de ijsvogel van Kingfisher op de borst. Op de rug een wereldbol met de tekst Praise the Lord.",
       "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
       "prijs": 28.5,
@@ -63,9 +63,13 @@
           "uitverkocht": false
         }
       ],
-      "foto": "/assets/img/winkel/wereld-blauw.jpg",
-      "alt": "Nora in het lichtblauwe shirt met het Kingfisher-vogeltje op de borst",
+      "foto": "/assets/img/kingfisher-nora-blauw-voor.jpg",
+      "alt": "Nora in een lichtblauw shirt met het Kingfisher-vogeltje op de borst",
       "fotos": [
+        {
+          "foto": "/assets/img/kingfisher-nora-blauw-voor.jpg",
+          "alt": "Nora in een lichtblauw shirt met het Kingfisher-vogeltje op de borst"
+        },
         {
           "foto": "/assets/img/winkel/wereld-blauw.jpg",
           "alt": "Voorkant van het lichtblauwe shirt met het Kingfisher-vogeltje"
@@ -88,8 +92,8 @@
       "slug": "wereld-wit",
       "zichtbaar": true,
       "soort": "shirt",
-      "naam": "Wereldwit shirt",
-      "detail": "Wit · uniseks",
+      "naam": "Praise the Lord · wit",
+      "detail": "Shirt · uniseks",
       "omschrijving": "Wit shirt met de ijsvogel van Kingfisher op de borst. Op de rug een wereldbol met de tekst Praise the Lord.",
       "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
       "prijs": 28.5,
@@ -112,9 +116,13 @@
           "uitverkocht": false
         }
       ],
-      "foto": "/assets/img/winkel/wereld-wit.jpg",
-      "alt": "Nora in het witte shirt met het Kingfisher-vogeltje op de borst",
+      "foto": "/assets/img/kingfisher-nora-wit-wereld-rug.jpg",
+      "alt": "Nora van achteren in een wit shirt met een wereldbol en de tekst Praise the Lord",
       "fotos": [
+        {
+          "foto": "/assets/img/kingfisher-nora-wit-wereld-rug.jpg",
+          "alt": "Nora van achteren in een wit shirt met een wereldbol en de tekst Praise the Lord"
+        },
         {
           "foto": "/assets/img/winkel/wereld-wit.jpg",
           "alt": "Voorkant van het witte wereldshirt"
@@ -133,8 +141,8 @@
       "slug": "kruis-groen",
       "zichtbaar": true,
       "soort": "shirt",
-      "naam": "Kruisgroen shirt",
-      "detail": "Olijfgroen · uniseks",
+      "naam": "Walk by faith · olijfgroen",
+      "detail": "Shirt · uniseks",
       "omschrijving": "Olijfgroen shirt met de ijsvogel van Kingfisher op de borst. Op de rug vormen de woorden Walk by faith, not by sight een kruis.",
       "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
       "prijs": 28.5,
@@ -157,9 +165,13 @@
           "uitverkocht": false
         }
       ],
-      "foto": "/assets/img/winkel/kruis-groen.jpg",
-      "alt": "Nora in het olijfgroene shirt met het Kingfisher-vogeltje op de borst",
+      "foto": "/assets/img/kingfisher-joas-groen-kruis-rug.jpg",
+      "alt": "Joas van achteren in een olijfgroen shirt met een kruis van de woorden Walk by faith, not by sight",
       "fotos": [
+        {
+          "foto": "/assets/img/kingfisher-joas-groen-kruis-rug.jpg",
+          "alt": "Joas van achteren in een olijfgroen shirt met een kruis van de woorden Walk by faith, not by sight"
+        },
         {
           "foto": "/assets/img/winkel/kruis-groen.jpg",
           "alt": "Voorkant van het olijfgroene shirt"
@@ -182,8 +194,8 @@
       "slug": "kruis-wit",
       "zichtbaar": true,
       "soort": "shirt",
-      "naam": "Kruiswit shirt",
-      "detail": "Wit · uniseks",
+      "naam": "Walk by faith · wit",
+      "detail": "Shirt · uniseks",
       "omschrijving": "Wit shirt met de ijsvogel van Kingfisher op de borst. Op de rug vormen de woorden Walk by faith, not by sight een kruis.",
       "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
       "prijs": 28.5,
@@ -206,9 +218,13 @@
           "uitverkocht": false
         }
       ],
-      "foto": "/assets/img/winkel/kruis-wit.jpg",
-      "alt": "Nora in het witte shirt met het Kingfisher-vogeltje op de borst",
+      "foto": "/assets/img/kingfisher-joas-wit-voor.jpg",
+      "alt": "Joas in een wit shirt met het Kingfisher-vogeltje op de borst",
       "fotos": [
+        {
+          "foto": "/assets/img/kingfisher-joas-wit-voor.jpg",
+          "alt": "Joas in een wit shirt met het Kingfisher-vogeltje op de borst"
+        },
         {
           "foto": "/assets/img/winkel/kruis-wit.jpg",
           "alt": "Voorkant van het witte kruisshirt"
@@ -278,10 +294,6 @@
         {
           "foto": "/assets/img/winkel/sokken-blauw-zool.jpg",
           "alt": "Onderkant van de blauwe sokken met de naam Kingfisher"
-        },
-        {
-          "foto": "/assets/img/winkel/sokken-blauw-details.jpg",
-          "alt": "Overzicht van de blauwe sokken met details van het patroon, de naam en de boord"
         }
       ]
     },
