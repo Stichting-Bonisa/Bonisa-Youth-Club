@@ -9,7 +9,7 @@
   "locatie": "Veenweg 185",
   "plaats": "Ermelo",
   "prijs": 15,
-  "intro": "Waar het bos 's avonds normaal verboden terrein is, gaan wij deze avond op pad. Samen met een boswachter en een sterrenkundige verkennen we de donkere Veluwe, zonder lichtvervuiling. We kijken op naar de sterren, hetzelfde eeuwenoude uitzicht als Abraham ooit kreeg, vol verwondering en belofte.\n\nDe opbrengst gaat naar vluchtelingen die geen dak boven hun hoofd hebben. Voor hen is de sterrenhemel geen uitje, maar vaak het enige dat ze hebben.",
+  "intro": "Normaal is het bos 's avonds verboden terrein, maar deze avond mogen we samen met een boswachter op pad. Om de sterrenhemel te bekijken zonder lichtvervuiling. We kijken op naar de sterren, hetzelfde uitzicht als Abraham ooit kreeg, vol verwondering en belofte.\n\nDe opbrengst gaat naar vluchtelingen die geen dak boven hun hoofd hebben. Voor hen is de sterrenhemel geen uitje, maar vaak het enige dat ze hebben.",
   "bijbeltekst": {
     "tekst": "Heft uw ogen op omhoog, en ziet, Wie heeft deze dingen geschapen? Hij is het, Die hun heir in getal uitvoert, Die ze allen bij name roept.",
     "bron": "Jesaja 40:26"
@@ -18,23 +18,23 @@
   "programma": [
     {
       "tijd": "19.00",
-      "titel": "Koffie en het verhaal van de boswachter",
-      "tekst": "We beginnen binnen, met koffie en thee. De boswachter vertelt over zijn werk: wat er 's nachts in het bos leeft, waarom sommige delen gesloten zijn en hoe je het bos stil en donker houdt."
+      "titel": "Koffie en verhaal van de boswachter",
+      "tekst": "We beginnen binnen, met koffie en thee. De boswachter vertelt over zijn werk."
     },
     {
       "tijd": "20.00",
       "titel": "Het bos in",
-      "tekst": "In het donker lopen we naar een deel van het bos dat normaal gesloten is. Zonder zaklamp wennen je ogen langzaam aan het donker, en dan verschijnen er steeds meer sterren."
+      "tekst": "Dan gaan we het bos in, zonder zaklamp wennen je ogen langzaam aan het donker, en dan verschijnen er steeds meer sterren."
     },
     {
       "tijd": "20.00 – 21.30",
       "titel": "Een ronde onder de sterrenhemel",
-      "tekst": "Onderweg wijst de sterrenkundige de sterrenbeelden aan en vertelt over planeten, de Melkweg en de afstanden in het heelal. De boswachter vertelt over de geluiden en sporen om je heen."
+      "tekst": "Onderweg vertelt Herbert Koekkoek on over de sterren en planeten. "
     },
     {
       "tijd": "21.30",
       "titel": "Terug bij de vuurschaal",
-      "tekst": "We lopen terug naar de basis en sluiten af rond de vuurschaal, met een hapje en een drankje. Tijd om na te praten over wat je hebt gezien."
+      "tekst": "We lopen terug naar de basis en sluiten de avond af rond een vuurschaal, met een hapje en een drankje. "
     }
   ],
   "project": {
