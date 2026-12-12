@@ -431,8 +431,8 @@
 
   // --- Texts of the ticket mail and the reminder -----------------------------------
   const mailformulier = $("[data-mailtekstenformulier]");
-  const TM = ["onderwerp", "kop", "intro", "datumregel", "uitleg", "knop", "voet"];
-  const HR = ["onderwerp", "kop", "intro"];
+  const TM = ["kop", "inhoud"];
+  const HR = ["kop", "inhoud"];
   let standaardteksten = null;
   function vulMailteksten(t) {
     const f = mailformulier.elements;

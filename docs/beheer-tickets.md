@@ -17,7 +17,7 @@ Log in met je eigen account. Bovenaan staat een groen blok met het evenement waa
 | **Exporteer (CSV)** | Twee bestanden voor de wekelijkse back-up (zie [back-up.md](back-up.md)). Opent in Excel |
 | **Gegevens van dit evenement** | Naam, datum, locatie, prijs en maximum per bestelling. De prijs is wat mensen echt betalen: zet dezelfde prijs ook in het bewerkscherm van de site. Onder **Verkoop automatisch openen of sluiten** kun je de verkoop op een vast moment laten openen of sluiten |
 | **Herinnering met tickets** | Vlak voor het evenement iedereen de tickets nog een keer sturen; zie hieronder |
-| **Teksten van de ticketmail** | Onderwerp, kop, alinea's, knoptekst en onderaan van de ticketmail en de herinnering, per evenement; zie hieronder |
+| **Teksten van de ticketmail** | Kop en inhoud van de ticketmail en van de herinnering, per evenement; zie hieronder |
 | **+ Nieuw evenement** (bovenaan) | Opent een apart formulier. De **vaste naam** (bijvoorbeeld `jongerenzang-2028`) kies je één keer: de site zoekt het evenement daarmee op. Een nieuw evenement begint met de verkoop dicht |
 | **Accounts** | Mensen uitnodigen als scanner (alleen de scanpagina) of kantoor (alles); zie hieronder. Bij elk account kies je de **rol**: Geen rol, Scanner of Kantoor. Verwijder accounts na het evenement |
 
@@ -39,7 +39,7 @@ Is de pagina toch dicht gegaan, of meldt hij dat MailerSend zijn limiet heeft be
 
 ## Teksten van de ticketmail
 
-Per evenement pas je de teksten van de ticketmail aan: onderwerp, kop, eerste alinea, datum en plaats, uitleg bij de ingang, tekst op de knop en de regels onderaan. Voor de herinnering zijn alleen het onderwerp, de kop en de eerste alinea anders. De logo's van de BYC en Bonisa, de QR-codes, de knop naar de tickets en het betaalde bedrag staan er altijd in.
+Per evenement pas je twee teksten van de ticketmail aan: de **kop** en de **inhoud** (alles tussen de kop en de knop). Voor de herinnering heb je een eigen kop en inhoud. Het onderwerp, de logo's van de BYC en Bonisa, de knop naar de tickets, de QR-codes, het betaalde bedrag en de regels onderaan ("Vragen? Beantwoord deze mail.") staan er altijd in.
 
 - Woorden tussen accolades worden ingevuld: `{voornaam}`, `{evenement}`, `{datum}`, `{tijd}`, `{locatie}`, `{aantal}` en `{tickets}` ("ticket" of bijvoorbeeld "3 tickets"). Datum, tijd en locatie komen uit **Gegevens van dit evenement**: klopt de tijd in de mail niet, pas hem daar aan.
 - Een lege regel begint een nieuwe alinea.
