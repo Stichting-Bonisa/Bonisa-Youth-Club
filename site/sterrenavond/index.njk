@@ -110,7 +110,9 @@ scripts: ["/assets/js/bestellen.js"]
         <dt>Wanneer</dt><dd>D.V. {{ s.datum | datumLang }}, {{ s.aanvang }} uur</dd>
         <dt>Waar</dt><dd>{{ s.locatie }}, {{ s.plaats }}</dd>
         <dt>Prijs</dt><dd>{{ s.prijs | euro }} per persoon</dd>
-        <dt>Opbrengst</dt><dd>Bonisa-project 68A, voedsel voor vluchtelingen</dd>
+        {%- if s.opbrengst %}
+        <dt>Opbrengst</dt><dd>{{ s.opbrengst }}</dd>
+        {%- endif %}
       </dl>
     </div>
 
