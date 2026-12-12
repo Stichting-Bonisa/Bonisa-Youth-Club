@@ -27,6 +27,9 @@ eleventyComputed:
     </div>
     <div class="winkel-hero__foto">
       <img src="{{ w.heroFoto }}" alt="{{ w.heroAlt }}" sizes="(min-width: 900px) 440px, 80vw" loading="eager">
+      {%- if w.sticker %}
+      <p class="winkel-sticker">{{ w.sticker }}</p>
+      {%- endif %}
     </div>
   </div>
 </section>

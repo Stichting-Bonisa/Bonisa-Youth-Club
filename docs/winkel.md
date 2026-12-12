@@ -22,6 +22,7 @@ In Pages CMS: **Webwinkel Kingfisher**.
 - **Webwinkel staat open**: uit = de winkel is te zien, maar bestellen kan niet. Bestellen kan ook alleen als bij "Instellingen site" **Online betalen staat aan** aan staat (besluit 80).
 - **Producten**: naam, prijs, korte regel, omschrijving, foto's en maten. Een maat of een heel product kan op **Uitverkocht**. Met **Toon in de winkel** uit verdwijnt een product.
 - **Adres van de pagina** (slug): niet meer veranderen als het product al verkocht is.
+- **Sticker op de grote foto**: een korte zin op een groene sticker bovenaan, bijvoorbeeld "Al meer dan 100 shirts verkocht!". Zet er alleen iets in wat klopt, en pas het aan als het aantal groeit. Leeg laten = geen sticker.
 - **Toon "Wie zijn wij" onderaan de winkel**: hetzelfde blok als op de homepage (tekst bij "Wie zijn wij (BYC)").
 - **Verzendkosten** en **Gratis verzenden vanaf** (0 = nooit gratis). Met **Verzenden mogelijk** uit kan alleen afhalen.
 
