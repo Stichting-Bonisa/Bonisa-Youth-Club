@@ -3,18 +3,8 @@ layout: base.njk
 permalink: /
 scripts: ["/assets/js/naar-welkom.js"]
 ---
-{#- De homepage. Elk blok staat in een eigen bestand in _includes/blokken/. -#}
-{% include "blokken/hero.njk" %}
-{% include "blokken/thema.njk" %}
-{% include "blokken/terugblik.njk" %}
-{% include "blokken/bonisa.njk" %}
-{% include "blokken/avond.njk" %}
-{% include "blokken/mensen-en-tickets.njk" %}
-{%- if kingfisher.zichtbaar %}
-{% include "blokken/kingfisher.njk" %}
-{%- endif %}
-{%- if notitieboekjes.zichtbaar %}
-{% include "blokken/notitieboekjes.njk" %}
-{%- endif %}
-{% include "blokken/byc.njk" %}
-{% include "blokken/slotbalk.njk" %}
+{#- De homepage. Elk blok staat in een eigen bestand in _includes/blokken/.
+    Zolang de volledige site uit staat (besluit 82): alleen de save the date.
+    No {% if %} around the blocks: async filters (renderContent) inside an if
+    silently cut the page off, so the template is chosen by name. -#}
+{% include ("blokken/save-the-date.njk" if saveTheDate else "blokken/homepage.njk") %}

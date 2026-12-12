@@ -25,7 +25,7 @@
   {%- endfor %}
 </head>
 {#- The round ticket button is always shown, except on the order/work pages. -#}
-{%- set zwevendeKnop = not eenvoudigeKop %}
+{%- set zwevendeKnop = not eenvoudigeKop and not saveTheDate %}
 <body{% if zwevendeKnop or paginaKlasse %} class="{{ 'met-zwevende-knop' if zwevendeKnop }}{{ ' ' if zwevendeKnop and paginaKlasse }}{{ paginaKlasse }}"{% endif %}>
 <a class="overslaan" href="#inhoud">Naar de inhoud</a>
 
@@ -45,7 +45,9 @@
         <span class="logo-tekst__groot">JONGERENZANG</span>
       </a>
       {%- endif %}
-      {%- if winkelKop %}
+      {%- if saveTheDate and not eenvoudigeKop %}
+      {#- Save the date (besluit 82): no menu, the other sections are not on the site yet. #}
+      {%- elif winkelKop %}
       {#- Webwinkel (docs/winkel.md): links within the shop and the shopping cart; winkel.js fills in the number. #}
       <nav class="winkelmenu" aria-label="Webwinkel">
         <a class="winkelmenu__link" href="/winkel/#collectie">Collectie</a>

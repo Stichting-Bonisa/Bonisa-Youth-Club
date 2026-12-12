@@ -56,9 +56,9 @@ De bouw begint lokaal en met testaccounts. Deze punten moeten geregeld zijn voor
 - [ ] Giften: bewaartermijn van gegevens van gevers, en of kantoor een jaaroverzicht per gever wil (voor de belastingaangifte van gevers).
 - [ ] Formulieren: naar welk adres gaat elk formulier (voorstel: info@bonisa.nl, "Nodig ons uit" naar voorlichting@bonisa.nl), en de bewaartermijn (docs/formulieren.md, beveiliging.md).
 - [ ] Beheerpagina: blijft die op jongerenzang.nl/beheer/, of liever op bonisa.nl (besluit 73)?
-- [ ] Webwinkel Kingfisher (docs/winkel.md): welke maten hebben de sokken (nu 36–40 en 41–46)? Kloppen de verzendkosten (€ 4,95) en het afhaaladres? Mailadres van de BYC voor nieuwe bestellingen. Extra saldo met de rekening van de BYC en een websiteprofiel in Mollie (besluit 83). Algemene voorwaarden voor de winkel (retour, levertijd). Bewaartermijn van adressen.
+- [ ] Webwinkel Kingfisher (docs/winkel.md): welke maten hebben de sokken (nu 36–40 en 41–46)? Kloppen de verzendkosten (€ 4,95) en het afhaaladres? Mailadres van de BYC voor nieuwe bestellingen. Extra saldo met de rekening van de BYC en een websiteprofiel in Mollie (besluit 84). Algemene voorwaarden voor de winkel (retour, levertijd). Bewaartermijn van adressen.
 - [ ] Webshop: bonisa.nl heeft nu WooCommerce (in WordPress). Uitzoeken: welke producten en hoeveel, verzending en voorraad, en welke betaalplugin WooCommerce gebruikt. Bekend (4 nov 2026): de webshop is gekoppeld aan het Mollie-account van Bonisa.
-- [x] Welke webshopdienst bouwen we in? Geen: eigen winkel op het ticketsysteem (besluit 82). Of de producten van WooCommerce erbij moeten, nog uitzoeken.
+- [x] Welke webshopdienst bouwen we in? Geen: eigen winkel op het ticketsysteem (besluit 83). Of de producten van WooCommerce erbij moeten, nog uitzoeken.
 - [ ] Ontmoetingsreis: namen (voornaam), foto en persoonlijke tekst van de deelnemers; de voorbeelden Anna en Daan vervangen (docs/ontmoetingsreis.md).
 - [ ] Ontmoetingsreis: mag de pagina openbaar met voornamen en foto's van deelnemers? In de deelnameovereenkomst staat dat deelnemers niets over de reis openbaar delen zonder toestemming van Bonisa.
 - [ ] Ontmoetingsreis: klopt de tekst "voor projecten van Bonisa en voor de reis", of wil Bonisa een verdeling noemen?

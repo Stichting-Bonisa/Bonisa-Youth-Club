@@ -6,7 +6,7 @@ import {
 import { verstuurMail } from "./mail.ts";
 
 // The shop uses its own Mollie website profile, linked to the balance of the
-// BYC, so its own key (besluit 83). Money goes to the bank account of that balance.
+// BYC, so its own key (besluit 84). Money goes to the bank account of that balance.
 const sleutel = () => env("MOLLIE_WINKEL_API_KEY");
 export const winkelSite = () => (env("WINKEL_SITE_URL", false) || env("SITE_URL")).replace(/\/$/, "");
 

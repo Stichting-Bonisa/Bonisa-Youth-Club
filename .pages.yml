@@ -397,6 +397,11 @@ content:
         label: Zichtbaar in Google
         type: boolean
         description: Pas aanzetten bij livegang. Uit = zoekmachines slaan de site over.
+      - name: volledigeSite
+        label: Volledige site op jongerenzang.nl
+        type: boolean
+        description: Uit = jongerenzang.nl toont alleen een "save the date" (datum, thema, plaats); tickets, programma, musici, Sterrenavond en Ontmoetingsreis staan dan alleen op de testsite. Aan = de hele site staat ook op jongerenzang.nl. Zie docs/livegang.md.
+      - { name: saveTheDateTekst, label: Tekst op de save the date, type: text }
       - name: betalenAan
         label: Online betalen staat aan
         type: boolean
@@ -441,6 +446,7 @@ content:
           - { name: tijd, label: Tijd, type: string }
           - { name: titel, label: Titel, type: string }
           - { name: tekst, label: Tekst, type: text }
+      - { name: opbrengst, label: Opbrengst (regel bij Tickets bestellen), type: string, description: 'Bijvoorbeeld "Bonisa-project 63, opvanghuis voor minderjarige vluchtelingen"' }
       - name: project
         label: Waar de opbrengst naartoe gaat
         type: object

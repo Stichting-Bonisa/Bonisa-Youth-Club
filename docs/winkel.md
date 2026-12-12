@@ -1,8 +1,8 @@
 # Webwinkel Kingfisher
 
-De webwinkel van de Bonisa Youth Club staat op **/winkel/** (nu op jongerenzang.nl). Je koopt er de Kingfisher-shirts en -sokken en de notitieboekjes van Bonisa. Betalen gaat met iDEAL via Mollie; het geld komt op de rekening van de BYC (besluit 83). Ophalen in Lisse of laten opsturen kan allebei.
+De webwinkel van de Bonisa Youth Club staat op **/winkel/**. Zolang jongerenzang.nl een save the date is (besluit 82), staat hij alleen op de testsite; met "Volledige site op jongerenzang.nl" komt hij ook op jongerenzang.nl. Je koopt er de Kingfisher-shirts en -sokken en de notitieboekjes van Bonisa. Betalen gaat met iDEAL via Mollie; het geld komt op de rekening van de BYC (besluit 84). Ophalen in Lisse of laten opsturen kan allebei.
 
-De winkel is gebouwd op dezelfde manier als het ticketsysteem en de giften (besluit 82): geen aparte webshopdienst, de gegevens staan in Supabase in Frankfurt.
+De winkel is gebouwd op dezelfde manier als het ticketsysteem en de giften (besluit 83): geen aparte webshopdienst, de gegevens staan in Supabase in Frankfurt.
 
 ## 1. Hoe een bestelling loopt
 

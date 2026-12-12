@@ -7,6 +7,7 @@
 //           cart and the order form are on the page.
 import { readFileSync } from "node:fs";
 import betalen from "./betalen.js";
+import saveTheDate from "./saveTheDate.js";
 
 // "Kingfisher · wit" -> "kingfisher-wit" (fixed name when office leaves it empty).
 const vasteNaam = (naam) => String(naam).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -16,7 +17,8 @@ const lees = (naam) => JSON.parse(readFileSync(new URL(`./${naam}.json`, import.
 
 export default function () {
   const winkel = lees("winkel");
-  const open = winkel.open === true || process.env.TESTSITE === "aan" || process.env.WINKEL === "aan";
+  // Save the date (besluit 82): no webshop on jongerenzang.nl yet, so closed.
+  const open = !saveTheDate() && (winkel.open === true || process.env.TESTSITE === "aan" || process.env.WINKEL === "aan");
   const producten = (winkel.producten || []).filter((p) => p.zichtbaar !== false && p.naam)
     .map((p) => ({ ...p, slug: p.slug || vasteNaam(p.naam) }));
   const lijst = producten.map((p) => ({

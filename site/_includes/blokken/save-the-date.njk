@@ -1,0 +1,37 @@
+{#- Save the date (besluit 82): the homepage of jongerenzang.nl until
+    "Volledige site op jongerenzang.nl" is switched on in Pages CMS.
+    Same look as the hero; content from evenement.json, thema.json and site.json. -#}
+<section id="top" class="hero" aria-labelledby="hero-titel">
+  <div class="container hero__inhoud">
+    <div class="hero__tekst">
+      <span class="pil">Save the date · {{ evenement.label }}</span>
+      <h1 id="hero-titel" class="hero__titel">{{ evenement.titel }}</h1>
+      <p class="hero__ondertitel">{{ evenement.ondertitelBegin }}
+        {%- for kaart in thema.kaarten %}
+        {%- if loop.last and not loop.first %} en{% elif not loop.first %},{% endif %} <span class="markeer markeer--{{ loop.index }}">{{ kaart.titel | klein }}</span>
+        {%- endfor %}</p>
+      <p class="hero__feiten">
+        <strong>D.V. {{ evenement.datum | datumLang }}</strong>
+        <span>{{ evenement.begintijd }} – {{ evenement.eindtijd }}</span>
+        <span>{{ evenement.locatie.naam }}</span>
+      </p>
+      <p>{{ site.saveTheDateTekst }}</p>
+      <p class="hero__organisatie">Georganiseerd door de Bonisa Youth Club · collecte voor <a href="{{ stichting.website }}">Stichting Bonisa</a></p>
+      <div class="knoppen">
+        <a class="knop knop--oranje knop--groot" href="{{ stichting.instagram }}">Volg ons op Instagram</a>
+      </div>
+    </div>
+    <div class="hero__foto">
+      <div class="hero__beeld">
+        <img src="{{ evenement.hero.foto }}" alt="{{ evenement.hero.alt }}" loading="eager" fetchpriority="high" sizes="(min-width: 1080px) 580px, 100vw">
+        {%- if evenement.hero.label %}
+        <span class="pil pil--oranje">{{ evenement.hero.label }}</span>
+        {%- endif %}
+      </div>
+      <div class="hero__logos">
+        <img class="logo-byc" src="/assets/img/byc-logo.svg" alt="Bonisa Youth Club" width="144" height="86">
+        <a href="{{ stichting.website }}"><img class="logo-bonisa50" src="/assets/img/bonisa-50-logo.png" alt="Stichting Bonisa, 50 jaar" width="300" height="136" sizes="150px" eleventy:widths="150,300"></a>
+      </div>
+    </div>
+  </div>
+</section>

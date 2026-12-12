@@ -27,18 +27,37 @@ const aanwezig = new Set(bestanden.map(rel));
 const html = bestanden.filter((b) => b.endsWith(".html"));
 
 // 1. Pages that must always exist. Missing = something broke a template.
+// Save the date (besluit 82): ordering, Sterrenavond and Ontmoetingsreis are left out.
+const { default: saveTheDate } = await import("../site/_data/saveTheDate.js");
+const std = saveTheDate();
 const verplicht = [
   "/index.html", "/404.html", "/_headers", "/robots.txt",
-  "/tickets/index.html", "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
+  "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
   "/scan/index.html", "/beheer/index.html", "/welkom/index.html",
-  "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
-  // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
-  "/ontmoetingsreis/index.html", "/geven/bedankt/index.html", "/geven/projecten.json",
+  "/geven/bedankt/index.html", "/geven/projecten.json",
+  ...(std ? [] : [
+    "/tickets/index.html", "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
+    // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
+    "/ontmoetingsreis/index.html",
+    // Webshop Kingfisher (docs/winkel.md).
+    "/winkel/index.html", "/winkel/mandje/index.html", "/winkel/bedankt/index.html", "/winkel/producten.json",
+  ]),
   ...(giften ? ["/geven/index.html", "/geven/stoppen/index.html"] : []),
-  // Webshop Kingfisher (docs/winkel.md).
-  "/winkel/index.html", "/winkel/mandje/index.html", "/winkel/bedankt/index.html", "/winkel/producten.json",
 ];
 for (const p of verplicht) if (!aanwezig.has(p)) fout(p, "pagina ontbreekt");
+if (std) {
+  for (const p of ["/tickets/index.html", "/sterrenavond/index.html", "/ontmoetingsreis/index.html", "/winkel/index.html"]) {
+    if (aanwezig.has(p)) fout(p, "staat op de site terwijl alleen de save the date aan staat (saveTheDate.js)");
+  }
+  if (!/Save the date/.test(readFileSync(join(map, "index.html"), "utf8"))) fout("/index.html", "geen save the date (saveTheDate.js)");
+} else {
+  // Full homepage: every block must be there. A template error can silently
+  // cut the page off halfway (12 December 2026: everything after the look-back).
+  const home = readFileSync(join(map, "index.html"), "utf8");
+  for (const id of ["top", "thema", "terugblik", "bonisa", "programma", "tickets", "byc", "slot-titel"]) {
+    if (!home.includes(`id="${id}"`)) fout("/index.html", `blok #${id} ontbreekt op de homepage`);
+  }
+}
 
 // Pages with personal data or first names: never in search engines.
 const altijdVerborgen = ["/scan/", "/beheer/", "/tickets/mijn/", "/welkom/", "/ontmoetingsreis/"];

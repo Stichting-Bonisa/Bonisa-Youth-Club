@@ -2,6 +2,12 @@
 
 Stand 12 december 2026. De site gaat eerst online **zonder online betalen**: alle informatie, prijzen, voorwaarden en contactgegevens staan erop, maar er is nog geen bestel- of geefformulier. Bezoekers zien "binnenkort". Zodra Mollie live is, zet je één schakelaar om (besluit 80). Het workers.dev-adres blijft de testsite, mét formulieren.
 
+## Save the date (besluit 83)
+
+Zolang **"Volledige site op jongerenzang.nl"** (bewerkscherm, Instellingen site) uit staat, toont jongerenzang.nl alleen een save the date: titel, thema, datum, tijd, kerk, de tekst "Tekst op de save the date" en een knop naar Instagram. Geen menu, geen musici, geen tickets. De bestelpagina, de Sterrenavond en de Ontmoetingsreis worden op jongerenzang.nl niet gebouwd. Wel blijven `/beheer/`, `/scan/`, `/welkom/`, `/tickets/mijn/` en de bedankpagina's werken.
+
+De testsite op workers.dev toont altijd de hele site. Aanzetten op jongerenzang.nl: de schakelaar aan, opslaan, een paar minuten wachten.
+
 ## De schakelaar "Online betalen staat aan"
 
 In het bewerkscherm onder **Instellingen site**. Uit (nu):
@@ -52,7 +58,7 @@ Er komen twee sites uit dezelfde repository (besluit 80):
 
 1. In het bestaande Mollie-account van Bonisa een **websiteprofiel voor jongerenzang.nl** aanmaken, met iDEAL (besluit 39). Mollie bekijkt daarvoor de site: die moet dan online staan op jongerenzang.nl (stap 1.4), met prijzen, voorwaarden en contactgegevens. Dat staat er.
 2. Voor de giften van de Ontmoetingsreis: hetzelfde profiel gebruiken of een eigen profiel; overleg met Hugo.
-3. Voor de webwinkel: een extra **saldo** met de bankrekening van de BYC en een eigen **websiteprofiel** dat daaraan gekoppeld is (besluit 83, docs/winkel.md §5).
+3. Voor de webwinkel: een extra **saldo** met de bankrekening van de BYC en een eigen **websiteprofiel** dat daaraan gekoppeld is (besluit 84, docs/winkel.md §5).
 4. De **live API-sleutels** (`live_...`) veilig aan Hugo geven, of zelf in Supabase zetten. Nooit per gewone mail of in de repository.
 
 ### 3. Hugo, na Mollie
