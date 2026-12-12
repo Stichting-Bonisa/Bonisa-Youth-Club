@@ -429,7 +429,7 @@ content:
       - { name: ondertitel, label: Ondertitel, type: string }
       - { name: datum, label: Datum, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: aanvang, label: Aanvang, type: string, description: 'Bijvoorbeeld "19.00"' }
-      - { name: locatie, label: Adres, type: string }
+      - { name: locatie, label: Adres, type: string, description: 'Leeg = alleen de plaats tonen. Het adres staat dan wel in de ticketmail (locatie in /beheer/).' }
       - { name: plaats, label: Plaats, type: string }
       - { name: prijs, label: Prijs per persoon (in euro), type: number, options: { min: 0, step: 0.01 }, description: Alleen om te tonen. Het echte bedrag staat op /beheer/. }
       - { name: intro, label: Inleiding, type: text, description: Een lege regel begint een nieuwe alinea. }
