@@ -34,7 +34,11 @@
     <header class="menubalk__inhoud">
       {%- if merk == "bonisa" %}
       {#- Pages of Bonisa itself (Ontmoetingsreis): the white Bonisa logo, as the style guide prescribes on green. #}
-      <a class="logo-beeld" href="{{ merkLink or '/' }}"><img src="/assets/img/bonisa-logo-wit.svg" alt="Stichting Bonisa" width="158" height="40" loading="eager"></a>
+      {#- With the Bonisa Youth Club logo beside it: the BYC organises these events. #}
+      <div class="logo-paar">
+        <a class="logo-beeld" href="{{ merkLink or '/' }}"><img src="/assets/img/bonisa-logo-wit.svg" alt="Stichting Bonisa" width="158" height="40" loading="eager"></a>
+        <a class="logo-beeld logo-beeld--byc" href="/"><img src="/assets/img/byc-logo-wit.svg" alt="Bonisa Youth Club" width="144" height="86" loading="eager"></a>
+      </div>
       {%- else %}
       <a class="logo-tekst" href="/#top" aria-label="Katwijkse Jongerenzang, naar boven">
         <span class="logo-tekst__klein">Katwijkse</span>

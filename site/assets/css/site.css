@@ -1250,6 +1250,13 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
    en scheve, gescheurde woordkaarten in plaats van een foto. */
 .logo-beeld { display: inline-flex; align-items: center; min-height: 44px; }
 .logo-beeld img { width: auto; height: 36px; }
+.logo-paar { display: flex; align-items: center; gap: 16px; }
+.logo-beeld--byc img { height: 44px; }
+@media (max-width: 420px) {
+  .logo-paar { gap: 10px; }
+  .logo-beeld img { height: 28px; }
+  .logo-beeld--byc img { height: 36px; }
+}
 
 .reis { --blauw-licht: color-mix(in srgb, var(--blauw) 45%, #fff); }
 .reis h2 { font-size: clamp(36px, 4.5vw, 52px); }
