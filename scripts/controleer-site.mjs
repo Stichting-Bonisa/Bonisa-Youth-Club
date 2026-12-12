@@ -27,16 +27,28 @@ const aanwezig = new Set(bestanden.map(rel));
 const html = bestanden.filter((b) => b.endsWith(".html"));
 
 // 1. Pages that must always exist. Missing = something broke a template.
+// Save the date (besluit 81): ordering, Sterrenavond and Ontmoetingsreis are left out.
+const { default: saveTheDate } = await import("../site/_data/saveTheDate.js");
+const std = saveTheDate();
 const verplicht = [
   "/index.html", "/404.html", "/_headers", "/robots.txt",
-  "/tickets/index.html", "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
+  "/tickets/bedankt/index.html", "/tickets/mijn/index.html",
   "/scan/index.html", "/beheer/index.html", "/welkom/index.html",
-  "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
-  // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
-  "/ontmoetingsreis/index.html", "/geven/bedankt/index.html", "/geven/projecten.json",
+  "/geven/bedankt/index.html", "/geven/projecten.json",
+  ...(std ? [] : [
+    "/tickets/index.html", "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
+    // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
+    "/ontmoetingsreis/index.html",
+  ]),
   ...(giften ? ["/geven/index.html", "/geven/stoppen/index.html"] : []),
 ];
 for (const p of verplicht) if (!aanwezig.has(p)) fout(p, "pagina ontbreekt");
+if (std) {
+  for (const p of ["/tickets/index.html", "/sterrenavond/index.html", "/ontmoetingsreis/index.html"]) {
+    if (aanwezig.has(p)) fout(p, "staat op de site terwijl alleen de save the date aan staat (saveTheDate.js)");
+  }
+  if (!/Save the date/.test(readFileSync(join(map, "index.html"), "utf8"))) fout("/index.html", "geen save the date (saveTheDate.js)");
+}
 
 // Pages with personal data or first names: never in search engines.
 const altijdVerborgen = ["/scan/", "/beheer/", "/tickets/mijn/", "/welkom/", "/ontmoetingsreis/"];

@@ -189,6 +189,7 @@ We gebruiken de online versie op [app.pagescms.org](https://app.pagescms.org) (b
 - `site/_headers.njk` (wordt `_headers`) geeft Cloudflare beveiligingsregels mee. De belangrijkste is de **Content-Security-Policy**: de browser laadt alleen bestanden van de eigen site. Komt er ooit een ingesloten video, kaart of formulier van een andere dienst bij, dan moet die dienst hier worden toegestaan, en eerst in `beveiliging.md` staan.
 - De lettertypen staan in de eigen site in plaats van bij Google Fonts. Google Fonts zou het IP-adres van elke bezoeker naar Google sturen.
 - `zichtbaarVoorZoekmachines` (aan sinds 12 december 2026): uit = elke pagina krijgt `noindex` en `robots.txt` weert alle zoekmachines.
+- `volledigeSite` ("Volledige site op jongerenzang.nl", besluit 81): uit = de homepage is een save the date en de bestelpagina, Sterrenavond en Ontmoetingsreis worden niet gebouwd (`site/_data/saveTheDate.js`). De testsite toont altijd alles.
 - `betalenAan` ("Online betalen staat aan", besluit 80): uit = geen bestel- of geefformulier op de site, alleen "binnenkort". De logica staat in `site/_data/betalen.js`; uitleg in [livegang.md](livegang.md).
 
 ## 9. Veelvoorkomende klussen

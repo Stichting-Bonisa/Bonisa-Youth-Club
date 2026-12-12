@@ -8,7 +8,7 @@ scripts: ["/assets/js/geven-bedankt.js"]
 ---
 {#- Hierheen stuurt Mollie de gever na het betalen. geven-bedankt.js vraagt de status op. -#}
 {#- Without the /geven/ pages (jongerenzang.nl, besluit 79) the buttons go to the Ontmoetingsreis. #}
-{%- set terug = "/geven/" if giften.paginas else "/ontmoetingsreis/" %}
+{%- set terug = "/geven/" if giften.paginas else ("/" if saveTheDate else "/ontmoetingsreis/") %}
 {%- set terugTekst = "Naar de projecten" if giften.paginas else "Naar de Ontmoetingsreis" %}
 <div class="container geven" id="bedankt" data-functies="{{ ticketsysteem.functiesUrl }}">
   <div class="uitslag" data-toon="laden">
