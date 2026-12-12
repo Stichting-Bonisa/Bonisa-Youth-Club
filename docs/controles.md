@@ -32,6 +32,7 @@ Checks vangen alleen wat ze testen. Ze maken fouten veel kleiner, maar niet onmo
 
 ## Een nieuwe regel of pagina toevoegen
 
+- De volledige homepage moet alle blokken hebben (`#bonisa`, `#programma`, `#byc` en meer); `controleer-site.mjs` controleert dat, omdat een fout in een sjabloon de pagina ongemerkt halverwege kan afkappen. Nieuw blok op de homepage: zet het in `site/_includes/blokken/homepage.njk` en in die lijst.
 - Nieuwe pagina die er altijd moet zijn: zet hem in de lijst `verplicht` bovenaan `scripts/controleer-site.mjs`, en in `paginas` in `scripts/browsertest.mjs`.
 - Nieuwe pagina met persoonsgegevens: voeg hem toe aan `altijdVerborgen` in `controleer-site.mjs` en geef hem `X-Robots-Tag: noindex` in `site/_headers.njk`.
 - Nieuwe functie in de achterkant: schrijf er een test bij in `supabase/tests/`, in dezelfde pull request.

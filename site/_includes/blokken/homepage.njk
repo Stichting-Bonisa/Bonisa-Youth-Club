@@ -1,0 +1,16 @@
+{#- The full homepage: every block in its own file. Shown on the test site, and on
+    jongerenzang.nl once "Volledige site op jongerenzang.nl" is on (besluit 82). -#}
+{% include "blokken/hero.njk" %}
+{% include "blokken/thema.njk" %}
+{% include "blokken/terugblik.njk" %}
+{% include "blokken/bonisa.njk" %}
+{% include "blokken/avond.njk" %}
+{% include "blokken/mensen-en-tickets.njk" %}
+{%- if kingfisher.zichtbaar %}
+{% include "blokken/kingfisher.njk" %}
+{%- endif %}
+{%- if notitieboekjes.zichtbaar %}
+{% include "blokken/notitieboekjes.njk" %}
+{%- endif %}
+{% include "blokken/byc.njk" %}
+{% include "blokken/slotbalk.njk" %}
