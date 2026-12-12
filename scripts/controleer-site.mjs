@@ -128,6 +128,12 @@ if (aanwezig.has("/winkel/producten.json")) {
     && !readFileSync(join(map, "winkel", "index.html"), "utf8").includes('id="byc"')) {
     fout("/winkel/index.html", 'blok "Wie zijn wij" ontbreekt onderaan de webwinkel');
   }
+  {
+    const sticker = (JSON.parse(readFileSync("site/_data/winkel.json", "utf8")).sticker ?? "").trim();
+    const heeft = readFileSync(join(map, "winkel", "index.html"), "utf8").includes('class="winkel-sticker"');
+    if (sticker && !heeft) fout("/winkel/index.html", "sticker op de grote foto ontbreekt");
+    if (!sticker && heeft) fout("/winkel/index.html", "lege sticker op de grote foto");
+  }
   if (new Set((winkel.producten ?? []).map((p) => p.slug)).size !== (winkel.producten ?? []).length) {
     fout("/winkel/producten.json", "twee producten met hetzelfde adres (slug)");
   }

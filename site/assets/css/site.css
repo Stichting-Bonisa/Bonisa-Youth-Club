@@ -1843,3 +1843,10 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
 :where(main > section:has(+ div)) { clip-path: var(--rafel-onder-2); }
 :where(main > * + section:has(+ div)) { clip-path: var(--rafel-beide); }
 .footer { position: relative; margin-top: -12px; padding-top: 12px; clip-path: var(--rafel-boven-2); }
+
+/* Sticker op de grote foto van de webwinkel (winkel.json → sticker), bijvoorbeeld
+   "Al meer dan 100 shirts verkocht!". Donkergroen met wit: 7,7:1. */
+.winkel-sticker { position: absolute; left: -18px; bottom: 28px; z-index: 1; max-width: 220px; margin: 0; padding: 14px 20px; background: var(--groen-donker); color: var(--wit); font-family: var(--font-streamer); font-size: 24px; line-height: 1.1; text-align: center; transform: rotate(-6deg); clip-path: var(--rafel-rondom); }
+@media (max-width: 599px) {
+  .winkel-sticker { left: -8px; bottom: 16px; max-width: 180px; font-size: 20px; }
+}

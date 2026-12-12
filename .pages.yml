@@ -287,6 +287,7 @@ content:
       - { name: tekst, label: Tekst bovenaan, type: text }
       - { name: heroFoto, label: Grote foto bovenaan, component: foto }
       - { name: heroAlt, label: Beschrijving van de grote foto, type: string }
+      - { name: sticker, label: Sticker op de grote foto, type: string, description: 'Korte, ware zin, bijvoorbeeld "Al meer dan 100 shirts verkocht!". Leeg laten = geen sticker.' }
       - { name: collectieLabel, label: Label boven de collectie, type: string }
       - { name: collectieTitel, label: Titel van de collectie, type: string }
       - { name: collectieTekst, label: Tekst bij de collectie, type: text }
