@@ -22,7 +22,11 @@ eleventyComputed:
     <div class="reis-persoon__tekst">
       <span class="pil">{{ reis.titel }} · {{ reis.motto }}</span>
       <h1 id="persoon-titel">Sponsor {{ deelnemer.voornaam }}</h1>
+      {%- if deelnemer.tekst %}
       {{ deelnemer.tekst | renderContent("md") | safe }}
+      {%- else %}
+      <p>{{ deelnemer.voornaam }} gaat mee met de {{ reis.titel }} en stelt zich hier binnenkort voor.</p>
+      {%- endif %}
       <div class="reis-stand">
         {% include "blokken/voortgang.njk" %}
       </div>

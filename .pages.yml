@@ -511,32 +511,36 @@ content:
         label: Deelnemers
         type: object
         list: true
-        description: Elke deelnemer krijgt een eigen sponsorpagina met een eigen teller.
+        description: Elke deelnemer krijgt een eigen sponsorpagina met een eigen teller. Alleen de voornaam is verplicht; de rest kan later.
         fields:
           - { name: voornaam, label: Voornaam, type: string, required: true, description: Alleen de voornaam, geen achternaam. }
           - name: slug
             label: Vaste naam (voor het webadres)
             type: string
-            required: true
-            pattern: { regex: '^[a-z0-9-]{1,50}$', message: 'Alleen kleine letters, cijfers en streepjes, bijvoorbeeld "anna"' }
-            description: Wordt het adres /ontmoetingsreis/<vaste naam>/ en staat bij elke gift. Niet meer wijzigen zodra er giften binnenkomen.
+            required: false
+            pattern: { regex: '^([a-z0-9-]{1,50})?$', message: 'Alleen kleine letters, cijfers en streepjes, bijvoorbeeld "anna"' }
+            description: Mag leeg; dan wordt het de voornaam in kleine letters. Wordt het adres /ontmoetingsreis/<vaste naam>/ en staat bij elke gift. Niet meer wijzigen zodra er giften binnenkomen.
           - name: foto
             label: Foto
-            component: foto
-            description: "Vierkante foto van de deelnemer zelf, gemaakt in Nederland. Geen foto's van de reis of van partners. Leeg laten = de eerste letter van de naam."
-          - { name: alt, component: alt, required: false }
-          - { name: kort, label: Eén zin voor het overzicht, type: string }
+            type: image
+            required: false
+            options: { media: fotos }
+            description: "Mag leeg. Vierkante foto van de deelnemer zelf, gemaakt in Nederland. Geen foto's van de reis of van partners. Leeg = de eerste letter van de naam."
+          - { name: alt, label: Beschrijving van de foto, type: string, required: false, description: 'Mag leeg. Bijvoorbeeld "Portret van Anna".' }
+          - { name: kort, label: Eén zin voor het overzicht, type: string, required: false, description: Mag leeg. }
           - name: tekst
             label: Persoonlijke tekst
             type: text
-            description: 'Waarom ga je mee en welke acties doe je? Geen land, plaatsen of namen van partners. Een lege regel begint een nieuwe alinea.'
+            required: false
+            description: 'Mag leeg; dan staat er "stelt zich binnenkort voor". Waarom ga je mee en welke acties doe je? Geen land, plaatsen of namen van partners. Een lege regel begint een nieuwe alinea.'
           - name: bank
             label: Giften via de bank en acties (in euro)
             type: number
+            required: false
             default: 0
             options: { min: 0, step: 0.01 }
-            description: Totaal dat buiten de site om is binnengekomen. Giften via de site niet nog eens invullen.
-          - { name: open, label: Toon deze deelnemer en neem giften aan, type: boolean, default: true }
+            description: Mag leeg. Totaal dat buiten de site om is binnengekomen. Giften via de site niet nog eens invullen.
+          - { name: open, label: Toon deze deelnemer en neem giften aan, type: boolean, required: false, default: true }
 
 # Commitberichten volgens Conventional Commits (CLAUDE.md). Inhoud gaat direct
 # naar main; Cloudflare zet de wijziging daarna vanzelf online.

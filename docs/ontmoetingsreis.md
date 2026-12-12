@@ -30,7 +30,7 @@ De veiligheid van werkers en partners gaat voor (zie ook [beveiliging.md](beveil
 
 Alles staat in Pages CMS onder **Ontmoetingsreis (sponsorpagina)**.
 
-- **Deelnemer toevoegen**: bij Deelnemers een nieuwe regel met voornaam, vaste naam (kleine letters, bijvoorbeeld `anna`), eventueel een foto, één zin voor het overzicht en een persoonlijke tekst. De pagina staat er na een paar minuten.
+- **Deelnemer toevoegen**: bij Deelnemers een nieuwe regel. Alleen de voornaam is verplicht; foto, één zin voor het overzicht en persoonlijke tekst kunnen later. Zonder foto staat er de eerste letter van de naam, zonder tekst "stelt zich hier binnenkort voor". Laat je de vaste naam leeg, dan wordt dat de voornaam in kleine letters (Zoë wordt `zoe`). De pagina staat er na een paar minuten.
 - **Vaste naam niet meer wijzigen** zodra er giften binnenkomen: giften zijn eraan gekoppeld.
 - **Giften via de bank en acties**: geld dat buiten de site om binnenkomt (overschrijving, opbrengst van een actie) vul je per deelnemer in als totaal. De teller telt dat op bij de giften via de site. Giften via de site niet nog eens invullen.
 - **Deelnemer weghalen**: zet "Toon deze deelnemer en neem giften aan" uit. De pagina verdwijnt en er komen geen giften meer binnen.
