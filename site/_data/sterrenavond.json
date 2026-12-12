@@ -6,10 +6,8 @@
   "ondertitel": "Een avond het bos in, met een boswachter en een sterrenkundige",
   "datum": "2027-02-12",
   "aanvang": "19.00",
-  "locatie": "",
   "plaats": "Ermelo",
   "prijs": 15,
-  "opbrengst": "Bonisa-project 63, opvanghuis voor minderjarige vluchtelingen",
   "intro": "Normaal is het bos 's avonds verboden terrein, maar deze avond mogen we samen met een boswachter op pad, om de sterrenhemel te bekijken zonder lichtvervuiling. We kijken op naar de sterren, hetzelfde uitzicht als Abraham ooit kreeg.\n\nDe opbrengst gaat naar vluchtelingen die elke nacht onder deze sterrenhemel moeten slapen.",
   "bijbeltekst": {
     "tekst": "Heft uw ogen op omhoog, en ziet, Wie heeft deze dingen geschapen? Hij is het, Die hun heir in getal uitvoert, Die ze allen bij name roept.",
@@ -38,6 +36,7 @@
       "tekst": "We lopen terug naar de basis en sluiten de avond af rond een vuurschaal, met een hapje en een drankje. "
     }
   ],
+  "opbrengst": "Bonisa-project 63, opvanghuis voor minderjarige vluchtelingen",
   "project": {
     "kop": "De opbrengst gaat naar project 63",
     "titel": "Opvanghuis minderjarige vluchtelingen",
