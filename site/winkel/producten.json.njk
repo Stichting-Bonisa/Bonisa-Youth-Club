@@ -1,0 +1,8 @@
+---
+permalink: /winkel/producten.json
+eleventyExcludeFromCollections: true
+layout: false
+---
+{#- The list the function winkel-bestelling calculates every order from: prices in
+    cents, sizes, sold out. Only visible products. No personal data. -#}
+{{ webwinkel.publiek | dump | safe }}

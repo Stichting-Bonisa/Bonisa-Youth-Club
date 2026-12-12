@@ -1,0 +1,11 @@
+{
+  "layout": "base.njk",
+  "merk": "bonisa",
+  "merkLink": "/",
+  "eenvoudigeKop": true,
+  "winkelKop": true,
+  "paginaKlasse": "winkelpagina",
+  "deelfoto": "/assets/img/winkel/wereld-blauw-joas-voor.jpg",
+  "voettekst": "Kingfisher is de kledinglijn van de Bonisa Youth Club, onderdeel van Stichting Bonisa.",
+  "scripts": ["/assets/js/winkel.js"]
+}

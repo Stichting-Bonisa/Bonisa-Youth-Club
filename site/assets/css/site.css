@@ -1630,3 +1630,188 @@ body.met-zwevende-knop .footer__inhoud { padding-bottom: 180px; }
 .nacht-smal { max-width: 860px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: var(--sectie); }
 .nacht-smal h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1; }
 .nacht .uitslag__teken { background: var(--nacht-ster); color: var(--tekst); }
+
+/* ---------- Webwinkel Kingfisher (/winkel/, docs/winkel.md) ----------
+   Opbouw van de eerdere Kingfisher-winkel (hero, collectie met filter,
+   productpagina met foto's, verhaal, winkelmand), in de huisstijl van Bonisa. */
+.winkelmenu { display: flex; align-items: center; gap: 4px 20px; font-size: 16px; font-weight: 500; }
+.winkelmenu__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--wit); text-decoration: none; }
+.winkelmenu__link:hover { color: var(--wit); text-decoration: underline; }
+.mandje-knop { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 16px; border-radius: var(--rond); background: var(--oranje); color: var(--tekst); font-weight: 700; text-decoration: none; }
+.mandje-knop:hover { color: var(--tekst); filter: brightness(0.95); }
+.mandje-knop__aantal { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: var(--rond); background: var(--wit); font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; }
+@media (max-width: 640px) {
+  .winkelmenu__link { display: none; }
+}
+.winkelpagina .menubalk__inhoud { flex-wrap: nowrap; }
+
+.knop--wit { background: var(--wit); color: var(--tekst); }
+
+/* Hero: tekst links, foto rechts met een oranje vlak erachter */
+.winkel-hero { background: var(--zand); clip-path: var(--rafel-onder); }
+.winkel-hero__inhoud { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 88px); }
+@media (min-width: 900px) {
+  .winkel-hero__inhoud { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+}
+.winkel-hero__tekst { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.winkel-hero__merk { display: flex; align-items: center; gap: 14px; }
+.winkel-hero__merk img { width: 64px; flex: none; }
+.winkel-hero__merk .bovenkop { color: var(--rood); }
+.winkel-hero h1 { font-weight: 900; font-size: clamp(56px, 10vw, 120px); line-height: 0.9; }
+.winkel-hero__intro { max-width: 480px; font-family: var(--font-inleiding); font-size: clamp(19px, 2vw, 22px); line-height: 1.5; }
+.winkel-hero__binnenkort, .productpagina .winkel-hero__binnenkort { padding: 12px 20px; background: var(--wit); border-radius: var(--rond); }
+.winkel-hero__foto { position: relative; justify-self: center; width: min(100%, 440px); }
+.winkel-hero__foto::before { content: ""; position: absolute; inset: 24px -18px -18px 24px; background: var(--oranje); clip-path: var(--rafel-rondom); }
+.winkel-hero__foto img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; clip-path: var(--rafel-rondom); }
+
+/* Collectie */
+.collectie__kop { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; }
+.collectie__kop .bovenkop { color: var(--rood); }
+.collectie__kop h2 { font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 0.95; }
+.collectie__kop p { max-width: 360px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters[hidden] { display: none; }
+.filter { min-height: 44px; padding: 0 20px; border: 1.5px solid var(--invoerrand); border-radius: var(--rond); background: var(--wit); font: inherit; font-size: 16px; font-weight: 700; color: var(--tekst); cursor: pointer; }
+.filter:hover { background: var(--salie-licht); }
+.filter[aria-pressed="true"] { background: var(--groen-donker); border-color: var(--groen-donker); color: var(--wit); }
+.filter:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+
+.producten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
+.product { background: var(--wit); clip-path: var(--rafel-rondom); display: flex; flex-direction: column; }
+.product[hidden] { display: none; }
+.product__foto { position: relative; display: block; background: var(--zand-licht); }
+.product__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.3s; }
+.product--notitieboekje .product__foto img { object-fit: contain; padding: 12px; }
+.product__foto:hover img { transform: scale(1.02); }
+.product--uitverkocht .product__foto img { filter: grayscale(0.7); opacity: 0.75; }
+.product__label { position: absolute; top: 16px; left: 12px; padding: 4px 12px 2px; background: var(--rood); color: var(--wit); font-family: var(--font-streamer); font-size: 20px; line-height: 1.2; }
+.product__tekst { flex: 1; padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+.product__regel { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.product__naam { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 700; font-size: 22px; line-height: 1.2; text-transform: none; letter-spacing: 0; }
+.product__naam a { color: var(--tekst); text-decoration: none; }
+.product__naam a:hover { text-decoration: underline; }
+.product__prijs { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; font-size: 22px; color: var(--groen-donker); white-space: nowrap; }
+.product__detail { font-size: 15px; color: var(--tekst-gedempt); }
+
+.in-mandje { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.in-mandje .knop { flex: 1 1 auto; }
+.in-mandje__maat { min-height: 44px; padding: 0 36px 0 12px; border: 1.5px solid var(--invoerrand); border-radius: var(--rond); background: var(--wit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231C1F1A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--tekst); }
+.in-mandje__maat:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+.in-mandje__status { flex: 1 1 100%; font-size: 15px; font-weight: 600; color: var(--groen-donker); }
+.in-mandje__status:empty { display: none; }
+.in-mandje__status--fout { color: var(--rood); }
+.in-mandje--groot { flex-direction: column; align-items: flex-start; gap: 16px; }
+.in-mandje--groot .knop { flex: none; min-width: 240px; }
+.keuzes--maten { gap: 8px; }
+.keuzes--maten .keuze span { min-width: 52px; justify-content: center; }
+.keuze input:disabled + span { color: var(--tekst-gedempt); background: var(--lijn-licht); border-style: dashed; text-decoration: line-through; cursor: not-allowed; }
+.keuze:hover input:disabled + span { background: var(--lijn-licht); }
+
+@media (max-width: 560px) {
+  .producten { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .product__tekst { padding: 14px 12px 18px; }
+  .product__regel { flex-direction: column; gap: 0; }
+  .product__naam { font-size: 19px; }
+  .product__prijs { font-size: 20px; }
+  .product__detail { font-size: 14px; }
+  .in-mandje__maat, .in-mandje .knop { flex: 1 1 100%; }
+  .in-mandje .knop { padding: 0 8px; }
+}
+
+/* Ons verhaal: groen vlak met het schilderij en drie Bijbelteksten */
+.verhaal { background: var(--groen-vlak); color: var(--wit); clip-path: var(--rafel-boven); }
+.verhaal__inhoud { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; padding-top: var(--sectie); padding-bottom: var(--sectie); }
+@media (min-width: 900px) {
+  .verhaal__inhoud { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; }
+  .verhaal__foto { position: sticky; top: 112px; }
+}
+.verhaal__foto img { width: 100%; clip-path: var(--rafel-rondom); }
+.verhaal__tekst { display: flex; flex-direction: column; gap: 18px; }
+.verhaal__tekst .bovenkop { color: var(--zand); }
+.verhaal__tekst h2 { font-weight: 900; font-size: clamp(44px, 6vw, 72px); line-height: 0.95; }
+.verhaal__tekst p { max-width: 640px; }
+.verhaal__citaat { margin: 8px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.35); display: flex; flex-direction: column; gap: 6px; }
+.verhaal__citaat p { font-family: var(--font-inleiding); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; }
+.verhaal__citaat cite { font-style: normal; font-family: var(--font-streamer); font-size: 20px; color: var(--zand); }
+
+/* Productpagina */
+.terug-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--tekst); font-weight: 600; }
+.productpagina { padding-top: clamp(16px, 3vw, 32px); padding-bottom: var(--sectie); display: flex; flex-direction: column; gap: 16px; }
+.productpagina__inhoud { display: grid; grid-template-columns: 1fr; gap: 32px 56px; align-items: start; }
+@media (min-width: 900px) {
+  .productpagina__inhoud { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+.galerij { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 900px) {
+  .galerij { flex-direction: row-reverse; align-items: flex-start; }
+}
+.galerij__groot { position: relative; flex: 1; min-width: 0; background: var(--zand-licht); clip-path: var(--rafel-rondom); }
+.galerij__groot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.galerij__duimen { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+@media (min-width: 900px) {
+  .galerij__duimen { flex-direction: column; width: 88px; flex: none; }
+}
+.galerij__duim { display: block; width: 80px; padding: 0; border: 3px solid transparent; border-radius: var(--rond); background: var(--zand-licht); cursor: pointer; }
+.galerij__duim img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.galerij__duim[aria-pressed="true"] { border-color: var(--groen-donker); }
+.galerij__duim:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+.productpagina__tekst { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.productpagina__tekst .bovenkop { color: var(--rood); }
+.productpagina__tekst h1 { font-weight: 900; font-size: clamp(44px, 6vw, 72px); line-height: 0.95; }
+.productpagina__prijs { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; font-size: 36px; color: var(--groen-donker); }
+.productpagina__tip { padding: 8px 14px; background: var(--salie-licht); border-radius: var(--rond); font-weight: 600; font-size: 16px; }
+
+/* Winkelmand en afrekenen */
+.mandpagina { padding-top: clamp(16px, 3vw, 32px); padding-bottom: var(--sectie); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mandpagina > .bovenkop { color: var(--rood); }
+.mandpagina h1 { font-weight: 900; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; margin-bottom: 24px; }
+.mand-leeg { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; background: var(--wit); border-radius: var(--rond); }
+.mand-leeg[hidden], .mand[hidden] { display: none; }
+.mand-leeg h2 { font-size: 32px; font-weight: 900; }
+.mand { width: 100%; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+@media (min-width: 1000px) {
+  .mand { grid-template-columns: minmax(0, 1fr) 360px; }
+  .overzicht { position: sticky; top: 112px; }
+}
+.mand__links { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.mandregels { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.mandregel { display: flex; gap: 16px; padding: 16px; background: var(--wit); border-radius: var(--rond); }
+.mandregel__foto { flex: none; width: 96px; background: var(--zand-licht); }
+.mandregel__foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.mandregel__tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.mandregel__kop { display: flex; justify-content: space-between; gap: 12px; }
+.mandregel__kop strong { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; font-size: 22px; white-space: nowrap; }
+.mandregel__naam { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 700; font-size: 22px; line-height: 1.2; text-transform: none; letter-spacing: 0; }
+.mandregel__detail { font-size: 15px; color: var(--tekst-gedempt); }
+.mandregel__onder { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.mandregel .teller { gap: 6px; }
+.mandregel .teller__knop { width: 44px; height: 44px; font-size: 20px; }
+.mandregel__aantal { min-width: 28px; text-align: center; font-weight: 700; }
+.mandregel__stuk { font-size: 15px; color: var(--tekst-gedempt); }
+.mandregel__weg { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--tekst-gedempt); text-decoration: underline; cursor: pointer; }
+.mandregel__weg:hover { color: var(--rood); }
+.mand__formulier { background: var(--wit); border-radius: var(--rond); padding: clamp(20px, 4vw, 36px); }
+.mand__formulier h2 { font-size: clamp(30px, 3.5vw, 40px); }
+.overzicht { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--groen-vlak); color: var(--wit); }
+.overzicht h2 { font-weight: 900; font-size: 36px; line-height: 1; margin-bottom: 8px; }
+.overzicht__regel { display: flex; justify-content: space-between; gap: 16px; }
+.overzicht__totaal { margin-top: 4px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.35); align-items: baseline; }
+.overzicht__totaal strong { font-family: var(--font-kop); font-stretch: var(--kop-breedte); font-weight: 900; font-size: 36px; }
+.overzicht .knop { margin-top: 8px; width: 100%; }
+.overzicht .knop:disabled { opacity: 0.6; cursor: not-allowed; }
+.keuzes--levering { gap: 10px; }
+.keuze--blok { flex: 1 1 200px; }
+.keuze--blok > span { width: 100%; justify-content: space-between; gap: 12px; }
+.keuze__prijs { font-size: 16px; font-weight: 400; }
+.velden[hidden] { display: none; }
+@media (max-width: 560px) {
+  .mandregel { padding: 12px; gap: 12px; }
+  .mandregel__foto { width: 72px; }
+  .mandregel__kop { flex-direction: column; gap: 2px; }
+  .mandregel__naam, .mandregel__kop strong { font-size: 19px; }
+  .mandregel__stuk { display: none; }
+}
+
+.winkel-bedankt { max-width: 760px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: var(--sectie); }
+.winkel-bedankt h1 { font-weight: 900; font-size: clamp(40px, 6vw, 64px); line-height: 1; }
+.winkel-bedankt .bovenkop { color: var(--rood); }

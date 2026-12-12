@@ -2,7 +2,7 @@
 
 Stand 12 december 2026. De site gaat eerst online **zonder online betalen**: alle informatie, prijzen, voorwaarden en contactgegevens staan erop, maar er is nog geen bestel- of geefformulier. Bezoekers zien "binnenkort". Zodra Mollie live is, zet je één schakelaar om (besluit 80). Het workers.dev-adres blijft de testsite, mét formulieren.
 
-## Save the date (besluit 82)
+## Save the date (besluit 83)
 
 Zolang **"Volledige site op jongerenzang.nl"** (bewerkscherm, Instellingen site) uit staat, toont jongerenzang.nl alleen een save the date: titel, thema, datum, tijd, kerk, de tekst "Tekst op de save the date" en een knop naar Instagram. Geen menu, geen musici, geen tickets. De bestelpagina, de Sterrenavond en de Ontmoetingsreis worden op jongerenzang.nl niet gebouwd. Wel blijven `/beheer/`, `/scan/`, `/welkom/`, `/tickets/mijn/` en de bedankpagina's werken.
 
@@ -15,6 +15,7 @@ In het bewerkscherm onder **Instellingen site**. Uit (nu):
 - De ticketknoppen van de Jongerenzang gaan naar het ticketblok op de homepage, met de tekst "De ticketverkoop start binnenkort" (Tickets → "Tekst zolang de verkoop nog dicht is").
 - `/tickets/` toont geen formulier, alleen die tekst en een knop naar Instagram.
 - `/sterrenavond/` en de sponsorpagina's van de Ontmoetingsreis tonen de "Tekst zolang online betalen uit staat".
+- De webwinkel (`/winkel/`) is te zien, maar zonder knoppen "In mandje" en zonder afrekenen. Bestellen kan pas als ook **Webwinkel staat open** aan staat (docs/winkel.md).
 
 Aan: alles werkt weer zoals op de testsite, voor zover "Ticketverkoop is open" (Jongerenzang) en "Bestelformulier tonen" (Sterrenavond) ook aan staan.
 
@@ -57,11 +58,12 @@ Er komen twee sites uit dezelfde repository (besluit 80):
 
 1. In het bestaande Mollie-account van Bonisa een **websiteprofiel voor jongerenzang.nl** aanmaken, met iDEAL (besluit 39). Mollie bekijkt daarvoor de site: die moet dan online staan op jongerenzang.nl (stap 1.4), met prijzen, voorwaarden en contactgegevens. Dat staat er.
 2. Voor de giften van de Ontmoetingsreis: hetzelfde profiel gebruiken of een eigen profiel; overleg met Hugo.
-3. De **live API-sleutels** (`live_...`) veilig aan Hugo geven, of zelf in Supabase zetten. Nooit per gewone mail of in de repository.
+3. Voor de webwinkel: een extra **saldo** met de bankrekening van de BYC en een eigen **websiteprofiel** dat daaraan gekoppeld is (besluit 84, docs/winkel.md §5).
+4. De **live API-sleutels** (`live_...`) veilig aan Hugo geven, of zelf in Supabase zetten. Nooit per gewone mail of in de repository.
 
 ### 3. Hugo, na Mollie
 
-1. In Supabase de sleutels vervangen: `MOLLIE_API_KEY=live_...` (tickets) en `MOLLIE_GIFTEN_API_KEY=live_...` (giften).
+1. In Supabase de sleutels vervangen: `MOLLIE_API_KEY=live_...` (tickets), `MOLLIE_GIFTEN_API_KEY=live_...` (giften) en `MOLLIE_WINKEL_API_KEY=live_...` (webwinkel).
 2. Eén echte bestelling van € 4,50 doen en terugbetalen in Mollie (ticketsysteem.md §5).
 3. `SITE_URL` en de Site URL bij Authentication op `https://jongerenzang.nl` zetten (stap 1.5).
 4. Op `/beheer/` het aantal plaatsen goedzetten en de verkoop open laten of op de startdatum zetten.

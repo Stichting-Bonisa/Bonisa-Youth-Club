@@ -47,6 +47,13 @@
       {%- endif %}
       {%- if saveTheDate and not eenvoudigeKop %}
       {#- Save the date (besluit 82): no menu, the other sections are not on the site yet. #}
+      {%- elif winkelKop %}
+      {#- Webwinkel (docs/winkel.md): links within the shop and the shopping cart; winkel.js fills in the number. #}
+      <nav class="winkelmenu" aria-label="Webwinkel">
+        <a class="winkelmenu__link" href="/winkel/#collectie">Collectie</a>
+        <a class="winkelmenu__link" href="/winkel/#verhaal">Ons verhaal</a>
+        <a class="mandje-knop" href="/winkel/mandje/">Mandje <span class="mandje-knop__aantal" data-mandteller>0</span><span class="visueel-verborgen"> producten</span></a>
+      </nav>
       {%- elif eenvoudigeKop %}
       <a class="terug" href="{{ terug.link if terug else '/' }}">{{ terug.tekst if terug else "← Terug naar de site" }}</a>
       {%- else %}

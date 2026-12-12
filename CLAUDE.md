@@ -22,6 +22,7 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 8. `docs/controles.md`: de automatische controles bij elke wijziging en de GitHub-instellingen
 9. `docs/sterrenavond.md`: de Sterrenavond, een tweede evenement met tickets op deze site
 10. `docs/livegang.md`: online zonder betalen, en wat er nog moet tot Mollie live is
+11. `docs/winkel.md`: de webwinkel Kingfisher (shirts, sokken, notitieboekjes)
 
 ## Techniek
 
@@ -44,6 +45,7 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 - `npm run start:giften`: testversie mét de geefpagina's (`/geven/`, voor bonisa.nl)
 - `npm run test:giften`: alle tests van de giften (niet tegelijk met `test:tickets`)
 - `npm run test:formulieren`: alle tests van de formulieren van bonisa.nl (ook los draaien)
+- `npm run test:winkel`: alle tests van de webwinkel (ook los draaien)
 - `npm run controle`: bouwt de site en controleert de harde regels en sleutels, zoals GitHub bij elke wijziging doet (`docs/controles.md`)
 
 ## Harde regels
@@ -79,4 +81,5 @@ Tijdens de bouw: lokaal en met testaccounts (Mollie-testmodus). Accounts op naam
 - 5 december: de sponsorpagina's van de Ontmoetingsreis staan tijdelijk op jongerenzang.nl (besluit 79): grote foto bovenaan, foto's van het werk, zoeken op naam, deelnemers Adrienne, Annemarie en Hugo.
 - 12 december: klaar om live te gaan **zonder online betalen** (besluit 80, `docs/livegang.md`): schakelaar "Online betalen staat aan" in `site.json` verbergt alle bestel- en geefformulieren. Aanzetten zodra Mollie live is. jongerenzang.nl wordt een tweede Worker (`--env live`); workers.dev blijft de testsite (`TESTSITE=aan`). jongerenzang.nl toont eerst alleen een save the date (besluit 82, schakelaar "Volledige site op jongerenzang.nl").
 - 12 december: teksten van de ticketmail per evenement aanpasbaar op `/beheer/`, logo's in de mail, en de knop "Herinnering met tickets versturen" (besluit 81, `docs/ticketsysteem.md` §6).
+- 12 december: webwinkel Kingfisher op `/winkel/` (besluit 83, `docs/winkel.md`): shirts, sokken en notitieboekjes, afhalen of verzenden, eigen Mollie-profiel met het saldo van de BYC (besluit 84). Bestellen alleen als "Webwinkel staat open" én online betalen aan staan. Zolang jongerenzang.nl een save the date is, staat de winkel alleen op de testsite (`WINKEL=aan` voor de controles).
 - Nog niets op jongerenzang.nl zelf. Volgende stap: online zetten in Hugo's accounts (besluit 38); vanaf 25 november de voorkant van bonisa.nl.

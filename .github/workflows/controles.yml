@@ -2,7 +2,7 @@
 # wijzigingen van kantoor via Pages CMS). Uitleg: docs/controles.md
 #
 # Job "site": bouwt de site, controleert de harde regels en test in een browser.
-# Job "achterkant": tests van tickets, giften en formulieren tegen een lokale
+# Job "achterkant": tests van tickets, giften, formulieren en webwinkel tegen een lokale
 # Supabase. Alleen als er iets aan de achterkant veranderde; anders slaagt hij
 # meteen (zodat hij als verplichte check kan blijven staan).
 name: Controles
@@ -47,6 +47,7 @@ jobs:
         env:
           BETALEN: aan
           VOLLEDIGE_SITE: aan
+          WINKEL: aan
         run: |
           rm -rf _site
           npx eleventy --quiet
@@ -109,6 +110,9 @@ jobs:
       - name: Tests formulieren
         if: steps.wijziging.outputs.testen == 'ja'
         run: npm run test:formulieren
+      - name: Tests webwinkel
+        if: steps.wijziging.outputs.testen == 'ja'
+        run: npm run test:winkel
       - name: Logboek van de functies bij een fout
         if: failure()
         run: cat functies.log || true

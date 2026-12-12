@@ -77,11 +77,12 @@ export default function (eleventyConfig) {
   // Save the date (besluit 82): on jongerenzang.nl only the homepage (as a
   // save the date) and the pages needed to run things (beheer, scan, welkom,
   // tickets/mijn, thank-you pages). Ordering, Sterrenavond and Ontmoetingsreis
-  // stay on the test site until the full site is switched on.
+  // and the webshop stay on the test site until the full site is switched on.
   if (saveTheDate()) {
     eleventyConfig.ignores.add("site/tickets/index.njk");
     eleventyConfig.ignores.add("site/sterrenavond/**");
     eleventyConfig.ignores.add("site/ontmoetingsreis/**");
+    eleventyConfig.ignores.add("site/winkel/**");
   }
 
   if (process.env.GIFTEN_PAGINAS !== "aan") {

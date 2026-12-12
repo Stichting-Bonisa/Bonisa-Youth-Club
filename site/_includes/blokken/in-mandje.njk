@@ -1,0 +1,24 @@
+{#- Knop "In mandje" met maatkeuze, voor één product (p). Gebruikt op /winkel/ en op de productpagina.
+    groot: maatknoppen in plaats van een keuzelijst (productpagina). winkel.js doet de rest. -#}
+<form class="in-mandje{% if groot %} in-mandje--groot{% endif %}" data-kopen data-product="{{ p.slug }}">
+  {%- if p.maten.length %}
+  {%- if groot %}
+  <fieldset class="keuzes keuzes--maten">
+    <legend>Maat</legend>
+    {%- for m in p.maten %}
+    <label class="keuze"><input type="radio" name="maat" value="{{ m.naam }}" required{% if m.uitverkocht %} disabled{% endif %}><span>{{ m.naam }}{% if m.uitverkocht %}<span class="visueel-verborgen"> (uitverkocht)</span>{% endif %}</span></label>
+    {%- endfor %}
+  </fieldset>
+  {%- else %}
+  <label class="visueel-verborgen" for="{{ formulierId }}-maat">Maat voor {{ p.naam }}</label>
+  <select class="in-mandje__maat" id="{{ formulierId }}-maat" name="maat" required>
+    <option value="">Maat</option>
+    {%- for m in p.maten %}
+    <option value="{{ m.naam }}"{% if m.uitverkocht %} disabled{% endif %}>{{ m.naam }}{% if m.uitverkocht %} (uitverkocht){% endif %}</option>
+    {%- endfor %}
+  </select>
+  {%- endif %}
+  {%- endif %}
+  <button type="submit" class="knop knop--oranje{% if not groot %} knop--klein{% endif %}">In mandje<span class="visueel-verborgen">: {{ p.naam }}</span></button>
+  <p class="in-mandje__status" role="status" aria-live="polite"></p>
+</form>

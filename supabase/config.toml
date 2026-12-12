@@ -457,3 +457,12 @@ verify_jwt = false
 
 [functions.formulier]
 verify_jwt = false
+
+[functions.winkel-bestelling]
+verify_jwt = false
+
+[functions.winkel-webhook]
+verify_jwt = false
+
+[functions.winkelinfo]
+verify_jwt = false

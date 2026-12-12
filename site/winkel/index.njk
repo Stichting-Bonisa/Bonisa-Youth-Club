@@ -1,0 +1,90 @@
+---
+permalink: /winkel/
+eleventyComputed:
+  titel: "Kingfisher · Webwinkel van de Bonisa Youth Club"
+  beschrijving: "{{ winkel.tekst }}"
+---
+{#- Webwinkel van de BYC (docs/winkel.md): Kingfisher-shirts en notitieboekjes.
+    Teksten en producten: site/_data/winkel.json (bewerkscherm → Webwinkel).
+    Knoppen "In mandje" alleen als de winkel open is én online betalen aan staat. -#}
+{%- set w = winkel %}
+<section class="winkel-hero" aria-labelledby="winkel-titel">
+  <div class="container winkel-hero__inhoud">
+    <div class="winkel-hero__tekst">
+      <div class="winkel-hero__merk">
+        <img src="/assets/img/kingfisher-logo.png" alt="Logo Kingfisher: een ijsvogel met een kroon" sizes="96px">
+        <span class="bovenkop">{{ w.label }}</span>
+      </div>
+      <h1 id="winkel-titel">{{ w.titel }}</h1>
+      <p class="winkel-hero__intro">{{ w.tekst }}</p>
+      <div class="knoppen">
+        <a class="knop knop--oranje" href="#collectie">Bekijk de collectie</a>
+        <a class="knop knop--wit" href="#verhaal">Ons verhaal</a>
+      </div>
+      {%- if not webwinkel.kopen %}
+      <p class="winkel-hero__binnenkort"><strong>{{ betalen.tekst if webwinkel.open else "Online bestellen kan binnenkort." }}</strong></p>
+      {%- endif %}
+    </div>
+    <div class="winkel-hero__foto">
+      <img src="{{ w.heroFoto }}" alt="{{ w.heroAlt }}" sizes="(min-width: 900px) 440px, 80vw" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="collectie" id="collectie" aria-labelledby="collectie-titel">
+  <div class="container sectie-inhoud">
+    <div class="collectie__kop">
+      <div>
+        <span class="bovenkop">{{ w.collectieLabel }}</span>
+        <h2 id="collectie-titel">{{ w.collectieTitel }}</h2>
+      </div>
+      <p class="tekst-gedempt">{{ w.collectieTekst }}</p>
+    </div>
+    <div class="filters" role="group" aria-label="Toon" data-filters hidden>
+      <button type="button" class="filter" aria-pressed="true" data-filter="">Alles</button>
+      <button type="button" class="filter" aria-pressed="false" data-filter="shirt">Shirts</button>
+      <button type="button" class="filter" aria-pressed="false" data-filter="sokken">Sokken</button>
+      <button type="button" class="filter" aria-pressed="false" data-filter="notitieboekje">Notitieboekjes</button>
+    </div>
+    <ul class="producten" aria-label="Producten">
+      {%- for p in webwinkel.producten %}
+      <li class="product product--{{ p.soort or 'overig' }}{% if p.uitverkocht %} product--uitverkocht{% endif %}" data-soort="{{ p.soort }}">
+        <a class="product__foto" href="/winkel/{{ p.slug }}/" tabindex="-1" aria-hidden="true">
+          <img src="{{ p.foto }}" alt="" sizes="(min-width: 1080px) 290px, 50vw">
+          {%- if p.uitverkocht %}<span class="product__label">Uitverkocht</span>{% endif %}
+        </a>
+        <div class="product__tekst">
+          <div class="product__regel">
+            <h3 class="product__naam"><a href="/winkel/{{ p.slug }}/">{{ p.naam }}</a></h3>
+            <strong class="product__prijs">{{ p.prijs | euro }}</strong>
+          </div>
+          <p class="product__detail">{{ p.detail }}</p>
+          {%- if webwinkel.kopen and not p.uitverkocht %}
+          {% set formulierId = "kopen-" + p.slug %}
+          {% include "blokken/in-mandje.njk" %}
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="verhaal" id="verhaal" aria-labelledby="verhaal-titel">
+  <div class="container verhaal__inhoud">
+    <div class="verhaal__foto">
+      <img src="{{ w.verhaal.foto }}" alt="{{ w.verhaal.alt }}" sizes="(min-width: 900px) 480px, 90vw">
+    </div>
+    <div class="verhaal__tekst">
+      <span class="bovenkop">{{ w.verhaal.label }}</span>
+      <h2 id="verhaal-titel">{{ w.verhaal.titel }}</h2>
+      {{ w.verhaal.tekst | renderContent("md") | safe }}
+      {%- for t in w.verhaal.teksten %}
+      <blockquote class="verhaal__citaat">
+        <p>‘{{ t.tekst }}’</p>
+        <cite>{{ t.verwijzing }}</cite>
+      </blockquote>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

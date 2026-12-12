@@ -1,0 +1,94 @@
+---
+permalink: /winkel/mandje/
+titel: "Winkelmand · Kingfisher · Bonisa Youth Club"
+verborgen: true
+---
+{#- Winkelmand en afrekenen. Alles wat hier staat komt uit de winkelmand in deze browser
+    (winkel.js). De prijzen zijn alleen ter info: winkel-bestelling rekent zelf. -#}
+<div class="container mandpagina" id="mandpagina" data-functies="{{ ticketsysteem.functiesUrl }}"
+  data-verzendkosten-cent="{{ webwinkel.verzendkosten_cent }}" data-gratis-vanaf-cent="{{ webwinkel.gratis_verzenden_vanaf_cent }}">
+  <a class="terug-link" href="/winkel/#collectie">← Terug naar de collectie</a>
+  <span class="bovenkop">Je bestelling</span>
+  <h1>Winkelmand.</h1>
+
+  {#- Products for the cart (name, price, photo). Hidden; winkel.js copies from here. #}
+  <ul hidden data-productinfo>
+    {%- for p in webwinkel.producten %}
+    <li data-product="{{ p.slug }}" data-naam="{{ p.naam }}" data-detail="{{ p.detail }}" data-prijs-cent="{{ p.prijs_cent }}"><img src="{{ p.foto }}" alt="" sizes="96px"></li>
+    {%- endfor %}
+  </ul>
+
+  <noscript><p class="winkel-hero__binnenkort"><strong>Zet JavaScript aan om je winkelmand te zien en te bestellen.</strong></p></noscript>
+
+  <div class="mand-leeg" data-leeg hidden>
+    <h2>Je mandje is nog leeg.</h2>
+    <p class="tekst-gedempt">Kies iets uit de collectie en leg het in je mandje.</p>
+    <a class="knop knop--oranje" href="/winkel/#collectie">Bekijk de collectie</a>
+  </div>
+
+  {%- if not webwinkel.kopen %}
+  <p class="winkel-hero__binnenkort"><strong>{{ betalen.tekst if webwinkel.open else "Online bestellen kan binnenkort." }}</strong></p>
+  {%- else %}
+  <div class="mand" data-mand hidden>
+    <div class="mand__links">
+      <ul class="mandregels" aria-label="Producten in je winkelmand" data-regels></ul>
+
+      <form id="winkelformulier" class="formulier mand__formulier" novalidate>
+        <div class="formulier__kop">
+          <h2>Je gegevens</h2>
+          <p class="tekst-gedempt">Velden met * zijn verplicht.</p>
+        </div>
+        <div class="melding" id="melding" role="alert" hidden></div>
+
+        {#- Spamval: mensen zien dit veld niet, robots vullen het in. #}
+        <div class="visueel-verborgen" aria-hidden="true">
+          <label for="website">Laat dit veld leeg</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="velden">
+          <div class="veld"><label for="voornaam">Voornaam *</label><input id="voornaam" name="voornaam" type="text" required maxlength="100" autocomplete="given-name"></div>
+          <div class="veld"><label for="achternaam">Achternaam *</label><input id="achternaam" name="achternaam" type="text" required maxlength="100" autocomplete="family-name"></div>
+          <div class="veld"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+          <div class="veld"><label for="telefoon">Telefoonnummer</label><input id="telefoon" name="telefoon" type="tel" maxlength="30" autocomplete="tel"></div>
+        </div>
+
+        <fieldset class="keuzes keuzes--levering">
+          <legend>Hoe wil je het ontvangen? *</legend>
+          <label class="keuze keuze--blok"><input type="radio" name="levering" value="afhalen" required checked><span><strong>Afhalen</strong> <small class="keuze__prijs">gratis</small></span></label>
+          {%- if webwinkel.verzenden %}
+          <label class="keuze keuze--blok"><input type="radio" name="levering" value="verzenden"><span><strong>Verzenden</strong> <small class="keuze__prijs">{{ (webwinkel.verzendkosten_cent / 100) | euro }}</small></span></label>
+          {%- endif %}
+        </fieldset>
+        <p class="klein tekst-gedempt" data-uitleg="afhalen">{{ winkel.afhaaltekst }}</p>
+        <p class="klein tekst-gedempt" data-uitleg="verzenden" hidden>{{ winkel.verzendtekst }}</p>
+
+        <div class="velden" data-adres hidden>
+          <div class="veld"><label for="straat">Straat *</label><input id="straat" name="straat" type="text" maxlength="120" autocomplete="address-line1"></div>
+          <div class="veld"><label for="huisnummer">Huisnummer *</label><input id="huisnummer" name="huisnummer" type="text" maxlength="20" autocomplete="address-line2"></div>
+          <div class="veld"><label for="postcode">Postcode *</label><input id="postcode" name="postcode" type="text" maxlength="7" autocomplete="postal-code" pattern="[1-9][0-9]{3} ?[A-Za-z]{2}"></div>
+          <div class="veld"><label for="plaats">Plaats *</label><input id="plaats" name="plaats" type="text" maxlength="100" autocomplete="address-level2"></div>
+        </div>
+
+        <div class="velden velden--breed">
+          <div class="veld"><label for="opmerking">Opmerking</label><textarea id="opmerking" name="opmerking" rows="2" maxlength="500"></textarea></div>
+        </div>
+
+        <label class="vinkje" for="akkoord">
+          <input id="akkoord" name="akkoord" type="checkbox" required>
+          <span>Ik ga akkoord met de <a href="{{ stichting.documenten.voorwaarden }}">algemene voorwaarden</a> en de <a href="{{ stichting.documenten.privacy }}">privacyverklaring</a>. *</span>
+        </label>
+      </form>
+    </div>
+
+    <aside class="overzicht" aria-labelledby="overzicht-titel">
+      <h2 id="overzicht-titel">Overzicht</h2>
+      <div class="overzicht__regel"><span>Producten</span><strong data-subtotaal></strong></div>
+      <div class="overzicht__regel"><span>Verzending</span><strong data-verzendkosten></strong></div>
+      <div class="overzicht__regel overzicht__totaal"><span>Totaal</span><strong data-totaal aria-live="polite"></strong></div>
+      <button type="submit" form="winkelformulier" class="knop knop--oranje knop--groot" id="bestelknop">Betalen</button>
+      <p class="klein">Je betaalt met iDEAL op de beveiligde pagina van Mollie. Daarna krijg je een bevestiging per e-mail.</p>
+    </aside>
+  </div>
+  {%- endif %}
+</div>

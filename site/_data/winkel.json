@@ -1,0 +1,349 @@
+{
+  "open": false,
+  "label": "Kingfisher · Bonisa Youth Club",
+  "titel": "Walk by faith.",
+  "tekst": "Kingfisher is de kledinglijn van de Bonisa Youth Club: shirts en sokken met een boodschap. Samen met de notitieboekjes van Bonisa vind je ze hier. Met elke aankoop steun je het werk van Bonisa.",
+  "heroFoto": "/assets/img/winkel/wereld-blauw-joas-voor.jpg",
+  "heroAlt": "Joas in het lichtblauwe wereldshirt van Kingfisher wijst naar de camera",
+  "collectieLabel": "Kingfisher",
+  "collectieTitel": "De collectie.",
+  "collectieTekst": "Kies je maat en leg het in je mandje. Ophalen in Lisse of laten opsturen kan allebei.",
+  "verhaal": {
+    "label": "Ons verhaal",
+    "titel": "Kingfisher.",
+    "foto": "/assets/img/winkel/schilderij-ijsvogel.jpg",
+    "alt": "Schilderij van een ijsvogel op een kruispaal in het water",
+    "tekst": "Kingfisher is Engels voor ijsvogel. De naam komt van een schilderij dat in het kantoor van Stichting Bonisa hangt: een ijsvogel op een paal in het water, klaar om met grote precisie een vis te vangen.\n\nIn de naam zit ook een diepere betekenis. Kingfisher bestaat uit twee woorden: King en Fisher. Het verwijst naar Jezus Christus als Koning, en naar Zijn opdracht om mensen te bereiken voor Zijn Koninkrijk.\n\nDaarom draagt de ijsvogel in ons logo een kroon. Zo is Kingfisher meer dan kleding: een herinnering aan die roeping, en een uitnodiging om te leven als getuige van de Koning.",
+    "teksten": [
+      {
+        "tekst": "Kom, volg Mij, en Ik zal u vissers van mensen maken.",
+        "verwijzing": "Mattheüs 4:19"
+      },
+      {
+        "tekst": "Want de Zoon des mensen is gekomen om te zoeken en zalig te maken wat verloren is.",
+        "verwijzing": "Lukas 19:10"
+      },
+      {
+        "tekst": "Ga dan heen, maak alle volken tot Mijn discipelen.",
+        "verwijzing": "Mattheüs 28:19"
+      }
+    ]
+  },
+  "verzenden": true,
+  "verzendkosten": 4.95,
+  "gratisVerzendenVanaf": 0,
+  "afhaaltekst": "Ophalen kan bij het kantoor van Stichting Bonisa, Grachtweg 20 in Lisse. We mailen je zodra je bestelling klaarligt.",
+  "verzendtekst": "We versturen alleen binnen Nederland. Meestal gaat je bestelling binnen een week op de post.",
+  "producten": [
+    {
+      "slug": "wereld-blauw",
+      "zichtbaar": true,
+      "soort": "shirt",
+      "naam": "Wereldblauw shirt",
+      "detail": "Lichtblauw · uniseks",
+      "omschrijving": "Lichtblauw shirt met de ijsvogel van Kingfisher op de borst. Op de rug een wereldbol met de tekst Praise the Lord.",
+      "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
+      "prijs": 28.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "XS",
+          "uitverkocht": false
+        },
+        {
+          "naam": "S",
+          "uitverkocht": false
+        },
+        {
+          "naam": "M",
+          "uitverkocht": false
+        },
+        {
+          "naam": "L",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/wereld-blauw.jpg",
+      "alt": "Nora in het lichtblauwe shirt met het Kingfisher-vogeltje op de borst",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/wereld-blauw.jpg",
+          "alt": "Voorkant van het lichtblauwe shirt met het Kingfisher-vogeltje"
+        },
+        {
+          "foto": "/assets/img/winkel/wereld-blauw-4.jpg",
+          "alt": "Rugkant van het lichtblauwe shirt met een wereldbol en Praise the Lord"
+        },
+        {
+          "foto": "/assets/img/winkel/wereld-blauw-3.jpg",
+          "alt": "Het lichtblauwe shirt van opzij"
+        },
+        {
+          "foto": "/assets/img/winkel/wereld-blauw-2.jpg",
+          "alt": "Rugkant van het lichtblauwe shirt, gedragen door Nora"
+        }
+      ]
+    },
+    {
+      "slug": "wereld-wit",
+      "zichtbaar": true,
+      "soort": "shirt",
+      "naam": "Wereldwit shirt",
+      "detail": "Wit · uniseks",
+      "omschrijving": "Wit shirt met de ijsvogel van Kingfisher op de borst. Op de rug een wereldbol met de tekst Praise the Lord.",
+      "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
+      "prijs": 28.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "XS",
+          "uitverkocht": false
+        },
+        {
+          "naam": "S",
+          "uitverkocht": false
+        },
+        {
+          "naam": "M",
+          "uitverkocht": false
+        },
+        {
+          "naam": "L",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/wereld-wit.jpg",
+      "alt": "Nora in het witte shirt met het Kingfisher-vogeltje op de borst",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/wereld-wit.jpg",
+          "alt": "Voorkant van het witte wereldshirt"
+        },
+        {
+          "foto": "/assets/img/winkel/wereld-wit-3.jpg",
+          "alt": "Rugkant van het witte shirt met een wereldbol en Praise the Lord"
+        },
+        {
+          "foto": "/assets/img/winkel/wereld-wit-2.jpg",
+          "alt": "Joas in het witte wereldshirt"
+        }
+      ]
+    },
+    {
+      "slug": "kruis-groen",
+      "zichtbaar": true,
+      "soort": "shirt",
+      "naam": "Kruisgroen shirt",
+      "detail": "Olijfgroen · uniseks",
+      "omschrijving": "Olijfgroen shirt met de ijsvogel van Kingfisher op de borst. Op de rug vormen de woorden Walk by faith, not by sight een kruis.",
+      "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
+      "prijs": 28.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "XS",
+          "uitverkocht": false
+        },
+        {
+          "naam": "S",
+          "uitverkocht": false
+        },
+        {
+          "naam": "M",
+          "uitverkocht": false
+        },
+        {
+          "naam": "L",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/kruis-groen.jpg",
+      "alt": "Nora in het olijfgroene shirt met het Kingfisher-vogeltje op de borst",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/kruis-groen.jpg",
+          "alt": "Voorkant van het olijfgroene shirt"
+        },
+        {
+          "foto": "/assets/img/winkel/kruis-groen-4.jpg",
+          "alt": "Rugkant van het olijfgroene shirt met een kruis van de woorden Walk by faith, not by sight"
+        },
+        {
+          "foto": "/assets/img/winkel/kruis-groen-3.jpg",
+          "alt": "Joas in het olijfgroene shirt"
+        },
+        {
+          "foto": "/assets/img/winkel/kruis-groen-2.jpg",
+          "alt": "Rugkant van het olijfgroene shirt, gedragen door Nora"
+        }
+      ]
+    },
+    {
+      "slug": "kruis-wit",
+      "zichtbaar": true,
+      "soort": "shirt",
+      "naam": "Kruiswit shirt",
+      "detail": "Wit · uniseks",
+      "omschrijving": "Wit shirt met de ijsvogel van Kingfisher op de borst. Op de rug vormen de woorden Walk by faith, not by sight een kruis.",
+      "maattip": "Valt ruim. Twijfel je? Kies dan een maat kleiner.",
+      "prijs": 28.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "XS",
+          "uitverkocht": false
+        },
+        {
+          "naam": "S",
+          "uitverkocht": false
+        },
+        {
+          "naam": "M",
+          "uitverkocht": false
+        },
+        {
+          "naam": "L",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/kruis-wit.jpg",
+      "alt": "Nora in het witte shirt met het Kingfisher-vogeltje op de borst",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/kruis-wit.jpg",
+          "alt": "Voorkant van het witte kruisshirt"
+        },
+        {
+          "foto": "/assets/img/winkel/kruis-wit-3.jpg",
+          "alt": "Rugkant van het witte shirt met een kruis van de woorden Walk by faith, not by sight"
+        },
+        {
+          "foto": "/assets/img/winkel/kruis-wit-2.jpg",
+          "alt": "Joas in het witte kruisshirt"
+        }
+      ]
+    },
+    {
+      "slug": "sokken-wit",
+      "zichtbaar": true,
+      "soort": "sokken",
+      "naam": "Sokken wit",
+      "detail": "Wit · per paar",
+      "omschrijving": "Witte sportsokken met de ijsvogel van Kingfisher op de zijkant en de naam Kingfisher onder de zool.",
+      "maattip": "",
+      "prijs": 12.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "36–40",
+          "uitverkocht": false
+        },
+        {
+          "naam": "41–46",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/sokken-wit.jpg",
+      "alt": "Witte sok met de ijsvogel met kroon op de zijkant",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/sokken-wit-zool.jpg",
+          "alt": "Onderkant van de witte sok met de naam Kingfisher"
+        }
+      ]
+    },
+    {
+      "slug": "sokken-vissen-broden",
+      "zichtbaar": true,
+      "soort": "sokken",
+      "naam": "Sokken vissen en broden",
+      "detail": "Lichtblauw en groen · per paar",
+      "omschrijving": "Lichtblauwe sokken vol vissen en broden, met een groene boord, hiel en teen. Onder de zool staat Kingfisher. Een knipoog naar de vijf broden en twee vissen.",
+      "maattip": "",
+      "prijs": 12.5,
+      "uitverkocht": false,
+      "maten": [
+        {
+          "naam": "36–40",
+          "uitverkocht": false
+        },
+        {
+          "naam": "41–46",
+          "uitverkocht": false
+        }
+      ],
+      "foto": "/assets/img/winkel/sokken-blauw.jpg",
+      "alt": "Een paar lichtblauwe sokken met groene vissen en broden en een groene boord",
+      "fotos": [
+        {
+          "foto": "/assets/img/winkel/sokken-blauw-zool.jpg",
+          "alt": "Onderkant van de blauwe sokken met de naam Kingfisher"
+        },
+        {
+          "foto": "/assets/img/winkel/sokken-blauw-details.jpg",
+          "alt": "Overzicht van de blauwe sokken met details van het patroon, de naam en de boord"
+        }
+      ]
+    },
+    {
+      "slug": "notitieboekje-a5-volwassenen",
+      "zichtbaar": true,
+      "soort": "notitieboekje",
+      "naam": "Notitieboekje A5 · aquarel",
+      "detail": "A5 · Bonisa",
+      "omschrijving": "Notitieboekje op A5-formaat met een aquarel van een landschap en een Bijbeltekst op de kaft.",
+      "maattip": "",
+      "prijs": 7,
+      "uitverkocht": false,
+      "maten": [],
+      "foto": "/assets/img/notitieboekje-a5-volwassenen-aquarel.jpg",
+      "alt": "Notitieboekje met een aquarel van een landschap en een Bijbeltekst op de kaft",
+      "fotos": []
+    },
+    {
+      "slug": "notitieboekje-a5-jongeren",
+      "zichtbaar": true,
+      "soort": "notitieboekje",
+      "naam": "Notitieboekje A5 · tekst",
+      "detail": "A5 · Bonisa",
+      "omschrijving": "Notitieboekje op A5-formaat met op de kaft de tekst: So whether you eat or drink, do all to the glory of God.",
+      "maattip": "",
+      "prijs": 7,
+      "uitverkocht": false,
+      "maten": [],
+      "foto": "/assets/img/notitieboekje-a5-jongeren-engels.jpg",
+      "alt": "Bruin notitieboekje met de Engelse tekst So whether you eat or drink, do all to the glory of God",
+      "fotos": []
+    },
+    {
+      "slug": "notitieboekje-a6-kinderen",
+      "zichtbaar": true,
+      "soort": "notitieboekje",
+      "naam": "Notitieboekje A6 · panda",
+      "detail": "A6 · Bonisa",
+      "omschrijving": "Klein notitieboekje voor kinderen, met een getekende panda op de kaft.",
+      "maattip": "",
+      "prijs": 4,
+      "uitverkocht": false,
+      "maten": [],
+      "foto": "/assets/img/notitieboekje-a6-kinderen-panda.jpg",
+      "alt": "Notitieboekje met een getekende panda in een bamboestengel",
+      "fotos": []
+    },
+    {
+      "slug": "notitieboekje-a6-volwassenen",
+      "zichtbaar": true,
+      "soort": "notitieboekje",
+      "naam": "Notitieboekje A6 · bladeren",
+      "detail": "A6 · Bonisa",
+      "omschrijving": "Klein notitieboekje met bladeren en een Bijbeltekst op de kaft.",
+      "maattip": "",
+      "prijs": 4,
+      "uitverkocht": false,
+      "maten": [],
+      "foto": "/assets/img/notitieboekje-a6-volwassenen-bladeren.jpg",
+      "alt": "Notitieboekje met bladeren en een Bijbeltekst op de kaft",
+      "fotos": []
+    }
+  ]
+}

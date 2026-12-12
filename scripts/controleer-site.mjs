@@ -39,12 +39,14 @@ const verplicht = [
     "/tickets/index.html", "/sterrenavond/index.html", "/sterrenavond/bedankt/index.html",
     // Ontmoetingsreis: on jongerenzang.nl until bonisa.nl is online (besluit 79).
     "/ontmoetingsreis/index.html",
+    // Webshop Kingfisher (docs/winkel.md).
+    "/winkel/index.html", "/winkel/mandje/index.html", "/winkel/bedankt/index.html", "/winkel/producten.json",
   ]),
   ...(giften ? ["/geven/index.html", "/geven/stoppen/index.html"] : []),
 ];
 for (const p of verplicht) if (!aanwezig.has(p)) fout(p, "pagina ontbreekt");
 if (std) {
-  for (const p of ["/tickets/index.html", "/sterrenavond/index.html", "/ontmoetingsreis/index.html"]) {
+  for (const p of ["/tickets/index.html", "/sterrenavond/index.html", "/ontmoetingsreis/index.html", "/winkel/index.html"]) {
     if (aanwezig.has(p)) fout(p, "staat op de site terwijl alleen de save the date aan staat (saveTheDate.js)");
   }
   if (!/Save the date/.test(readFileSync(join(map, "index.html"), "utf8"))) fout("/index.html", "geen save the date (saveTheDate.js)");
@@ -113,6 +115,18 @@ for (const bestand of html) {
   }
 }
 
+// 2a. Webshop: every product in the published list has a price and a page.
+if (aanwezig.has("/winkel/producten.json")) {
+  const winkel = JSON.parse(readFileSync(join(map, "winkel", "producten.json"), "utf8"));
+  for (const p of winkel.producten ?? []) {
+    if (!Number.isInteger(p.prijs_cent) || p.prijs_cent < 1) fout("/winkel/producten.json", `${p.slug}: geen geldige prijs`);
+    if (!aanwezig.has(`/winkel/${p.slug}/index.html`)) fout(`/winkel/${p.slug}/`, "productpagina ontbreekt");
+  }
+  if (new Set((winkel.producten ?? []).map((p) => p.slug)).size !== (winkel.producten ?? []).length) {
+    fout("/winkel/producten.json", "twee producten met hetzelfde adres (slug)");
+  }
+}
+
 // 2b. Online payment off ("Online betalen staat aan" in Pages CMS, or the
 // build variable BETALEN=aan): no page of jongerenzang.nl may start a payment
 // at Mollie. The gift pages of bonisa.nl (/geven/) are not part of this.
@@ -121,8 +135,9 @@ if (siteData.betalenAan !== true && process.env.BETALEN !== "aan" && process.env
   for (const bestand of html) {
     const naam = rel(bestand);
     if (naam.startsWith("/geven/")) continue;
-    if (/action="[^"]*\/create-(order|gift)"/.test(readFileSync(bestand, "utf8"))) {
-      fout(naam, "bestel- of geefformulier staat op de site terwijl online betalen uit staat (betalen.js)");
+    const inhoud = readFileSync(bestand, "utf8");
+    if (/action="[^"]*\/create-(order|gift)"/.test(inhoud) || /id="winkelformulier"|data-kopen[\s>]/.test(inhoud)) {
+      fout(naam, "bestel-, winkel- of geefformulier staat op de site terwijl online betalen uit staat (betalen.js)");
     }
   }
 }
