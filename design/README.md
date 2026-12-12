@@ -39,6 +39,10 @@ Gemaakt in Claude (ontwerpcanvas), geëxporteerd op 4 november 2026.
 
 De tinten worden in het ontwerp berekend uit groen en oranje (functie `mix` in het script). Neem ze over als CSS-variabelen.
 
+## Gescheurde randen
+
+Tussen de secties van elke pagina zit een gescheurde rand, net als in de webwinkel (december 2026, op verzoek van Hugo). Elke sectie schuift 12 px over de vorige; drie varianten van de rand wisselen elkaar af. De regels staan onderaan `site/assets/css/site.css` (blok "Gescheurde rand tussen secties"). Een nieuwe sectie in een pagina krijgt de rand vanzelf, als hij direct in `<main>` staat.
+
 ## Opbouw van de pagina (website.html)
 
 1. Vaste menubalk met "Bestel je ticket"
